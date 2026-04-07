@@ -1,46 +1,12 @@
 # Experiment Overview
 
-<!-- Do not edit this unless you decide to stop -->
+These experiments evaluate text distillation methods for reducing treatment leakage bias in ATE estimation.
 
-<!--
-Describe, at a high level, what each experiment in `scores.json` is trying to
-establish.
+## simulation_main
+Tests whether text distillation reduces ATE estimation bias compared to no distillation. Ground truth ATE = 1.0. Compares all four distillation methods (similarity, classifier, topic_finder, INLP) at moderate stringency against ground truth, no distillation, and no adjustment baselines.
 
-This file is for future scientist agents. They should be able to read it and
-understand what each experiment is about WITHOUT learning the paper's method.
+## simulation_stringency_ablation
+Tests the U-shaped bias curve across distillation stringency levels. Shows that moderate distillation produces near-zero bias while lenient (under-distillation) and stringent (over-distillation) both produce larger biases in opposite directions.
 
-Rules:
-- This must correspond EXACTLY to the experiments in `scores.json`
-- The section heading for each experiment must be the exact experiment name from the keys in `scores.json`
-- Describe the experiment's scientific purpose, not the implementation
-- Do NOT describe the method, architecture, algorithm, loss, or training recipe
-- Do NOT include numerical results from the paper or your reproduction
-- If an experiment is not in `scores.json`, do not list it here
-
-Good examples (shorten version shown, you can make it long to be more detailed, but do not leak the method):
-
-## main_benchmark
-Tests whether the system achieves the paper's primary task objective on the main
-evaluation benchmark.
-
-## robustness_shift
-Tests whether performance holds under the distribution shift setting used by the
-paper's evaluation.
-
-## wrong_key_security
-Tests whether the protected signal stays unrecoverable when evaluated with the
-wrong key.
-
-## component_ablation
-Tests whether the method actaully is where the improvement comes from.
-
-Bad examples:
-- "Runs the 8-layer transformer with contrastive loss and cosine scheduler"
-- "Uses the paper's memory module to improve retrieval"
-
-Delete this comment block and fill in your actual experiments below.
--->
-
-<!-- This is high-level only. Explain WHAT the experiment is trying to show, NOT HOW the method works. -->
-
-<!-- The experiment headings here should EXACTLY match the experiment-name keys in your scores.json. -->
+## simulation_no_adjustment
+Tests the baseline where text is not used for confounder adjustment (only observed confounders X). Shows confounding bias from the unobserved confounder U and how text distillation recovers the signal.

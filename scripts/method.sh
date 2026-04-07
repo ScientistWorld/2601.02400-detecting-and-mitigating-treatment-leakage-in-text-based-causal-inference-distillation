@@ -1,7 +1,8 @@
 #!/bin/bash
-# Run the paper's proposed method.
+# Run the paper's proposed text distillation methods.
 #
-# This script trains/runs the paper's method using code in method/.
+# This script runs all four distillation methods at multiple stringency levels
+# and evaluates ATE estimation quality.
 #
 # Usage:
 #   bash scripts/method.sh
@@ -10,5 +11,7 @@ set -e
 
 cd /home/user
 
-# TODO: run the paper's method
-# TODO: call scripts/evaluate.sh to score
+echo "Running treatment leakage text distillation evaluation..."
+python method/evaluate_main.py scoring/scores.json
+
+echo "Done. Results in scoring/scores.json"

@@ -1,24 +1,37 @@
 #!/bin/bash
 # Reproduce the paper's results end-to-end.
 #
-# This script runs inside the compute container and should call
-# scripts/baseline.sh and scripts/method.sh to run baselines and
-# the paper's method, each of which calls scripts/evaluate.sh.
+# This script:
+# 1. Generates synthetic data (done programmatically, no download needed)
+# 2. Runs all four distillation methods at multiple stringency levels
+# 3. Computes ATE estimates using IPW
+# 4. Evaluates bias, SD, and RMSE against ground truth
+# 5. Writes results to scoring/scores.json
 #
 # Assumes:
-#   - Container is built (environment/container.sif)
-#   - Data and models are downloaded (via scripts/download.sh)
+#   - Container is built
+#   - Data is generated at runtime (no download needed)
 #   - Working directory is /home/user
-#
-# This is the "gold standard" reproduction — 
-# You do not need to run this, but keep this in good shape
-# so other agents can easily run a full loop of reproduction and get the paper's numbers.
 
 set -e
 
 cd /home/user
 
-# TODO: implement full reproduction pipeline
-# e.g.:
-#   bash scripts/baseline.sh
-#   bash scripts/method.sh
+echo "=========================================="
+echo "Treatment Leakage Reproduction Pipeline"
+echo "=========================================="
+
+# Run the full evaluation
+echo ""
+echo "[1/1] Running text distillation evaluation..."
+bash scripts/method.sh
+
+echo ""
+echo "=========================================="
+echo "Reproduction complete!"
+echo "Results: scoring/scores.json"
+echo "Reference: scoring/reference.json"
+echo ""
+echo "To compare:"
+echo "  python validate.py --compare"
+echo "=========================================="

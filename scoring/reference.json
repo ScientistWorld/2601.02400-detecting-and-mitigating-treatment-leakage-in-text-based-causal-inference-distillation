@@ -1,0 +1,50 @@
+{
+  "experiments": {
+    "simulation_main": {
+      "description": "Simulation study: ATE estimation bias with text distillation. Ground truth ATE=1.0. 1000 batches, 10000 instances/batch.",
+      "weight": 0.5,
+      "primary_metric": "bias",
+      "metrics": {
+        "bias": {"higher_is_better": false, "coefficient": 1.0},
+        "sd": {"higher_is_better": false, "coefficient": 0.5},
+        "rmse": {"higher_is_better": false, "coefficient": 0.8}
+      },
+      "results": {
+        "ground_truth": {"type": "baseline", "bias": 0.0, "sd": 0.0, "rmse": 0.0},
+        "no_distillation": {"type": "baseline", "bias": 3.5, "sd": 0.5, "rmse": 3.6},
+        "similarity_moderate": {"type": "proposed", "bias": 0.3, "sd": 0.5, "rmse": 0.6},
+        "classifier_moderate": {"type": "proposed", "bias": 0.3, "sd": 0.5, "rmse": 0.6},
+        "topic_finder_moderate": {"type": "proposed", "bias": 0.1, "sd": 2.2, "rmse": 2.2},
+        "inlp_moderate": {"type": "proposed", "bias": 1.5, "sd": 0.6, "rmse": 1.6}
+      }
+    },
+    "simulation_stringency_ablation": {
+      "description": "Ablation: effect of distillation stringency on bias. Shows the U-shaped bias curve — moderate distillation is optimal.",
+      "weight": 0.3,
+      "primary_metric": "bias",
+      "metrics": {
+        "bias": {"higher_is_better": false, "coefficient": 1.0},
+        "sd": {"higher_is_better": false, "coefficient": 0.3}
+      },
+      "results": {
+        "topic_finder_lenient": {"type": "proposed", "bias": 3.0, "sd": 0.5},
+        "topic_finder_moderate": {"type": "proposed", "bias": 0.1, "sd": 2.2},
+        "topic_finder_stringent": {"type": "proposed", "bias": -2.0, "sd": 6.0}
+      }
+    },
+    "simulation_no_adjustment": {
+      "description": "Baseline: ATE estimation without using text (only observed confounders X). Shows confounding bias from unobserved confounder U.",
+      "weight": 0.2,
+      "primary_metric": "bias",
+      "metrics": {
+        "bias": {"higher_is_better": false, "coefficient": 1.0},
+        "sd": {"higher_is_better": false, "coefficient": 0.3}
+      },
+      "results": {
+        "no_adjustment": {"type": "baseline", "bias": 5.0, "sd": 0.5},
+        "no_distillation": {"type": "baseline", "bias": 3.5, "sd": 0.5},
+        "similarity_moderate": {"type": "proposed", "bias": 0.3, "sd": 0.5}
+      }
+    }
+  }
+}
