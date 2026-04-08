@@ -39,11 +39,6 @@ from ipw_estimator import (
 
 
 # Configuration
-N_BATCHES = int(os.environ.get('N_BATCHES', '20'))
-N_INSTANCES_PER_BATCH = int(os.environ.get('N_INSTANCES', '3000'))
-N_PARAGRAPHS = 20
-N_TOKENS_PER_PARAGRAPH = 80
-SIGNAL_PROB = 0.6
 N_BATCHES = int(os.environ.get('N_BATCHES', '20'))       # Number of simulation batches
 N_INSTANCES_PER_BATCH = int(os.environ.get('N_INSTANCES', '3000'))
 N_PARAGRAPHS = 20
