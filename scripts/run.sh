@@ -12,7 +12,6 @@ cd /home/user
 # Configuration
 export N_BATCHES=${N_BATCHES:-10}
 export N_INSTANCES=${N_INSTANCES:-1000}
-export PYTHONPATH=
 export OPENBLAS_NUM_THREADS=1
 export OMP_NUM_THREADS=1
 export MKL_NUM_THREADS=1
@@ -31,9 +30,26 @@ echo "Start time: $(date)"
 echo "Python version:"
 $PYBIN --version
 
+# Install Python packages locally if not already present
+echo "Setting up Python packages..."
+LOCALPKG=/home/user/.local_pkgs/lib/python3.11/site-packages
+if ! $PYBIN -c "import numpy" 2>/dev/null; then
+    mkdir -p "$LOCALPKG"
+    # Download wheels and install to local directory
+    for PKG in numpy scipy scikit-learn threadpoolctl joblib; do
+        PKG_DIR="$LOCALPKG/${PKG}"*
+        if [ ! -d "$PKG_DIR" ]; then
+            echo "Installing $PKG..."
+            uv pip install --target "$LOCALPKG" --python-version 3.11 --no-cache "$PKG" 2>&1 | tail -1
+        fi
+    done
+fi
+
+export PYTHONPATH="$LOCALPKG:$PYTHONPATH"
+
 # Test import
 echo "Testing imports..."
-$PYBIN -c "import numpy; import scipy; import sklearn; print('All packages OK')"
+$PYBIN -c "import numpy; import scipy; import sklearn; print('numpy', numpy.__version__, 'sklearn', __import__('sklearn').__version__)"
 
 # Run the evaluation with output capture
 echo "Running evaluation..."
