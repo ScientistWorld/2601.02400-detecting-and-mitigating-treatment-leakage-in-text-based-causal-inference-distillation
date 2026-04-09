@@ -2,4 +2,4 @@ action: submit
 gpus: 0
 test: false
 milestone: method_runs
-notes: "New mixed-signal design: T-signal in all paragraphs for T=1, U-signal in all paragraphs uniformly. Distillation should remove T-signal while keeping U."
+notes: "Job #7: new mixed-signal design"
