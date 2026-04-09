@@ -12,6 +12,6 @@ set -e
 cd /home/user
 
 echo "Running treatment leakage text distillation evaluation..."
-python method/evaluate_main.py scoring/scores.json
+python3 method/evaluate_main.py scoring/scores.json
 
 echo "Done. Results in scoring/scores.json"

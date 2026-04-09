@@ -15,6 +15,6 @@ cd /home/user
 mkdir -p scoring
 
 # Run the main evaluation
-python method/evaluate_main.py scoring/scores.json
+python3 method/evaluate_main.py scoring/scores.json
 
 echo "Evaluation complete. Results in scoring/scores.json"

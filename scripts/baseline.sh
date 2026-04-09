@@ -13,7 +13,7 @@ set -e
 cd /home/user
 
 echo "Running baseline evaluation..."
-python -c "
+python3 -c "
 import sys
 sys.path.insert(0, 'method')
 from evaluate_main import run_experiment

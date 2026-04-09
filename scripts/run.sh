@@ -1,8 +1,11 @@
 #!/bin/bash
 # Job script for compute node submission.
 # CPU-only, memory-optimized.
-
-set -e
+#
+# Usage:
+#   N_BATCHES=5 N_INSTANCES=500 bash scripts/run.sh
+#
+# Defaults: N_BATCHES=10, N_INSTANCES=1000
 
 cd /home/user
 
@@ -17,8 +20,18 @@ echo "N_BATCHES: $N_BATCHES"
 echo "N_INSTANCES: $N_INSTANCES"
 echo "Start time: $(date)"
 
-python method/evaluate_main.py scoring/scores.json
+# Verify python is available
+echo "Python version:"
+python3 --version || echo "Python3 not found!"
+
+# Run the evaluation
+echo "Running evaluation..."
+python3 method/evaluate_main.py scoring/scores.json
+RESULT=$?
 
 echo "=========================================="
-echo "Job complete!"
+echo "Job complete (exit code: $RESULT)"
 echo "End time: $(date)"
+echo "=========================================="
+
+exit $RESULT
