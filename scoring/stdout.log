@@ -1,36 +1,14 @@
 ============================================================
-Treatment Leakage Evaluation (Memory-Optimized)
+Treatment Leakage Evaluation
 ============================================================
-N_BATCHES: 10
-N_INSTANCES_PER_BATCH: 1000
-N_PARAGRAPHS: 10
-N_TOKENS_PER_PARAGRAPH: 40
+N_BATCHES=10, N_INSTANCES=1000, N_PARAGRAPHS=10, N_TOKENS=50
 
-[Exp 1] ATE estimation: no adjustment vs no distillation vs distillation
+[Exp 1] ATE estimation: baselines vs distillation
 ------------------------------------------------------------
-  Running no_adjustment...
-    no_adjustment: bias=1.8791, sd=0.0833, rmse=1.8809
-  Running no_distillation...
-    no_distillation: bias=1.7468, sd=0.0850, rmse=1.7489
-  Running topic_finder stringency sweep...
-    topic_finder n_remove=1: bias=1.8748, sd=0.0837, rmse=1.8766
-    topic_finder n_remove=2: bias=1.8777, sd=0.0838, rmse=1.8796
-    topic_finder n_remove=3: bias=1.8788, sd=0.0835, rmse=1.8807
-    topic_finder n_remove=4: bias=1.8783, sd=0.0842, rmse=1.8802
-    topic_finder n_remove=5: bias=1.8784, sd=0.0840, rmse=1.8803
-    BEST topic_finder (n_remove=1): bias=1.8748, sd=0.0837
-
-[Exp 2] Stringency ablation
-------------------------------------------------------------
-  topic_finder_lenient (n_remove=1): bias=1.8748, sd=0.0837
-  topic_finder_moderate (n_remove=3): bias=1.8788, sd=0.0835
-  topic_finder_stringent (n_remove=5): bias=1.8784, sd=0.0840
-
-[Exp 3] No adjustment vs distillation
-------------------------------------------------------------
-  no_adjustment: bias=1.8791
-  no_distillation: bias=1.7468
-  topic_finder_best: bias=1.8748
-
-Results written to scoring/scores.json
-============================================================
+  no_adjustment...
+    no_adjustment: bias=1.8791, sd=0.0833
+  no_distillation...
+    no_distillation: bias=1.7696, sd=0.0823
+  similarity distiller...
+    similarity (best thresh=0.3): bias=1.7210, sd=0.0736
+  topic_finder...
