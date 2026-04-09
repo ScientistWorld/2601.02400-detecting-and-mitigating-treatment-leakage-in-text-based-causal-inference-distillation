@@ -2,4 +2,4 @@ action: submit
 gpus: 0
 test: false
 milestone: method_runs
-notes: "Job #10: use system packages from container overlay"
+notes: "Job #11: use system packages, cleared PYTHONPATH"
