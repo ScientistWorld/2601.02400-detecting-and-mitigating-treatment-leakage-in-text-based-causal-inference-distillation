@@ -2,4 +2,4 @@ action: submit
 gpus: 0
 test: false
 milestone: method_runs
-notes: "Job #7: fixed python path to /usr/local/bin/python3 for compute node"
+notes: "Job #9: fixed PYTHONPATH to Python 3.11 packages (.pylocal311)"
