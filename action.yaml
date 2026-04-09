@@ -2,4 +2,4 @@ action: submit
 gpus: 0
 test: false
 milestone: method_runs
-notes: "Fix confirmed: TfidfVectorizer missing import added. Job ran partially before - no_adjustment bias=1.88, crashed on text methods. Now fixed."
+notes: "Redesigned data: U and T INDEPENDENT. T paragraphs use T-vocab, U paragraphs use U-vocab. Similarity distiller should remove T paragraphs → reduce leakage → lower bias."
