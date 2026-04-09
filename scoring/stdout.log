@@ -1,14 +1,15 @@
-============================================================
-Treatment Leakage Evaluation
-============================================================
-N_BATCHES=10, N_INSTANCES=1000, N_PARAGRAPHS=10, N_TOKENS=50
+==================================================
+Treatment Leakage Evaluation (Minimal)
+Batches=10, Inst=1000, Para=5, Tok=30
 
-[Exp 1] ATE estimation: baselines vs distillation
-------------------------------------------------------------
-  no_adjustment...
-    no_adjustment: bias=1.8791, sd=0.0833
-  no_distillation...
-    no_distillation: bias=1.7696, sd=0.0823
-  similarity distiller...
-    similarity (best thresh=0.3): bias=1.7210, sd=0.0736
-  topic_finder...
+[1] no_adjustment (baseline)...
+    bias=1.879, sd=0.083
+[2] no_distillation...
+    bias=1.788, sd=0.078
+[3] similarity distiller...
+    bias=1.789, sd=0.080
+[4] topic_finder...
+    bias=1.880, sd=0.085
+
+Saved: scoring/scores.json
+==================================================
