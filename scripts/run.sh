@@ -22,11 +22,11 @@ echo "Start time: $(date)"
 
 # Verify python is available
 echo "Python version:"
-python3 --version || echo "Python3 not found!"
+/usr/local/bin/python3 --version || echo "Python3 not found!"
 
 # Run the evaluation
 echo "Running evaluation..."
-python3 method/evaluate_main.py scoring/scores.json
+/usr/local/bin/python3 method/evaluate_main.py scoring/scores.json
 RESULT=$?
 
 echo "=========================================="
