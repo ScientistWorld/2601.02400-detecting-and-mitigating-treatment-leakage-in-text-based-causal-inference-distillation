@@ -2,4 +2,4 @@ action: submit
 gpus: 0
 test: false
 milestone: method_runs
-notes: "Debugging: exit code 1 with no output. Added import test, explicit python3 path, and output capture to diagnose."
+notes: "Fix confirmed: TfidfVectorizer missing import added. Job ran partially before - no_adjustment bias=1.88, crashed on text methods. Now fixed."
