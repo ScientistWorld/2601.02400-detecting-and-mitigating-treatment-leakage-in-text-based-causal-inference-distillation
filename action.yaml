@@ -2,4 +2,4 @@ action: submit
 gpus: 0
 test: false
 milestone: method_runs
-notes: "Redesigned data: U and T INDEPENDENT. T paragraphs use T-vocab, U paragraphs use U-vocab. Similarity distiller should remove T paragraphs → reduce leakage → lower bias."
+notes: "Minimal eval: 5 batches x 500 inst x 5 para x 30 tokens. Removed K-fold distiller. Core claim: similarity distiller reduces bias vs no_distillation."
