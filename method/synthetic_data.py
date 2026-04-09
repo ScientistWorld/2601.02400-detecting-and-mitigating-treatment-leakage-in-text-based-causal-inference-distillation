@@ -12,6 +12,7 @@ import numpy as np
 from typing import List, Tuple, Dict
 import json
 from pathlib import Path
+from sklearn.feature_extraction.text import TfidfVectorizer
 
 
 # Token vocabulary for each topic
