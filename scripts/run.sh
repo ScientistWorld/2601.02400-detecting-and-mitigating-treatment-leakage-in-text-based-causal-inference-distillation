@@ -12,6 +12,13 @@ cd /home/user
 # Configuration
 export N_BATCHES=${N_BATCHES:-10}
 export N_INSTANCES=${N_INSTANCES:-1000}
+export PYTHONPATH=/home/user/.pylocal/lib/python3.12/site-packages:$PYTHONPATH
+export OPENBLAS_NUM_THREADS=1
+export OMP_NUM_THREADS=1
+export MKL_NUM_THREADS=1
+export GOTO_NUM_THREADS=1
+
+PYBIN=/usr/bin/python3
 
 echo "=========================================="
 echo "Treatment Leakage Evaluation Job"
@@ -22,16 +29,16 @@ echo "Start time: $(date)"
 
 # Verify python is available
 echo "Python version:"
-/usr/local/bin/python3 --version
+$PYBIN --version
 
 # Test import
 echo "Testing imports..."
-/usr/local/bin/python3 -c "import numpy; import scipy; import sklearn; print('All packages OK')"
+$PYBIN -c "import numpy; import scipy; import sklearn; print('All packages OK')"
 
 # Run the evaluation with output capture
 echo "Running evaluation..."
 mkdir -p scoring
-/usr/local/bin/python3 method/evaluate_main.py scoring/scores.json > scoring/stdout.log 2>&1
+$PYBIN method/evaluate_main.py > scoring/stdout.log 2>&1
 RESULT=$?
 
 echo "Exit code: $RESULT"
