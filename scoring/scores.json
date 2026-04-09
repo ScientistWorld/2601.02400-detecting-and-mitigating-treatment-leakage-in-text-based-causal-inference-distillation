@@ -2,56 +2,56 @@
   "simulation_main": {
     "results": {
       "no_adjustment": {
-        "bias": 1.879,
-        "sd": 0.083,
-        "rmse": 1.881
+        "bias": 2.837,
+        "sd": 0.156,
+        "rmse": 2.841
       },
       "no_distillation": {
-        "bias": 1.788,
-        "sd": 0.078,
-        "rmse": 1.79
+        "bias": 2.603,
+        "sd": 0.16,
+        "rmse": 2.608
       },
       "similarity_dist": {
-        "bias": 1.789,
-        "sd": 0.08,
-        "rmse": 1.791
+        "bias": 2.597,
+        "sd": 0.152,
+        "rmse": 2.602
       },
       "topic_finder": {
-        "bias": 1.88,
-        "sd": 0.085,
-        "rmse": 1.882
+        "bias": 2.834,
+        "sd": 0.157,
+        "rmse": 2.839
       }
     }
   },
   "simulation_stringency_ablation": {
     "results": {
       "similarity_lenient": {
-        "bias": 1.789,
-        "sd": 0.08
+        "bias": 2.597,
+        "sd": 0.152
       },
       "similarity_moderate": {
-        "bias": 1.789,
-        "sd": 0.08
+        "bias": 2.597,
+        "sd": 0.152
       },
       "similarity_stringent": {
-        "bias": 1.789,
-        "sd": 0.08
+        "bias": 2.597,
+        "sd": 0.152
       }
     }
   },
   "simulation_no_adjustment": {
     "results": {
       "no_adjustment": {
-        "bias": 1.879,
-        "sd": 0.083
+        "bias": 2.837,
+        "sd": 0.156
       },
       "no_distillation": {
-        "bias": 1.788,
-        "sd": 0.078
+        "bias": 2.603,
+        "sd": 0.16
       },
       "similarity_best": {
-        "bias": 1.789,
-        "sd": 0.08
+        "bias": 2.597,
+        "sd": 0.152
       }
     }
   }
