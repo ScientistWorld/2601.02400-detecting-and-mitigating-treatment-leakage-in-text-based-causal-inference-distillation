@@ -12,7 +12,7 @@ cd /home/user
 # Configuration
 export N_BATCHES=${N_BATCHES:-10}
 export N_INSTANCES=${N_INSTANCES:-1000}
-export PYTHONPATH=/home/user/.pylocal311/lib/python3.11/site-packages:$PYTHONPATH
+export PYTHONPATH=
 export OPENBLAS_NUM_THREADS=1
 export OMP_NUM_THREADS=1
 export MKL_NUM_THREADS=1
