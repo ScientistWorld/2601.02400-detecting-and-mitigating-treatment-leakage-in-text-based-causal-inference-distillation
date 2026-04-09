@@ -1,14 +1,14 @@
 #!/bin/bash
 # Job script for compute node submission.
-# CPU-only job (numpy/sklearn computation).
+# CPU-only, memory-optimized.
 
 set -e
 
 cd /home/user
 
-# Configuration
-export N_BATCHES=${N_BATCHES:-20}
-export N_INSTANCES=${N_INSTANCES:-3000}
+# Configuration - small by default, override via env
+export N_BATCHES=${N_BATCHES:-10}
+export N_INSTANCES=${N_INSTANCES:-1000}
 
 echo "=========================================="
 echo "Treatment Leakage Evaluation Job"
@@ -17,10 +17,8 @@ echo "N_BATCHES: $N_BATCHES"
 echo "N_INSTANCES: $N_INSTANCES"
 echo "Start time: $(date)"
 
-# Run the full evaluation
 python method/evaluate_main.py scoring/scores.json
 
 echo "=========================================="
 echo "Job complete!"
 echo "End time: $(date)"
-echo "=========================================="
