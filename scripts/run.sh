@@ -18,7 +18,7 @@ export OMP_NUM_THREADS=1
 export MKL_NUM_THREADS=1
 export GOTO_NUM_THREADS=1
 
-PYBIN=/usr/bin/python3
+PYBIN=/usr/local/bin/python3
 
 echo "=========================================="
 echo "Treatment Leakage Evaluation Job"
