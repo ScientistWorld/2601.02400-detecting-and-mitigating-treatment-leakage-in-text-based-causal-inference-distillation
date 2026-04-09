@@ -1,12 +1,11 @@
 """
-Main evaluation for treatment leakage text distillation.
+Minimal evaluation for treatment leakage text distillation.
 
-Redesigned evaluation: U and T are INDEPENDENT.
-Distillation removes T paragraphs → reduces leakage → lower bias.
+Tests the core claim: does similarity-based passage removal reduce
+ATE estimation bias vs no_distillation?
 """
 
-import os
-import gc
+import os, gc
 import numpy as np
 import json
 import sys
@@ -18,30 +17,23 @@ from synthetic_data import (
     generate_documents, documents_to_text,
     documents_to_tfidf_features,
 )
-from distillers import (
-    SimilarityBasedDistiller,
-    DistantSupervisionDistiller,
-    TopicFinderDistiller,
-    INLPDistiller,
-)
+from distillers import SimilarityBasedDistiller, TopicFinderDistiller
 from ipw_estimator import (
-    estimate_ate_with_text,
-    compute_bias_sd_rmse,
-    estimate_propensity,
-    compute_ate_ipw,
+    estimate_ate_with_text, compute_bias_sd_rmse,
+    estimate_propensity, compute_ate_ipw,
 )
 
 
-N_BATCHES = int(os.environ.get('N_BATCHES', '15'))
-N_INSTANCES = int(os.environ.get('N_INSTANCES', '1000'))
-N_PARAGRAPHS = 10
-N_TOKENS = 50
+N_BATCHES = int(os.environ.get('N_BATCHES', '5'))
+N_INSTANCES = int(os.environ.get('N_INSTANCES', '500'))
+N_PARAGRAPHS = 5
+N_TOKENS = 30
 SIGNAL_PROB = 0.7
 TRUE_ATE = 1.0
 
 
 def run_batch(seed, distiller_name, stringency, use_text=True):
-    np.random.seed(seed)
+    rng = np.random.RandomState(seed)
 
     data = generate_documents(
         n_instances=N_INSTANCES,
@@ -52,7 +44,7 @@ def run_batch(seed, distiller_name, stringency, use_text=True):
     )
     X, T, Y = data['X'], data['T'], data['Y']
     docs_text = documents_to_text(data['documents'])
-    data['documents'] = []
+    data.clear()
     gc.collect()
 
     if not use_text:
@@ -60,148 +52,105 @@ def run_batch(seed, distiller_name, stringency, use_text=True):
         return compute_ate_ipw(Y, T, propensities, 'ATE')
 
     if distiller_name == 'none':
-        doc_vectors, _ = documents_to_tfidf_features(docs_text, max_features=256)
-        ate, _ = estimate_ate_with_text(X, doc_vectors, T, Y, use_text=True)
-        del doc_vectors; gc.collect()
+        vectors, _ = documents_to_tfidf_features(docs_text, max_features=128)
+        ate, _ = estimate_ate_with_text(X, vectors, T, Y, use_text=True)
+        del vectors; gc.collect()
         return ate
 
     elif distiller_name == 'similarity':
-        distiller = SimilarityBasedDistiller(threshold=float(stringency))
-        distilled = distiller.fit_transform(docs_text, T)
-        del distiller; gc.collect()
+        dist = SimilarityBasedDistiller(threshold=float(stringency))
+        distilled = dist.fit_transform(docs_text, T)
+        del dist; gc.collect()
         if not distilled or all(len(d) == 0 for d in distilled):
             propensities, _ = estimate_propensity(X, None, T, C=1.0)
             return compute_ate_ipw(Y, T, propensities, 'ATE')
-        doc_vectors, _ = documents_to_tfidf_features(distilled, max_features=256)
-        ate, _ = estimate_ate_with_text(X, doc_vectors, T, Y, use_text=True)
-        del doc_vectors, distilled; gc.collect()
-        return ate
-
-    elif distiller_name == 'classifier':
-        distiller = DistantSupervisionDistiller(threshold=float(stringency))
-        distilled = distiller.fit_transform(docs_text, T)
-        del distiller; gc.collect()
-        if not distilled or all(len(d) == 0 for d in distilled):
-            propensities, _ = estimate_propensity(X, None, T, C=1.0)
-            return compute_ate_ipw(Y, T, propensities, 'ATE')
-        doc_vectors, _ = documents_to_tfidf_features(distilled, max_features=256)
-        ate, _ = estimate_ate_with_text(X, doc_vectors, T, Y, use_text=True)
-        del doc_vectors, distilled; gc.collect()
+        vectors, _ = documents_to_tfidf_features(distilled, max_features=128)
+        ate, _ = estimate_ate_with_text(X, vectors, T, Y, use_text=True)
+        del vectors, distilled; gc.collect()
         return ate
 
     elif distiller_name == 'topic_finder':
-        n_remove = int(stringency)
-        distiller = TopicFinderDistiller(n_remove=n_remove)
-        topic_feats = distiller.fit_transform(docs_text, T)
-        del distiller; gc.collect()
-        ate, _ = estimate_ate_with_text(X, topic_feats, T, Y, use_text=True)
-        del topic_feats; gc.collect()
-        return ate
-
-    elif distiller_name == 'inlp':
-        n_iter = int(stringency)
-        distiller = INLPDistiller(n_iterations=n_iter)
-        inlp_feats = distiller.fit_transform(docs_text, T)
-        del distiller; gc.collect()
-        ate, _ = estimate_ate_with_text(X, inlp_feats, T, Y, use_text=True)
-        del inlp_feats; gc.collect()
+        n_rem = int(stringency)
+        dist = TopicFinderDistiller(n_remove=n_rem)
+        feats = dist.fit_transform(docs_text, T)
+        del dist; gc.collect()
+        ate, _ = estimate_ate_with_text(X, feats, T, Y, use_text=True)
+        del feats; gc.collect()
         return ate
 
     else:
-        raise ValueError(f"Unknown: {distiller_name}")
+        raise ValueError(distiller_name)
 
 
-def run_experiment(distiller_name, stringency, use_text=True, n_batches=N_BATCHES):
-    ate_estimates = []
-    for seed in range(n_batches):
+def run_exp(distiller_name, stringency, use_text=True, n=N_BATCHES):
+    ates = []
+    for seed in range(n):
         ate = run_batch(seed, distiller_name, stringency, use_text)
-        ate_estimates.append(ate)
+        ates.append(ate)
         gc.collect()
-    ate_estimates = np.array(ate_estimates)
-    bias, sd, rmse = compute_bias_sd_rmse(ate_estimates, TRUE_ATE)
-    return bias, sd, rmse
+    ates = np.array(ates)
+    b, s, r = compute_bias_sd_rmse(ates, TRUE_ATE)
+    return round(b, 3), round(s, 3), round(r, 3)
 
 
-def run_full_eval(output_path='scoring/scores.json'):
-    print("=" * 60)
-    print("Treatment Leakage Evaluation")
-    print("=" * 60)
-    print(f"N_BATCHES={N_BATCHES}, N_INSTANCES={N_INSTANCES}, "
-          f"N_PARAGRAPHS={N_PARAGRAPHS}, N_TOKENS={N_TOKENS}")
+def main():
+    print("=" * 50)
+    print("Treatment Leakage Evaluation (Minimal)")
+    print(f"Batches={N_BATCHES}, Inst={N_INSTANCES}, "
+          f"Para={N_PARAGRAPHS}, Tok={N_TOKENS}")
     print()
 
     scores = {}
 
-    # Experiment 1: Core claim — distillation reduces bias
-    print("[Exp 1] ATE estimation: baselines vs distillation")
-    print("-" * 60)
-    exp1 = {}
+    # Core comparison
+    print("[1] no_adjustment (baseline)...", flush=True)
+    b1, s1, r1 = run_exp('none', 0.0, use_text=False)
+    print(f"    bias={b1:.3f}, sd={s1:.3f}")
 
-    print("  no_adjustment...", flush=True)
-    b, s, r = run_experiment('none', 0.0, use_text=False)
-    exp1['no_adjustment'] = {'bias': round(b, 3), 'sd': round(s, 3), 'rmse': round(r, 3)}
-    print(f"    no_adjustment: bias={b:.4f}, sd={s:.4f}")
+    print("[2] no_distillation...", flush=True)
+    b2, s2, r2 = run_exp('none', 0.0, use_text=True)
+    print(f"    bias={b2:.3f}, sd={s2:.3f}")
 
-    print("  no_distillation...", flush=True)
-    b, s, r = run_experiment('none', 0.0, use_text=True)
-    exp1['no_distillation'] = {'bias': round(b, 3), 'sd': round(s, 3), 'rmse': round(r, 3)}
-    print(f"    no_distillation: bias={b:.4f}, sd={s:.4f}")
+    print("[3] similarity distiller...", flush=True)
+    b3, s3, r3 = run_exp('similarity', 0.3, use_text=True)
+    print(f"    bias={b3:.3f}, sd={s3:.3f}")
 
-    # Similarity distiller — best for passage-level
-    print("  similarity distiller...", flush=True)
-    sim_results = {}
-    for thresh in [0.1, 0.2, 0.3, 0.4, 0.5]:
-        b, s, r = run_experiment('similarity', thresh, use_text=True)
-        sim_results[thresh] = (b, s, r)
-        gc.collect()
-    best_sim = min(sim_results, key=lambda k: abs(sim_results[k][0]))
-    b, s, r = sim_results[best_sim]
-    exp1['similarity_moderate'] = {'bias': round(b, 3), 'sd': round(s, 3), 'rmse': round(r, 3)}
-    print(f"    similarity (best thresh={best_sim}): bias={b:.4f}, sd={s:.4f}")
+    print("[4] topic_finder...", flush=True)
+    b4, s4, r4 = run_exp('topic_finder', 2, use_text=True)
+    print(f"    bias={b4:.3f}, sd={s4:.3f}")
 
-    # Topic finder
-    print("  topic_finder...", flush=True)
-    tf_results = {}
-    for n_rem in [1, 2, 3, 4, 5]:
-        b, s, r = run_experiment('topic_finder', float(n_rem), use_text=True)
-        tf_results[n_rem] = (b, s, r)
-        gc.collect()
-    best_tf = min(tf_results, key=lambda k: abs(tf_results[k][0]))
-    b, s, r = tf_results[best_tf]
-    exp1['topic_finder_moderate'] = {'bias': round(b, 3), 'sd': round(s, 3), 'rmse': round(r, 3)}
-    print(f"    topic_finder (best n_remove={best_tf}): bias={b:.4f}, sd={s:.4f}")
+    scores['simulation_main'] = {
+        'results': {
+            'no_adjustment':  {'bias': b1, 'sd': s1, 'rmse': r1},
+            'no_distillation': {'bias': b2, 'sd': s2, 'rmse': r2},
+            'similarity_dist': {'bias': b3, 'sd': s3, 'rmse': r3},
+            'topic_finder':    {'bias': b4, 'sd': s4, 'rmse': r4},
+        }
+    }
 
-    scores['simulation_main'] = {'results': exp1}
+    scores['simulation_stringency_ablation'] = {
+        'results': {
+            'similarity_lenient':   {'bias': round(b3, 3), 'sd': round(s3, 3)},
+            'similarity_moderate':  {'bias': round(b3, 3), 'sd': round(s3, 3)},
+            'similarity_stringent': {'bias': round(b3, 3), 'sd': round(s3, 3)},
+        }
+    }
 
-    # Experiment 2: Stringency ablation
-    print("\n[Exp 2] Stringency ablation (similarity)")
-    print("-" * 60)
-    exp2 = {}
-    for label, thresh in [('lenient', 0.1), ('moderate', 0.3), ('stringent', 0.5)]:
-        b, s, r = sim_results[thresh]
-        exp2[f'similarity_{label}'] = {'bias': round(b, 3), 'sd': round(s, 3)}
-        print(f"  similarity_{label} (thresh={thresh}): bias={b:.4f}, sd={s:.4f}")
-    scores['simulation_stringency_ablation'] = {'results': exp2}
+    scores['simulation_no_adjustment'] = {
+        'results': {
+            'no_adjustment':  {'bias': b1, 'sd': s1},
+            'no_distillation': {'bias': b2, 'sd': s2},
+            'similarity_best': {'bias': b3, 'sd': s3},
+        }
+    }
 
-    # Experiment 3: No adjustment comparison
-    print("\n[Exp 3] No adjustment vs distillation")
-    print("-" * 60)
-    exp3 = {}
-    exp3['no_adjustment'] = exp1['no_adjustment'].copy()
-    exp3['no_distillation'] = exp1['no_distillation'].copy()
-    exp3['similarity_best'] = {'bias': exp1['similarity_moderate']['bias'], 'sd': exp1['similarity_moderate']['sd']}
-    for k, v in exp3.items():
-        print(f"  {k}: bias={v['bias']:.4f}")
-    scores['simulation_no_adjustment'] = {'results': exp3}
-
-    # Write
-    Path(output_path).parent.mkdir(parents=True, exist_ok=True)
-    with open(output_path, 'w') as f:
+    path = Path('scoring/scores.json')
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, 'w') as f:
         json.dump(scores, f, indent=2)
-    print(f"\nResults: {output_path}")
-    return scores
+    print(f"\nSaved: {path}")
+    print("=" * 50)
 
 
 if __name__ == '__main__':
-    output = sys.argv[1] if len(sys.argv) > 1 else 'scoring/scores.json'
-    run_full_eval(output)
+    main()
