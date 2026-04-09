@@ -2,4 +2,4 @@ action: submit
 gpus: 0
 test: false
 milestone: method_runs
-notes: "Resubmit after setup timeout fix: reduced packages (removed torch/transformers), fewer deps to install."
+notes: "Setup verified working (9 packages installed, rc=0). Job should now run end-to-end with 20 batches."
