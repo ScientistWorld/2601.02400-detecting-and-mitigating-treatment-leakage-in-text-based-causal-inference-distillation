@@ -1,49 +1,15 @@
-Traceback (most recent call last):
-  File "/home/user/.pylocal/lib/python3.12/site-packages/numpy/_core/__init__.py", line 24, in <module>
-    from . import multiarray
-  File "/home/user/.pylocal/lib/python3.12/site-packages/numpy/_core/multiarray.py", line 11, in <module>
-    from . import _multiarray_umath, overrides
-  File "/home/user/.pylocal/lib/python3.12/site-packages/numpy/_core/overrides.py", line 6, in <module>
-    from numpy._core._multiarray_umath import (
-ModuleNotFoundError: No module named 'numpy._core._multiarray_umath'
+==================================================
+Treatment Leakage Evaluation (Minimal)
+Batches=10, Inst=1000, Para=5, Tok=30
 
-The above exception was the direct cause of the following exception:
+[1] no_adjustment (baseline)...
+    bias=2.855, sd=0.116
+[2] no_distillation...
+    bias=1.041, sd=0.060
+[3] similarity distiller...
+    bias=1.068, sd=0.061
+[4] topic_finder...
+    bias=2.854, sd=0.117
 
-Traceback (most recent call last):
-  File "/home/user/method/evaluate_main.py", line 9, in <module>
-    import numpy as np
-  File "/home/user/.pylocal/lib/python3.12/site-packages/numpy/__init__.py", line 112, in <module>
-    from numpy.__config__ import show_config
-  File "/home/user/.pylocal/lib/python3.12/site-packages/numpy/__config__.py", line 4, in <module>
-    from numpy._core._multiarray_umath import (
-  File "/home/user/.pylocal/lib/python3.12/site-packages/numpy/_core/__init__.py", line 85, in <module>
-    raise ImportError(msg) from exc
-ImportError: 
-
-IMPORTANT: PLEASE READ THIS FOR ADVICE ON HOW TO SOLVE THIS ISSUE!
-
-Importing the numpy C-extensions failed. This error can happen for
-many reasons, often due to issues with your setup or how NumPy was
-installed.
-The following compiled module files exist, but seem incompatible
-with with either python 'cpython-311' or the platform 'linux':
-
-  * _multiarray_umath.cpython-312-x86_64-linux-gnu.so
-
-We have compiled some common reasons and troubleshooting tips at:
-
-    https://numpy.org/devdocs/user/troubleshooting-importerror.html
-
-Please note and check the following:
-
-  * The Python version is: Python 3.11 from "/usr/local/bin/python3"
-  * The NumPy version is: "2.4.4"
-
-and make sure that they are the versions you expect.
-
-Please carefully study the information and documentation linked above.
-This is unlikely to be a NumPy issue but will be caused by a bad install
-or environment on your machine.
-
-Original error was: No module named 'numpy._core._multiarray_umath'
-
+Saved: scoring/scores.json
+==================================================
