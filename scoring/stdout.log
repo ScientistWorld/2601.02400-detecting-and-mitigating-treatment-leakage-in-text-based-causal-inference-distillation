@@ -1,15 +1,1 @@
-==================================================
-Treatment Leakage Evaluation (Minimal)
-Batches=10, Inst=1000, Para=5, Tok=30
-
-[1] no_adjustment (baseline)...
-    bias=1.879, sd=0.083
-[2] no_distillation...
-    bias=1.788, sd=0.078
-[3] similarity distiller...
-    bias=1.789, sd=0.080
-[4] topic_finder...
-    bias=1.880, sd=0.085
-
-Saved: scoring/scores.json
-==================================================
+/home/user/scripts/run.sh: line 41: /usr/bin/python3: No such file or directory
