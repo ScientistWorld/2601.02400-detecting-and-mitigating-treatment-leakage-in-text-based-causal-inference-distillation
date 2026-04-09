@@ -11,19 +11,26 @@ N_TOKENS_PER_PARAGRAPH: 40
   Running no_adjustment...
     no_adjustment: bias=1.8791, sd=0.0833, rmse=1.8809
   Running no_distillation...
-Traceback (most recent call last):
-  File "/home/user/method/evaluate_main.py", line 241, in <module>
-    run_quick_eval(output)
-  File "/home/user/method/evaluate_main.py", line 183, in run_quick_eval
-    bias_nd, sd_nd, rmse_nd = run_experiment('none', 0.0, use_text=True, n_batches=N_BATCHES)
-                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/user/method/evaluate_main.py", line 144, in run_experiment
-    ate = run_batch(seed, distiller_name, stringency, use_text)
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/user/method/evaluate_main.py", line 75, in run_batch
-    doc_vectors, _ = documents_to_tfidf_features(docs_text, max_features=256)
-                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/user/method/synthetic_data.py", line 183, in documents_to_tfidf_features
-    vectorizer = TfidfVectorizer(max_features=max_features, lowercase=False)
-                 ^^^^^^^^^^^^^^^
-NameError: name 'TfidfVectorizer' is not defined
+    no_distillation: bias=1.7468, sd=0.0850, rmse=1.7489
+  Running topic_finder stringency sweep...
+    topic_finder n_remove=1: bias=1.8748, sd=0.0837, rmse=1.8766
+    topic_finder n_remove=2: bias=1.8777, sd=0.0838, rmse=1.8796
+    topic_finder n_remove=3: bias=1.8788, sd=0.0835, rmse=1.8807
+    topic_finder n_remove=4: bias=1.8783, sd=0.0842, rmse=1.8802
+    topic_finder n_remove=5: bias=1.8784, sd=0.0840, rmse=1.8803
+    BEST topic_finder (n_remove=1): bias=1.8748, sd=0.0837
+
+[Exp 2] Stringency ablation
+------------------------------------------------------------
+  topic_finder_lenient (n_remove=1): bias=1.8748, sd=0.0837
+  topic_finder_moderate (n_remove=3): bias=1.8788, sd=0.0835
+  topic_finder_stringent (n_remove=5): bias=1.8784, sd=0.0840
+
+[Exp 3] No adjustment vs distillation
+------------------------------------------------------------
+  no_adjustment: bias=1.8791
+  no_distillation: bias=1.7468
+  topic_finder_best: bias=1.8748
+
+Results written to scoring/scores.json
+============================================================
