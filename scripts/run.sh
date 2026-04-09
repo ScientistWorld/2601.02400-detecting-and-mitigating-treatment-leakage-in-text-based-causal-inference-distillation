@@ -9,7 +9,7 @@
 
 cd /home/user
 
-# Configuration - small by default, override via env
+# Configuration
 export N_BATCHES=${N_BATCHES:-10}
 export N_INSTANCES=${N_INSTANCES:-1000}
 
@@ -22,15 +22,24 @@ echo "Start time: $(date)"
 
 # Verify python is available
 echo "Python version:"
-/usr/local/bin/python3 --version || echo "Python3 not found!"
+/usr/local/bin/python3 --version
 
-# Run the evaluation
+# Test import
+echo "Testing imports..."
+/usr/local/bin/python3 -c "import numpy; import scipy; import sklearn; print('All packages OK')"
+
+# Run the evaluation with output capture
 echo "Running evaluation..."
-/usr/local/bin/python3 method/evaluate_main.py scoring/scores.json
+mkdir -p scoring
+/usr/local/bin/python3 method/evaluate_main.py scoring/scores.json > scoring/stdout.log 2>&1
 RESULT=$?
 
+echo "Exit code: $RESULT"
+echo "Stdout/stderr captured in scoring/stdout.log"
+cat scoring/stdout.log
+
 echo "=========================================="
-echo "Job complete (exit code: $RESULT)"
+echo "Job complete"
 echo "End time: $(date)"
 echo "=========================================="
 
