@@ -2,4 +2,4 @@ action: submit
 gpus: 0
 test: false
 milestone: method_runs
-notes: "Setup verified working (9 packages installed, rc=0). Job should now run end-to-end with 20 batches."
+notes: "Memory-optimized: 10 batches x 1000 instances x 10 paragraphs x 40 tokens. Focused core claim: topic_finder distillation vs no_distillation bias comparison."
