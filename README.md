@@ -170,6 +170,11 @@ Three metrics are used to evaluate the quality of ATE estimates after text disti
 - **GPU**: 0.0h
 - **Jobs**: 10 total (3 completed, 6 failed)
 
+### Iteration 2: glm-5.1
+- **Milestone**: `none` | **Status**: done
+- **GPU**: 0.0h
+- **Jobs**: 10 total (3 completed, 6 failed)
+
 
 ---
 
