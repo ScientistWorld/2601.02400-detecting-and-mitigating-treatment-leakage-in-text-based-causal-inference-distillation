@@ -1,5 +1,5 @@
-action: pending
+action: submit
 gpus: 1
 test: false
-milestone: none
-notes: "workspace assessment"
+milestone: method_runs
+notes: "Full text distillation evaluation: 20 batches, 3000 inst/batch, all 4 methods at multiple stringency levels. Tests core claim that distillation reduces ATE bias."

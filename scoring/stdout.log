@@ -1,15 +1,6 @@
-==================================================
-Treatment Leakage Evaluation (Minimal)
-Batches=10, Inst=1000, Para=5, Tok=30
+============================================================
+Treatment Leakage Text Distillation Evaluation
+Batches=20, Instances=3000, Paragraphs=20, Tokens=50
+True ATE=1.0
 
-[1] no_adjustment (baseline)...
-    bias=2.855, sd=0.116
-[2] no_distillation...
-    bias=1.041, sd=0.060
-[3] similarity distiller...
-    bias=1.068, sd=0.061
-[4] topic_finder...
-    bias=2.854, sd=0.117
-
-Saved: scoring/scores.json
-==================================================
+[1/7] no_adjustment (X only)...
