@@ -1,6 +1,29 @@
 ============================================================
 Treatment Leakage Text Distillation Evaluation
-Batches=20, Instances=3000, Paragraphs=20, Tokens=50
+Batches=10, Instances=1000, Paragraphs=20, Tokens=50
 True ATE=1.0
 
 [1/7] no_adjustment (X only)...
+       bias=1.7206, sd=0.0839, rmse=1.7226
+[2/7] no_distillation (full text)...
+       bias=0.5363, sd=0.0390, rmse=0.5377
+[3/7] similarity distiller (stringency sweep)...
+Traceback (most recent call last):
+  File "/home/user/method/evaluate_main.py", line 266, in <module>
+    main()
+  File "/home/user/method/evaluate_main.py", line 157, in main
+    b, s, r = run_experiment('similarity', stringency=thresh)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/method/evaluate_main.py", line 124, in run_experiment
+    ate = run_batch(seed, method_key, stringency, use_text)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/method/evaluate_main.py", line 73, in run_batch
+    distilled = dist.fit_transform(docs_text, T)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/method/distillers.py", line 91, in fit_transform
+    return self.transform(documents)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/method/distillers.py", line 79, in transform
+    norm_treatment = np.sqrt(float(self.treatment_corpus_vector.multiply(self.treatment_corpus_vector).sum()))
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'matrix' object has no attribute 'multiply'

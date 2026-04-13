@@ -2,4 +2,4 @@ action: submit
 gpus: 1
 test: false
 milestone: method_runs
-notes: "Full text distillation evaluation: 20 batches, 3000 inst/batch, all 4 methods at multiple stringency levels. Tests core claim that distillation reduces ATE bias."
+notes: "Full evaluation: 10 batches x 1000 inst, all 4 methods with thread limits to avoid OOM"
