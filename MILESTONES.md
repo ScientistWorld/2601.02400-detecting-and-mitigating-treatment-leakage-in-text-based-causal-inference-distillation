@@ -10,4 +10,3 @@
 - Fixed TopicFinderDistiller: 50 SVD dims (was 10)
 - Fixed INLPDistiller: proper matrix dimensions
 - Resubmitting to get full distillation results across all methods
-- Completed at milestone `none`.

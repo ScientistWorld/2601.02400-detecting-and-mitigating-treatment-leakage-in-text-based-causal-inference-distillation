@@ -2,4 +2,4 @@ action: submit
 gpus: 1
 test: false
 milestone: method_runs
-notes: "Full evaluation: 10 batches x 1000 inst, all 4 methods with thread limits to avoid OOM"
+notes: "Fixed SimilarityBasedDistiller crash (numpy array vs matrix), resubmitting with full evaluation 10x1000"
