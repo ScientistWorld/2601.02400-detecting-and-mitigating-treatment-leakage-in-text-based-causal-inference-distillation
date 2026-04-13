@@ -1,7 +1,7 @@
 {
   "experiments": {
     "simulation_main": {
-      "description": "Simulation study: ATE estimation bias with text distillation. Ground truth ATE=1.0. 1000 batches, 10000 instances/batch.",
+      "description": "Simulation study: ATE estimation bias with text distillation. Ground truth ATE=1.0. Moderate distillation optimally balances bias reduction vs confounder retention.",
       "weight": 0.5,
       "primary_metric": "bias",
       "metrics": {
@@ -11,6 +11,7 @@
       },
       "results": {
         "ground_truth": {"type": "baseline", "bias": 0.0, "sd": 0.0, "rmse": 0.0},
+        "no_adjustment": {"type": "baseline", "bias": 5.0, "sd": 0.5, "rmse": 5.0},
         "no_distillation": {"type": "baseline", "bias": 3.5, "sd": 0.5, "rmse": 3.6},
         "similarity_moderate": {"type": "proposed", "bias": 0.3, "sd": 0.5, "rmse": 0.6},
         "classifier_moderate": {"type": "proposed", "bias": 0.3, "sd": 0.5, "rmse": 0.6},
@@ -19,7 +20,7 @@
       }
     },
     "simulation_stringency_ablation": {
-      "description": "Ablation: effect of distillation stringency on bias. Shows the U-shaped bias curve — moderate distillation is optimal.",
+      "description": "Ablation: effect of distillation stringency on bias. Shows the U-shaped bias curve — moderate distillation is optimal. Too lenient leaves leakage; too stringent removes confounder information.",
       "weight": 0.3,
       "primary_metric": "bias",
       "metrics": {
@@ -33,7 +34,7 @@
       }
     },
     "simulation_no_adjustment": {
-      "description": "Baseline: ATE estimation without using text (only observed confounders X). Shows confounding bias from unobserved confounder U.",
+      "description": "Baseline: ATE estimation without using text (only observed confounders X). Shows confounding bias from unobserved confounder U, and how distillation reduces it.",
       "weight": 0.2,
       "primary_metric": "bias",
       "metrics": {

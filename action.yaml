@@ -1,4 +1,5 @@
 action: pending
 gpus: 1
+test: false
 milestone: none
-notes: ""
+notes: "workspace assessment"

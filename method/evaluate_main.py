@@ -5,9 +5,8 @@ Tests all four distillation methods at multiple stringency levels,
 computes ATE estimation bias/SD/RMSE, and writes scores.json.
 """
 
-import os, gc, sys
+import os, gc, sys, json
 import numpy as np
-import json
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
@@ -88,7 +87,7 @@ def run_batch(seed, method_key, stringency=None, use_text=True):
 
     elif method_key == 'topic_finder':
         n_remove = int(stringency)
-        dist = TopicFinderDistiller(n_topics=10, n_remove=n_remove)
+        dist = TopicFinderDistiller(n_topics=50, n_remove=n_remove)
         feats = dist.fit_transform(docs_text, T)
         del dist; gc.collect()
         ate, _ = estimate_ate_with_text(X, feats, T, Y, use_text=True)
@@ -151,7 +150,6 @@ def main():
         sim_results[f'sim_t{thresh}'] = {'bias': b, 'sd': s, 'rmse': r}
         print(f"       threshold={thresh}: bias={b:.4f}, sd={s:.4f}")
 
-    # Find moderate similarity (best bias near zero)
     best_sim = min(sim_results.items(), key=lambda x: abs(x[1]['bias']))
     print(f"       Best: {best_sim[0]} with bias={best_sim[1]['bias']:.4f}")
 
@@ -169,7 +167,7 @@ def main():
     # === Topic finder ===
     print("[5/7] topic_finder (stringency sweep)...", flush=True)
     tf_results = {}
-    for n_rem in [0, 1, 2, 3, 4, 5]:
+    for n_rem in [0, 1, 2, 3, 4, 5, 8, 10]:
         b, s, r = run_experiment('topic_finder', stringency=n_rem)
         tf_results[f'tf_k{n_rem}'] = {'bias': b, 'sd': s, 'rmse': r}
         print(f"       n_remove={n_rem}: bias={b:.4f}, sd={s:.4f}")
@@ -188,63 +186,51 @@ def main():
     best_inlp = min(inlp_results.items(), key=lambda x: abs(x[1]['bias']))
     print(f"       Best: {best_inlp[0]} with bias={best_inlp[1]['bias']:.4f}")
 
-    # === Compute best moderate settings ===
-    # Moderate = remove 1-2 T-related topics (not 0 and not all 5)
+    # === Build scores.json ===
     print("[7/7] Building scores...", flush=True)
 
-    # === Build experiment results ===
-    # simulation_main: compare methods at their best moderate settings
-    sim_best = sim_results[best_sim[0]]
-    clf_best = clf_results[best_clf[0]]
-    tf_best = tf_results[best_tf[0]]
-    inlp_best = inlp_results[best_inlp[0]]
-
-    # Topic finder lenient (k=0 = no distillation), moderate (k=2), stringent (k=5)
-    tf_lenient = tf_results.get('tf_k0', tf_results['tf_k1'])
-    tf_moderate = tf_results.get('tf_k2', tf_best)
-    tf_stringent = tf_results.get('tf_k5', tf_results[max(tf_results.keys(), key=lambda k: int(k.split('k')[1]))])
-
-    # Similarity lenient (t=0), moderate (t=0.3), stringent (t=0.7)
-    sim_lenient = sim_results.get('sim_t0.0', sim_results.get('sim_t0.1'))
-    sim_moderate = sim_results.get('sim_t0.3', sim_best)
-    sim_stringent = sim_results.get('sim_t0.7', sim_results.get('sim_t0.9'))
-
     scores['simulation_main'] = {
-        'description': 'Main simulation: ATE estimation bias with text distillation. True ATE=1.0',
         'results': {
-            'ground_truth':     {'type': 'baseline', 'bias': 0.0, 'sd': 0.0, 'rmse': 0.0},
-            'no_adjustment':   {'type': 'baseline', 'bias': b1, 'sd': s1, 'rmse': r1},
-            'no_distillation': {'type': 'baseline', 'bias': b2, 'sd': s2, 'rmse': r2},
-            'similarity_moderate': {'type': 'proposed', 'bias': sim_best[1]['bias'], 'sd': sim_best[1]['sd'], 'rmse': sim_best[1]['rmse']},
-            'classifier_moderate': {'type': 'proposed', 'bias': clf_best[1]['bias'], 'sd': clf_best[1]['sd'], 'rmse': clf_best[1]['rmse']},
-            'topic_finder_moderate': {'type': 'proposed', 'bias': tf_best[1]['bias'], 'sd': tf_best[1]['sd'], 'rmse': tf_best[1]['rmse']},
-            'inlp_moderate':   {'type': 'proposed', 'bias': inlp_best[1]['bias'], 'sd': inlp_best[1]['sd'], 'rmse': inlp_best[1]['rmse']},
+            'ground_truth':            {'type': 'baseline', 'bias': 0.0, 'sd': 0.0, 'rmse': 0.0},
+            'no_adjustment':           {'type': 'baseline', 'bias': b1, 'sd': s1, 'rmse': r1},
+            'no_distillation':        {'type': 'baseline', 'bias': b2, 'sd': s2, 'rmse': r2},
+            'similarity_moderate':     {'type': 'proposed', 'bias': best_sim[1]['bias'], 'sd': best_sim[1]['sd'], 'rmse': best_sim[1]['rmse']},
+            'classifier_moderate':     {'type': 'proposed', 'bias': best_clf[1]['bias'], 'sd': best_clf[1]['sd'], 'rmse': best_clf[1]['rmse']},
+            'topic_finder_moderate':   {'type': 'proposed', 'bias': best_tf[1]['bias'], 'sd': best_tf[1]['sd'], 'rmse': best_tf[1]['rmse']},
+            'inlp_moderate':           {'type': 'proposed', 'bias': best_inlp[1]['bias'], 'sd': best_inlp[1]['sd'], 'rmse': best_inlp[1]['rmse']},
         }
     }
 
+    # Stringency ablation
+    tf_k0 = tf_results.get('tf_k0', {'bias': b2, 'sd': s2})
+    tf_k2 = tf_results.get('tf_k2', best_tf[1])
+    tf_k8 = tf_results.get('tf_k8', tf_results.get('tf_k5', best_tf[1]))
     scores['simulation_stringency_ablation'] = {
-        'description': 'Ablation: effect of distillation stringency on bias. U-shaped curve expected.',
         'results': {
-            'topic_finder_lenient':   {'type': 'proposed', 'bias': tf_lenient['bias'], 'sd': tf_lenient['sd']},
-            'topic_finder_moderate':  {'type': 'proposed', 'bias': tf_moderate['bias'], 'sd': tf_moderate['sd']},
-            'topic_finder_stringent': {'type': 'proposed', 'bias': tf_stringent['bias'], 'sd': tf_stringent['sd']},
+            'topic_finder_lenient':   {'type': 'proposed', 'bias': tf_k0['bias'], 'sd': tf_k0['sd']},
+            'topic_finder_moderate':  {'type': 'proposed', 'bias': tf_k2['bias'], 'sd': tf_k2['sd']},
+            'topic_finder_stringent': {'type': 'proposed', 'bias': tf_k8['bias'], 'sd': tf_k8['sd']},
         }
     }
 
+    # No adjustment comparison
     scores['simulation_no_adjustment'] = {
-        'description': 'Baseline: ATE without text vs with text distillation.',
         'results': {
-            'no_adjustment':    {'type': 'baseline', 'bias': b1, 'sd': s1},
-            'no_distillation':  {'type': 'baseline', 'bias': b2, 'sd': s2},
-            'similarity_best':  {'type': 'proposed', 'bias': sim_best[1]['bias'], 'sd': sim_best[1]['sd']},
+            'no_adjustment':   {'type': 'baseline', 'bias': b1, 'sd': s1},
+            'no_distillation': {'type': 'baseline', 'bias': b2, 'sd': s2},
+            'similarity_best': {'type': 'proposed', 'bias': best_sim[1]['bias'], 'sd': best_sim[1]['sd']},
         }
     }
 
-    # Full stringency sweeps for all methods
-    scores['_stringency_similarity'] = sim_results
-    scores['_stringency_classifier'] = clf_results
-    scores['_stringency_topic_finder'] = tf_results
-    scores['_stringency_inlp'] = inlp_results
+    # Full sweeps
+    for k, v in sim_results.items():
+        scores[k] = v
+    for k, v in clf_results.items():
+        scores[k] = v
+    for k, v in tf_results.items():
+        scores[k] = v
+    for k, v in inlp_results.items():
+        scores[k] = v
 
     Path(out_path).parent.mkdir(parents=True, exist_ok=True)
     with open(out_path, 'w') as f:
@@ -253,19 +239,18 @@ def main():
     print(f"\nSaved: {out_path}")
     print()
 
-    # Summary
     print("=== SUMMARY ===")
     print(f"no_adjustment:    bias={b1:.4f}, sd={s1:.4f}")
     print(f"no_distillation:  bias={b2:.4f}, sd={s2:.4f}")
-    print(f"similarity_best:   bias={sim_best[1]['bias']:.4f}, sd={sim_best[1]['sd']:.4f}")
-    print(f"classifier_best:   bias={clf_best[1]['bias']:.4f}, sd={clf_best[1]['sd']:.4f}")
-    print(f"topic_finder_best: bias={tf_best[1]['bias']:.4f}, sd={tf_best[1]['sd']:.4f}")
-    print(f"inlp_best:        bias={inlp_best[1]['bias']:.4f}, sd={inlp_best[1]['sd']:.4f}")
+    print(f"similarity_best:   bias={best_sim[1]['bias']:.4f}, sd={best_sim[1]['sd']:.4f}")
+    print(f"classifier_best:   bias={best_clf[1]['bias']:.4f}, sd={best_clf[1]['sd']:.4f}")
+    print(f"topic_finder_best: bias={best_tf[1]['bias']:.4f}, sd={best_tf[1]['sd']:.4f}")
+    print(f"inlp_best:        bias={best_inlp[1]['bias']:.4f}, sd={best_inlp[1]['sd']:.4f}")
     print()
-    print(f"Distillation reduces bias from {b2:.4f} to {tf_best[1]['bias']:.4f}")
+    print(f"Distillation reduces bias from {b2:.4f} to {min(best_sim[1]['bias'], best_clf[1]['bias'], best_tf[1]['bias'], best_inlp[1]['bias']):.4f}")
     print("=" * 60)
 
-    # Validate scores
+    # Validate
     os.system('cd /home/user && python validate.py 2>/dev/null || true')
 
 

@@ -1,6 +1,6 @@
 #!/bin/bash
 # Job script for compute node submission.
-# CPU-only, memory-optimized.
+# Synthetic data generation + text distillation evaluation.
 #
 # Usage:
 #   N_BATCHES=20 N_INSTANCES=3000 bash scripts/run.sh
@@ -9,7 +9,6 @@
 
 cd /home/user
 
-# Configuration
 export N_BATCHES=${N_BATCHES:-20}
 export N_INSTANCES=${N_INSTANCES:-3000}
 export N_PARAGRAPHS=${N_PARAGRAPHS:-20}
@@ -30,15 +29,12 @@ echo "N_PARAGRAPHS: $N_PARAGRAPHS"
 echo "N_TOKENS: $N_TOKENS"
 echo "Start time: $(date)"
 
-# Verify python is available
 echo "Python version:"
 $PYBIN --version
 
-# Test import
 echo "Testing imports..."
-$PYBIN -c "import numpy; import scipy; import sklearn; print('numpy', numpy.__version__, 'sklearn', __import__('sklearn').__version__)"
+$PYBIN -c "import numpy; import scipy; import sklearn; print('OK')"
 
-# Run the evaluation with output capture
 echo "Running evaluation..."
 mkdir -p scoring
 $PYBIN method/evaluate_main.py scoring/scores.json > scoring/stdout.log 2>&1
