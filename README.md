@@ -182,6 +182,5 @@ Three metrics are used to evaluate the quality of ATE estimates after text disti
 
 **Current: none**
 
-## Progress Log
-
 ## Stop Justification
+- Completed at milestone `none`.
