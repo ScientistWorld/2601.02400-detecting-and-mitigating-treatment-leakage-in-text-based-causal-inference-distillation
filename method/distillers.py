@@ -20,6 +20,7 @@ from sklearn.linear_model import LogisticRegression, RidgeClassifier
 from sklearn.decomposition import TruncatedSVD
 from sklearn.feature_selection import f_classif
 from sklearn.model_selection import KFold
+from scipy.sparse import csr_matrix
 import warnings
 
 MAX_FEATURES = 256  # matches paper's 256 most frequent terms
@@ -58,8 +59,10 @@ class SimilarityBasedDistiller:
 
         if len(treatment_corpus) > 0:
             treatment_vectors = self.vectorizer.transform(treatment_corpus)
-            # .mean(axis=0) returns a sparse matrix; flatten to 1D array for .dot operations
-            self.treatment_corpus_vector = np.asarray(treatment_vectors.mean(axis=0)).flatten()
+            # Mean across treated documents gives the centroid
+            tc_sparse = treatment_vectors.mean(axis=0)
+            # Convert to dense 1D array
+            self.treatment_corpus_vector = np.asarray(tc_sparse).flatten()
         self.is_fitted = True
 
     def transform(self, documents: List[List[str]]) -> List[List[str]]:
@@ -69,19 +72,25 @@ class SimilarityBasedDistiller:
         if self.treatment_corpus_vector is None:
             return documents
 
+        # Convert treatment centroid to sparse for efficient dot product
+        from scipy.sparse import csr_matrix
+        tc_vec = csr_matrix(self.treatment_corpus_vector)
+        norm_tc_sq = float(tc_vec.multiply(tc_vec).sum())
+        norm_tc = np.sqrt(norm_tc_sq) if norm_tc_sq > 0 else 0.0
+
         distilled = []
-        tc_vec = self.treatment_corpus_vector
-        norm_treatment = np.linalg.norm(tc_vec)
         for doc in documents:
             kept_passages = []
             for passage in doc:
                 if not passage.strip():
                     continue
                 vec = self.vectorizer.transform([passage])
-                vec_dense = np.asarray(vec).flatten()
-                norm_passage = np.linalg.norm(vec_dense)
-                if norm_passage > 0 and norm_treatment > 0:
-                    sim = float(np.dot(vec_dense, tc_vec) / (norm_passage * norm_treatment))
+                # Sparse cosine similarity
+                norm_p_sq = float(vec.multiply(vec).sum())
+                norm_p = np.sqrt(norm_p_sq) if norm_p_sq > 0 else 0.0
+                if norm_p > 0 and norm_tc > 0:
+                    dot = float(vec.multiply(tc_vec).sum())
+                    sim = dot / (norm_p * norm_tc)
                 else:
                     sim = 0.0
                 if sim <= self.threshold:
