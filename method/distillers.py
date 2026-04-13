@@ -58,7 +58,8 @@ class SimilarityBasedDistiller:
 
         if len(treatment_corpus) > 0:
             treatment_vectors = self.vectorizer.transform(treatment_corpus)
-            self.treatment_corpus_vector = treatment_vectors.mean(axis=0)
+            # .mean(axis=0) returns a sparse matrix; flatten to 1D array for .dot operations
+            self.treatment_corpus_vector = np.asarray(treatment_vectors.mean(axis=0)).flatten()
         self.is_fitted = True
 
     def transform(self, documents: List[List[str]]) -> List[List[str]]:
@@ -69,16 +70,18 @@ class SimilarityBasedDistiller:
             return documents
 
         distilled = []
+        tc_vec = self.treatment_corpus_vector
+        norm_treatment = np.linalg.norm(tc_vec)
         for doc in documents:
             kept_passages = []
             for passage in doc:
                 if not passage.strip():
                     continue
                 vec = self.vectorizer.transform([passage])
-                norm_passage = np.sqrt(float(vec.multiply(vec).sum()))
-                norm_treatment = np.sqrt(float(self.treatment_corpus_vector.multiply(self.treatment_corpus_vector).sum()))
+                vec_dense = np.asarray(vec).flatten()
+                norm_passage = np.linalg.norm(vec_dense)
                 if norm_passage > 0 and norm_treatment > 0:
-                    sim = float(vec.multiply(self.treatment_corpus_vector).sum()) / (norm_passage * norm_treatment)
+                    sim = float(np.dot(vec_dense, tc_vec) / (norm_passage * norm_treatment))
                 else:
                     sim = 0.0
                 if sim <= self.threshold:
