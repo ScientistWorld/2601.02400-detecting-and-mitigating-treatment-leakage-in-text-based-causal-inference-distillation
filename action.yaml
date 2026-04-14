@@ -1,5 +1,8 @@
-action: submit
+# IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
+# Do NOT sleep, poll, or wait for jobs. The system reads this file
+# only after your turn ends. Sleeping blocks the entire pipeline.
+action: pending
 gpus: 1
 test: false
-milestone: method_runs
-notes: "Fixed SimilarityBasedDistiller crash (numpy array vs matrix), resubmitting with full evaluation 10x1000"
+milestone: none
+notes: ""

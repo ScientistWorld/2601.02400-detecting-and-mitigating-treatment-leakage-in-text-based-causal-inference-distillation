@@ -8,30 +8,52 @@ True ATE=1.0
 [2/7] no_distillation (full text)...
        bias=0.5363, sd=0.0390, rmse=0.5377
 [3/7] similarity distiller (stringency sweep)...
+       threshold=0.0: bias=0.6977, sd=0.1683
+       threshold=0.1: bias=0.6764, sd=0.1506
+       threshold=0.3: bias=0.6043, sd=0.1128
+       threshold=0.5: bias=0.6064, sd=0.0953
+       threshold=0.7: bias=0.5366, sd=0.0389
+       threshold=0.9: bias=0.5363, sd=0.0390
+       Best: sim_t0.9 with bias=0.5363
+[4/7] classifier distiller (stringency sweep)...
+       threshold=0.99: bias=0.5363, sd=0.0390
+       threshold=0.8: bias=0.5773, sd=0.0846
+       threshold=0.5: bias=0.6821, sd=0.2300
+       threshold=0.3: bias=0.6955, sd=0.2365
+       threshold=0.1: bias=1.0099, sd=0.5904
+       threshold=0.01: bias=1.7206, sd=0.0839
+       Best: clf_t0.99 with bias=0.5363
+[5/7] topic_finder (stringency sweep)...
+       n_remove=0: bias=0.5366, sd=0.0391
+       n_remove=1: bias=1.7165, sd=0.1752
+       n_remove=2: bias=1.8378, sd=0.2216
+       n_remove=3: bias=1.7178, sd=0.0835
+       n_remove=4: bias=1.7181, sd=0.0834
+       n_remove=5: bias=1.7183, sd=0.0834
+       n_remove=8: bias=1.7180, sd=0.0835
+       n_remove=10: bias=1.7181, sd=0.0835
+       Best: tf_k0 with bias=0.5366
+[6/7] INLP (stringency sweep)...
 Traceback (most recent call last):
   File "/home/user/method/evaluate_main.py", line 266, in <module>
     main()
-  File "/home/user/method/evaluate_main.py", line 157, in main
-    b, s, r = run_experiment('similarity', stringency=thresh)
-              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/method/evaluate_main.py", line 190, in main
+    b, s, r = run_experiment('inlp', stringency=n_iter)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/home/user/method/evaluate_main.py", line 124, in run_experiment
     ate = run_batch(seed, method_key, stringency, use_text)
           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/user/method/evaluate_main.py", line 73, in run_batch
-    distilled = dist.fit_transform(docs_text, T)
-                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/user/method/distillers.py", line 94, in fit_transform
-    return self.transform(documents)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/user/method/distillers.py", line 82, in transform
-    norm_passage = np.linalg.norm(vec_dense)
-                   ^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.11/site-packages/numpy/linalg/_linalg.py", line 2767, in norm
-    sqnorm = x.dot(x)
-             ^^^^^^^^
-  File "/usr/local/lib/python3.11/site-packages/scipy/sparse/_matrix.py", line 45, in __mul__
-    return self._matmul_dispatch(other)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.11/site-packages/scipy/sparse/_base.py", line 824, in _matmul_dispatch
-    raise ValueError(
-ValueError: matmul: dimension mismatch with signature (n,k=256),(k=1,m)->(n,m)
+  File "/home/user/method/evaluate_main.py", line 108, in run_batch
+    feats = dist.fit_transform(docs_text, T)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/method/distillers.py", line 308, in fit_transform
+    self.fit(documents, treatment_labels)
+  File "/home/user/method/distillers.py", line 273, in fit
+    doc_vectors_norm = doc_vectors.multiply(1 / norms)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/scipy/sparse/_base.py", line 497, in multiply
+    return self._multiply_2d_with_broadcasting(other)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/scipy/sparse/_compressed.py", line 379, in _multiply_2d_with_broadcasting
+    raise ValueError(f"inconsistent shapes {self.shape} and {other.shape}")
+ValueError: inconsistent shapes (1000, 256) and (1000,)
