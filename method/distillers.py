@@ -270,7 +270,9 @@ class INLPDistiller:
 
         norms = np.sqrt(doc_vectors.multiply(doc_vectors).sum(axis=1).A1)
         norms[norms == 0] = 1
-        doc_vectors_norm = doc_vectors.multiply(1 / norms)
+        inv_norms = 1.0 / norms
+        from scipy.sparse import diags
+        doc_vectors_norm = doc_vectors @ diags(inv_norms)
 
         current = doc_vectors_norm.toarray()
         self.projection_matrices = []
@@ -297,7 +299,9 @@ class INLPDistiller:
 
         norms = np.sqrt(doc_vectors.multiply(doc_vectors).sum(axis=1).A1)
         norms[norms == 0] = 1
-        doc_vectors_norm = doc_vectors.multiply(1 / norms)
+        inv_norms = 1.0 / norms
+        from scipy.sparse import diags
+        doc_vectors_norm = doc_vectors @ diags(inv_norms)
 
         current = doc_vectors_norm.toarray()
         for P in self.projection_matrices:
