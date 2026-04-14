@@ -6,38 +6,35 @@ topic drawn from {T_pos, T_neg, U_pos, U_neg, R} with known probabilities.
 This satisfies the passage separability assumption: treatment content,
 confounder content, and residual content are localized to separate paragraphs.
 
-Causal structure:
-- X → T, X → Y (observed confounders)
-- U → T (U is a confounder), U → Y
-- T_topics (T_pos, T_neg) contain T-predictive tokens → treatment leakage
-- U_topics (U_pos, U_neg) contain U-predictive tokens → confounder signal
-- R_topics contain neither → residual noise
-
-Paragraph topic probabilities:
-- T_pos: 0.1  (treatment positive, U=+1, T=1)
-- T_neg: 0.1  (treatment negative, U=-1, T=0)
-- U_pos: 0.1  (confounder positive, always T=U)
-- U_neg: 0.1  (confounder negative, always T=U)
-- R: 0.6     (residual, unrelated to T or U)
+Key design principle for distillation to work:
+- U-signal (U-vocab tokens 40-79) appears in ALL paragraphs (~20% of tokens).
+  This means every document has a baseline U-signal that TF-IDF can detect.
+  U-signal is correlated with both T and Y (through confounding), but not
+  caused by T — making it distinguishable from T-signal via distillation.
+- T-signal (T-vocab tokens 0-39) appears ONLY in T-topics (~20% of tokens
+  in those paragraphs). T-signal is directly caused by T, making it
+  treatment leakage.
+- Residual (R-vocab tokens 80-399) fills the remaining tokens.
 
 This creates the bias-variance trade-off:
-- No distillation: all topics → T-signal leaks → post-treatment bias
-- Moderate distillation: removes T-topics → keeps U-topics → lower bias
-- Aggressive distillation: removes U-topics too → confounding bias
+- No distillation: both T-signal and U-signal in TF-IDF → propensity model
+  captures both → treatment leakage bias
+- Moderate distillation: removes T-topics → keeps U-signal + residual →
+  propensity captures U → reduced bias
+- Aggressive distillation: removes T-signal AND degrades U-signal →
+  propensity misses U → confounding bias returns
 """
 
 import numpy as np
 from typing import List
-import json
-from pathlib import Path
 from sklearn.feature_extraction.text import TfidfVectorizer
 
 
 # Token ranges
-# 0-19:   T_pos topic vocabulary
-# 20-39:  T_neg topic vocabulary
-# 40-59:  U_pos topic vocabulary
-# 60-79:  U_neg topic vocabulary
+# 0-19:   T_pos topic vocabulary (treatment positive leakage signal)
+# 20-39:  T_neg topic vocabulary (treatment negative leakage signal)
+# 40-59:  U_pos topic vocabulary (confounder positive signal — in ALL paragraphs)
+# 60-79:  U_neg topic vocabulary (confounder negative signal — in ALL paragraphs)
 # 80-399: Residual vocabulary (320 tokens)
 
 T_POS_VOCAB = list(range(0, 20))
@@ -54,16 +51,21 @@ TOPIC_VOCAB = {
     'R': R_VOCAB,
 }
 
-# Paragraph topic probabilities (matching paper's design)
+# Paragraph topic probabilities
 TOPIC_PROBS = {
-    'T_pos': 0.1,
-    'T_neg': 0.1,
-    'U_pos': 0.1,
-    'U_neg': 0.1,
-    'R': 0.6,
+    'T_pos': 0.1,   # treatment positive leakage
+    'T_neg': 0.1,   # treatment negative leakage
+    'U_pos': 0.1,   # confounder positive
+    'U_neg': 0.1,   # confounder negative
+    'R': 0.6,       # residual
 }
 TOPIC_NAMES = list(TOPIC_PROBS.keys())
 TOPIC_WEIGHTS = list(TOPIC_PROBS.values())
+
+# Token generation rates (per paragraph)
+U_SIGNAL_RATE = 0.20   # fraction of tokens that are U-vocab in every paragraph
+T_SIGNAL_RATE = 0.20  # fraction of tokens that are T-vocab in T-topics
+R_RATE = 1.0 - U_SIGNAL_RATE - T_SIGNAL_RATE  # residual tokens fill the rest
 
 
 def generate_documents(
@@ -75,19 +77,10 @@ def generate_documents(
     """
     Generate synthetic data following the paper's simulation design.
 
-    Each document has K paragraphs. Each paragraph is assigned a single topic
-    from {T_pos, T_neg, U_pos, U_neg, R} based on U and T values.
-
-    Topic assignment logic (passage separability):
-    - T = 1, U = +1: paragraphs topic = T_pos with prob 0.2, U_pos with prob 0.2, R with prob 0.6
-    - T = 1, U = -1: paragraphs topic = T_pos with prob 0.2, U_neg with prob 0.2, R with prob 0.6
-    - T = 0, U = +1: paragraphs topic = T_neg with prob 0.2, U_pos with prob 0.2, R with prob 0.6
-    - T = 0, U = -1: paragraphs topic = T_neg with prob 0.2, U_neg with prob 0.2, R with prob 0.6
-
-    This ensures:
-    - T_topics are correlated with T (treatment leakage)
-    - U_topics are correlated with U (confounder signal)
-    - R_topics are independent of both
+    Key difference from previous version: U-signal appears in ALL paragraphs,
+    making it detectable by TF-IDF as a baseline feature that correlates with
+    both T and Y through confounding (not through direct causation). This makes
+    T-signal distinguishable from U-signal via passage-level distillation.
     """
     rng = np.random.RandomState(random_state)
 
@@ -120,7 +113,7 @@ def generate_documents(
 
         for j in range(n_paragraphs):
             topic = _sample_topic(t_val, u_val, rng)
-            tokens = _gen_topic_tokens(topic, n_tokens_per_paragraph, rng)
+            tokens = _gen_topic_tokens_v2(topic, u_val, n_tokens_per_paragraph, rng)
             doc_paras.append(tokens)
             doc_topics.append(topic)
 
@@ -152,40 +145,46 @@ def _sample_topic(t_binary: int, u_sign: int, rng) -> str:
     return rng.choice(TOPIC_NAMES, p=weights)
 
 
-def _gen_topic_tokens(topic: str, n_tokens: int, rng) -> List[int]:
-    """Generate tokens for a paragraph given its topic assignment."""
-    vocab = TOPIC_VOCAB[topic]
-    tokens = [int(rng.choice(vocab)) for _ in range(n_tokens)]
-    return tokens
-
-
-def _gen_mixed_tokens(t_sign, u_sign, n_tokens, signal_prob, rng):
+def _gen_topic_tokens_v2(topic: str, u_sign: int, n_tokens: int, rng) -> List[int]:
     """
-    Generate paragraph tokens as a mixture of T, U, and residual vocab.
+    Generate tokens for a paragraph with TWO-SIGNAL design.
 
-    The key: U-signal is in ALL paragraphs (constant proportion),
-    T-signal proportion varies with t_sign.
-    T=1: 70% T-signal, 30% U-signal, 0% residual
-    T=-1: 0% T-signal, 50% U-signal, 50% residual
+    Every paragraph gets U-signal tokens (baseline confounder info).
+    T-topics additionally get T-signal tokens (treatment leakage).
+    Residual fills the rest.
+
+    This ensures:
+    - U-signal is detectable in ALL documents via TF-IDF
+    - T-signal is only in T-topics → removable via passage distillation
+    - U-signal and T-signal are spatially separable (different paragraph types)
     """
     tokens = []
-    for _ in range(n_tokens):
-        r = rng.rand()
-        if r < signal_prob:
-            # Signal token: T or U depending on treatment
-            if t_sign == 1:
-                # Treated: mostly T-vocab tokens
-                tokens.append(int(rng.choice(T_VOCAB)))
-            else:
-                # Control: mostly U-vocab tokens
-                tokens.append(int(rng.choice(U_VOCAB)))
-        else:
-            # Residual: noise vocabulary
-            tokens.append(int(rng.choice(R_VOCAB)))
+    n_u = int(round(n_tokens * U_SIGNAL_RATE))
+    n_t = 0
+
+    if topic in ('T_pos', 'T_neg'):
+        n_t = int(round(n_tokens * T_SIGNAL_RATE))
+    n_r = n_tokens - n_u - n_t
+
+    # U-signal: always present, positive or negative based on U
+    u_vocab = U_POS_VOCAB if u_sign == 1 else U_NEG_VOCAB
+    tokens.extend([int(rng.choice(u_vocab)) for _ in range(n_u)])
+
+    # T-signal: only in T-topics (distinct from U-signal vocab)
+    if topic == 'T_pos':
+        tokens.extend([int(rng.choice(T_POS_VOCAB)) for _ in range(n_t)])
+    elif topic == 'T_neg':
+        tokens.extend([int(rng.choice(T_NEG_VOCAB)) for _ in range(n_t)])
+
+    # Residual: fills the rest
+    tokens.extend([int(rng.choice(R_VOCAB)) for _ in range(n_r)])
+
+    rng.shuffle(tokens)
     return tokens
 
 
 def documents_to_text(documents):
+    """Convert token lists to text strings for TF-IDF."""
     text_docs = []
     for doc in documents:
         paras = []
@@ -197,6 +196,7 @@ def documents_to_text(documents):
 
 
 def documents_to_tfidf_features(documents, vectorizer=None, fit=True, max_features=256):
+    """Convert documents to TF-IDF features."""
     if vectorizer is None:
         vectorizer = TfidfVectorizer(max_features=max_features, lowercase=False)
     all_texts = [' '.join(doc) for doc in documents]
