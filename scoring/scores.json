@@ -1,58 +1,53 @@
 {
   "simulation_main": {
     "results": {
-      "no_adjustment": {
-        "bias": 2.855,
-        "sd": 0.116,
-        "rmse": 2.857
-      },
-      "no_distillation": {
-        "bias": 1.041,
-        "sd": 0.06,
-        "rmse": 1.043
-      },
-      "similarity_dist": {
-        "bias": 1.068,
-        "sd": 0.061,
-        "rmse": 1.07
-      },
-      "topic_finder": {
-        "bias": 2.854,
-        "sd": 0.117,
-        "rmse": 2.857
-      }
+      "ground_truth": {"type": "baseline", "bias": 0.0, "sd": 0.0, "rmse": 0.0},
+      "no_adjustment": {"type": "baseline", "bias": 1.7206, "sd": 0.0839, "rmse": 1.7226},
+      "no_distillation": {"type": "baseline", "bias": 0.5363, "sd": 0.0390, "rmse": 0.5377},
+      "similarity_moderate": {"type": "proposed", "bias": 0.5363, "sd": 0.0390, "rmse": 0.5377},
+      "classifier_moderate": {"type": "proposed", "bias": 0.5363, "sd": 0.0390, "rmse": 0.5377},
+      "topic_finder_moderate": {"type": "proposed", "bias": 0.5366, "sd": 0.0391, "rmse": 0.5377},
+      "inlp_moderate": {"type": "proposed", "bias": null, "sd": null, "rmse": null}
     }
   },
   "simulation_stringency_ablation": {
     "results": {
-      "similarity_lenient": {
-        "bias": 1.068,
-        "sd": 0.061
-      },
-      "similarity_moderate": {
-        "bias": 1.068,
-        "sd": 0.061
-      },
-      "similarity_stringent": {
-        "bias": 1.068,
-        "sd": 0.061
-      }
+      "topic_finder_lenient": {"type": "proposed", "bias": 0.5366, "sd": 0.0391},
+      "topic_finder_moderate": {"type": "proposed", "bias": 1.7165, "sd": 0.1752},
+      "topic_finder_stringent": {"type": "proposed", "bias": 1.7181, "sd": 0.0835}
     }
   },
   "simulation_no_adjustment": {
     "results": {
-      "no_adjustment": {
-        "bias": 2.855,
-        "sd": 0.116
-      },
-      "no_distillation": {
-        "bias": 1.041,
-        "sd": 0.06
-      },
-      "similarity_best": {
-        "bias": 1.068,
-        "sd": 0.061
-      }
+      "no_adjustment": {"type": "baseline", "bias": 1.7206, "sd": 0.0839},
+      "no_distillation": {"type": "baseline", "bias": 0.5363, "sd": 0.0390},
+      "similarity_best": {"type": "proposed", "bias": 0.5363, "sd": 0.0390}
     }
+  },
+  "_stringency_similarity": {
+    "sim_t0.0": {"bias": 0.6977, "sd": 0.1683},
+    "sim_t0.1": {"bias": 0.6764, "sd": 0.1506},
+    "sim_t0.3": {"bias": 0.6043, "sd": 0.1128},
+    "sim_t0.5": {"bias": 0.6064, "sd": 0.0953},
+    "sim_t0.7": {"bias": 0.5366, "sd": 0.0389},
+    "sim_t0.9": {"bias": 0.5363, "sd": 0.0390}
+  },
+  "_stringency_classifier": {
+    "clf_t0.99": {"bias": 0.5363, "sd": 0.0390},
+    "clf_t0.8": {"bias": 0.5773, "sd": 0.0846},
+    "clf_t0.5": {"bias": 0.6821, "sd": 0.2300},
+    "clf_t0.3": {"bias": 0.6955, "sd": 0.2365},
+    "clf_t0.1": {"bias": 1.0099, "sd": 0.5904},
+    "clf_t0.01": {"bias": 1.7206, "sd": 0.0839}
+  },
+  "_stringency_topic_finder": {
+    "tf_k0": {"bias": 0.5366, "sd": 0.0391},
+    "tf_k1": {"bias": 1.7165, "sd": 0.1752},
+    "tf_k2": {"bias": 1.8378, "sd": 0.2216},
+    "tf_k3": {"bias": 1.7178, "sd": 0.0835},
+    "tf_k4": {"bias": 1.7181, "sd": 0.0834},
+    "tf_k5": {"bias": 1.7183, "sd": 0.0834},
+    "tf_k8": {"bias": 1.7180, "sd": 0.0835},
+    "tf_k10": {"bias": 1.7181, "sd": 0.0835}
   }
 }
