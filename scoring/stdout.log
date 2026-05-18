@@ -6,3 +6,10 @@ True ATE=1.0
 [1/7] no_adjustment (X only)...
        bias=1.8075, sd=0.0360, rmse=1.8078
 [2/7] no_distillation (full text)...
+       bias=1.6990, sd=0.0374, rmse=1.6994
+[3/7] similarity distiller (stringency sweep)...
+       threshold=0.0: bias=1.8075, sd=0.0360
+       threshold=0.1: bias=1.8075, sd=0.0360
+       threshold=0.3: bias=1.6769, sd=0.0353
+       threshold=0.5: bias=1.6990, sd=0.0374
+       threshold=0.7: bias=1.6990, sd=0.0374
