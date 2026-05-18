@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: method_runs
-notes: "Fixed INLP: diags(inv_norms) @ doc_vectors (left multiply) instead of doc_vectors @ diags(inv_norms)."
+notes: "Reverted synthetic data to original design: U-signal in U-topics only (not all paragraphs). This should enable distillation to reduce bias below no_distillation."

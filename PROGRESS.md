@@ -26,7 +26,30 @@ Job with redesigned synthetic data ran most methods successfully:
 
 **Fixed**: INLP diagonal matrix direction — `diags(inv_norms) @ doc_vectors` (left multiply for row-wise).
 
-### Job #7 — testing INLP fix on redesigned data
+### Job #7 (89cb0074-8ce) — SUCCESS! All methods run, INLP works
+5 batches × 800 instances, full stringency sweep:
+- **no_adjustment**: bias=1.81, sd=0.04
+- **no_distillation**: bias=1.06, sd=0.08
+- **similarity**: bias=1.06 (no improvement)
+- **classifier**: U-shaped curve! threshold=0.5→1.06, 0.01→1.81
+- **topic_finder**: bias=1.07 at k=0, jumps to 1.80 for k>=2
+- **INLP**: WORKS! n_iter=1→1.07, n_iter=7→1.81 (U-shaped curve)
+
+**Analysis**: With redesigned data (U-signal in ALL paragraphs):
+- No distillation = best result (1.06) — distillation doesn't improve
+- This is because every paragraph has U-signal, so passage removal doesn't affect it
+- Distillation can only remove T-signal, but U-signal dominates
+
+**Root cause identified**: Putting U-signal in ALL paragraphs was wrong.
+It makes no_distillation already optimal since U-signal is always captured.
+Distillation can only reduce U-signal (bad) but never improve bias.
+
+**Fix**: Revert to original design where U-signal is ONLY in U-topics.
+This creates the proper bias-variance trade-off:
+- Removing T-topics reduces leakage while preserving U-signal → bias improves
+- Removing U-topics also loses confounder info → bias returns
+
+### Job #8 — testing original data design (U-signal in U-topics only)
 Full stringency sweep on 10 batches x 1000 instances. Testing whether new data design (U-signal in ALL paragraphs) enables distillation to reduce bias below no_distillation=0.54.
 
 ### Job #4 (475d3cdc-af5) — partial completion

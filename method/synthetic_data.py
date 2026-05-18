@@ -6,23 +6,22 @@ topic drawn from {T_pos, T_neg, U_pos, U_neg, R} with known probabilities.
 This satisfies the passage separability assumption: treatment content,
 confounder content, and residual content are localized to separate paragraphs.
 
-Key design principle for distillation to work:
-- U-signal (U-vocab tokens 40-79) appears in ALL paragraphs (~20% of tokens).
-  This means every document has a baseline U-signal that TF-IDF can detect.
-  U-signal is correlated with both T and Y (through confounding), but not
-  caused by T — making it distinguishable from T-signal via distillation.
+Key design principles:
 - T-signal (T-vocab tokens 0-39) appears ONLY in T-topics (~20% of tokens
   in those paragraphs). T-signal is directly caused by T, making it
   treatment leakage.
-- Residual (R-vocab tokens 80-399) fills the remaining tokens.
+- U-signal (U-vocab tokens 40-79) appears ONLY in U-topics (~20% of tokens
+  in those paragraphs). U-signal is correlated with both T and Y through
+  confounding, but NOT caused by T — making it distinguishable.
+- Residual (R-vocab tokens 80-399) fills all paragraphs.
 
 This creates the bias-variance trade-off:
 - No distillation: both T-signal and U-signal in TF-IDF → propensity model
   captures both → treatment leakage bias
 - Moderate distillation: removes T-topics → keeps U-signal + residual →
   propensity captures U → reduced bias
-- Aggressive distillation: removes T-signal AND degrades U-signal →
-  propensity misses U → confounding bias returns
+- Aggressive distillation: removes T-signal AND U-signal → propensity misses
+  U → confounding bias returns (U-shaped curve)
 """
 
 import numpy as np
@@ -63,9 +62,9 @@ TOPIC_NAMES = list(TOPIC_PROBS.keys())
 TOPIC_WEIGHTS = list(TOPIC_PROBS.values())
 
 # Token generation rates (per paragraph)
-U_SIGNAL_RATE = 0.20   # fraction of tokens that are U-vocab in every paragraph
-T_SIGNAL_RATE = 0.20  # fraction of tokens that are T-vocab in T-topics
-R_RATE = 1.0 - U_SIGNAL_RATE - T_SIGNAL_RATE  # residual tokens fill the rest
+T_SIGNAL_RATE = 0.20   # fraction of tokens that are T-vocab in T-topics
+U_SIGNAL_RATE = 0.20   # fraction of tokens that are U-vocab in U-topics
+R_RATE = 1.0 - T_SIGNAL_RATE  # residual tokens fill the rest
 
 
 def generate_documents(
@@ -77,10 +76,15 @@ def generate_documents(
     """
     Generate synthetic data following the paper's simulation design.
 
-    Key difference from previous version: U-signal appears in ALL paragraphs,
-    making it detectable by TF-IDF as a baseline feature that correlates with
-    both T and Y through confounding (not through direct causation). This makes
-    T-signal distinguishable from U-signal via passage-level distillation.
+    Paragraphs are of 5 types:
+    - T_pos: treatment positive leakage (20 tokens T-signal, 30 residual)
+    - T_neg: treatment negative leakage (20 tokens T-signal, 30 residual)
+    - U_pos: confounder positive (20 tokens U-signal, 30 residual)
+    - U_neg: confounder negative (20 tokens U-signal, 30 residual)
+    - R: residual only (50 tokens)
+
+    U-signal only in U-topics, T-signal only in T-topics.
+    Distillation can remove T-topics while preserving U-signal info.
     """
     rng = np.random.RandomState(random_state)
 
@@ -113,7 +117,7 @@ def generate_documents(
 
         for j in range(n_paragraphs):
             topic = _sample_topic(t_val, u_val, rng)
-            tokens = _gen_topic_tokens_v2(topic, u_val, n_tokens_per_paragraph, rng)
+            tokens = _gen_topic_tokens_v2(topic, n_tokens_per_paragraph, rng)
             doc_paras.append(tokens)
             doc_topics.append(topic)
 
@@ -145,36 +149,41 @@ def _sample_topic(t_binary: int, u_sign: int, rng) -> str:
     return rng.choice(TOPIC_NAMES, p=weights)
 
 
-def _gen_topic_tokens_v2(topic: str, u_sign: int, n_tokens: int, rng) -> List[int]:
+def _gen_topic_tokens_v2(topic: str, n_tokens: int, rng) -> List[int]:
     """
-    Generate tokens for a paragraph with TWO-SIGNAL design.
+    Generate tokens for a paragraph based on topic type.
 
-    Every paragraph gets U-signal tokens (baseline confounder info).
-    T-topics additionally get T-signal tokens (treatment leakage).
+    T-topics get T-signal tokens (treatment leakage).
+    U-topics get U-signal tokens (confounder info).
+    R-topics get only residual tokens.
     Residual fills the rest.
 
     This ensures:
-    - U-signal is detectable in ALL documents via TF-IDF
-    - T-signal is only in T-topics → removable via passage distillation
-    - U-signal and T-signal are spatially separable (different paragraph types)
+    - U-signal is only in U-topics (not T-topics or R-topics)
+    - T-signal is only in T-topics
+    - Distillation can separate T-signal from U-signal by removing T-topics
     """
     tokens = []
-    n_u = int(round(n_tokens * U_SIGNAL_RATE))
     n_t = 0
+    n_u = 0
 
     if topic in ('T_pos', 'T_neg'):
         n_t = int(round(n_tokens * T_SIGNAL_RATE))
-    n_r = n_tokens - n_u - n_t
-
-    # U-signal: always present, positive or negative based on U
-    u_vocab = U_POS_VOCAB if u_sign == 1 else U_NEG_VOCAB
-    tokens.extend([int(rng.choice(u_vocab)) for _ in range(n_u)])
+    elif topic in ('U_pos', 'U_neg'):
+        n_u = int(round(n_tokens * U_SIGNAL_RATE))
+    n_r = n_tokens - n_t - n_u
 
     # T-signal: only in T-topics (distinct from U-signal vocab)
     if topic == 'T_pos':
         tokens.extend([int(rng.choice(T_POS_VOCAB)) for _ in range(n_t)])
     elif topic == 'T_neg':
         tokens.extend([int(rng.choice(T_NEG_VOCAB)) for _ in range(n_t)])
+
+    # U-signal: only in U-topics, positive or negative based on U
+    elif topic == 'U_pos':
+        tokens.extend([int(rng.choice(U_POS_VOCAB)) for _ in range(n_u)])
+    elif topic == 'U_neg':
+        tokens.extend([int(rng.choice(U_NEG_VOCAB)) for _ in range(n_u)])
 
     # Residual: fills the rest
     tokens.extend([int(rng.choice(R_VOCAB)) for _ in range(n_r)])
