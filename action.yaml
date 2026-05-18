@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: method_runs
-notes: "Reduced batch size to 5x800 to avoid OOM (exit -9). Testing redesigned synthetic data + INLP fix."
+notes: "Fixed INLP: diags(inv_norms) @ doc_vectors (left multiply) instead of doc_vectors @ diags(inv_norms)."

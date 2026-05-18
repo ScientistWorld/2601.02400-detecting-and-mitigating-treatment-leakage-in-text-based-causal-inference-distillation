@@ -272,7 +272,8 @@ class INLPDistiller:
         norms[norms == 0] = 1
         inv_norms = 1.0 / norms
         from scipy.sparse import diags
-        doc_vectors_norm = doc_vectors @ diags(inv_norms)
+        # Row-wise: (n,n) @ (n,k) -> (n,k). diags needs 1D array for square diagonal.
+        doc_vectors_norm = diags(inv_norms) @ doc_vectors
 
         current = doc_vectors_norm.toarray()
         self.projection_matrices = []
@@ -301,7 +302,8 @@ class INLPDistiller:
         norms[norms == 0] = 1
         inv_norms = 1.0 / norms
         from scipy.sparse import diags
-        doc_vectors_norm = doc_vectors @ diags(inv_norms)
+        # Row-wise: (n,n) @ (n,k) -> (n,k). diags needs 1D array for square diagonal.
+        doc_vectors_norm = diags(inv_norms) @ doc_vectors
 
         current = doc_vectors_norm.toarray()
         for P in self.projection_matrices:

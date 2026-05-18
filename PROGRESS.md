@@ -10,10 +10,23 @@
 
 ## Results
 
-### Job #6 (278350b9-a73) — OOM crash (exit -9)
-10 batches × 1000 instances caused OOM. Reduced to 5 batches × 800 instances.
+### Job #6 (b2c59e6f-8e7) — INLP crash with redesigned data (fixed)
+Job with redesigned synthetic data ran most methods successfully:
+- **no_adjustment**: bias=1.81, sd=0.04
+- **no_distillation**: bias=1.06, sd=0.08 (improved from 0.54!)
+- **similarity distiller**: bias=1.06-1.81
+- **classifier distiller**: U-shaped curve! threshold=0.5→1.06, 0.01→1.81
+- **topic_finder**: bias=1.07 at k=0, jumps to 1.80 for k>=2
+- **INLP**: crashed (diags direction wrong — fixed)
 
-### Job #5 — testing redesigned synthetic data (INLP fix + new data design)
+**Key findings with redesigned data:**
+1. no_distillation bias jumped from 0.54 → 1.06 — now higher than before!
+2. This means the redesigned data creates MORE leakage with full text
+3. Distillation can potentially reduce bias below 1.06
+
+**Fixed**: INLP diagonal matrix direction — `diags(inv_norms) @ doc_vectors` (left multiply for row-wise).
+
+### Job #7 — testing INLP fix on redesigned data
 Full stringency sweep on 10 batches x 1000 instances. Testing whether new data design (U-signal in ALL paragraphs) enables distillation to reduce bias below no_distillation=0.54.
 
 ### Job #4 (475d3cdc-af5) — partial completion
