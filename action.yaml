@@ -4,5 +4,5 @@
 action: submit
 gpus: 1
 test: false
-milestone: none
-notes: ""
+milestone: method_runs
+notes: "Testing redesigned synthetic data (U-signal in ALL paragraphs) + fixed INLP sparse multiply bug. Goal: distillation reduces bias below no_distillation=0.54."
