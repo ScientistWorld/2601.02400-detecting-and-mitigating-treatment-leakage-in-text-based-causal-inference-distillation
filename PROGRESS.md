@@ -10,6 +10,9 @@
 
 ## Results
 
+### Job #6 (278350b9-a73) — OOM crash (exit -9)
+10 batches × 1000 instances caused OOM. Reduced to 5 batches × 800 instances.
+
 ### Job #5 — testing redesigned synthetic data (INLP fix + new data design)
 Full stringency sweep on 10 batches x 1000 instances. Testing whether new data design (U-signal in ALL paragraphs) enables distillation to reduce bias below no_distillation=0.54.
 

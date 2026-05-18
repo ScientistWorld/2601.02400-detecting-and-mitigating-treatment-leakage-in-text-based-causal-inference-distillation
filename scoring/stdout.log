@@ -1,8 +1,59 @@
 ============================================================
 Treatment Leakage Text Distillation Evaluation
-Batches=10, Instances=1000, Paragraphs=20, Tokens=50
+Batches=5, Instances=800, Paragraphs=20, Tokens=50
 True ATE=1.0
 
 [1/7] no_adjustment (X only)...
-       bias=1.7206, sd=0.0839, rmse=1.7226
+       bias=1.8075, sd=0.0360, rmse=1.8078
 [2/7] no_distillation (full text)...
+       bias=1.0580, sd=0.0768, rmse=1.0607
+[3/7] similarity distiller (stringency sweep)...
+       threshold=0.0: bias=1.8075, sd=0.0360
+       threshold=0.1: bias=1.8075, sd=0.0360
+       threshold=0.3: bias=1.0622, sd=0.0804
+       threshold=0.5: bias=1.0582, sd=0.0770
+       threshold=0.7: bias=1.0580, sd=0.0768
+       threshold=0.9: bias=1.0580, sd=0.0768
+       Best: sim_t0.7 with bias=1.0580
+[4/7] classifier distiller (stringency sweep)...
+       threshold=0.99: bias=1.0580, sd=0.0768
+       threshold=0.8: bias=1.0594, sd=0.0736
+       threshold=0.5: bias=1.0569, sd=0.0773
+       threshold=0.3: bias=1.1795, sd=0.2196
+       threshold=0.1: bias=1.5249, sd=0.3585
+       threshold=0.01: bias=1.8075, sd=0.0360
+       Best: clf_t0.5 with bias=1.0569
+[5/7] topic_finder (stringency sweep)...
+       n_remove=0: bias=1.0662, sd=0.0825
+       n_remove=1: bias=1.5951, sd=0.1293
+       n_remove=2: bias=1.7901, sd=0.0356
+       n_remove=3: bias=1.7941, sd=0.0355
+       n_remove=4: bias=1.7951, sd=0.0349
+       n_remove=5: bias=1.7967, sd=0.0355
+       n_remove=8: bias=1.8000, sd=0.0352
+       n_remove=10: bias=1.8010, sd=0.0351
+       Best: tf_k0 with bias=1.0662
+[6/7] INLP (stringency sweep)...
+Traceback (most recent call last):
+  File "/home/user/method/evaluate_main.py", line 266, in <module>
+    main()
+  File "/home/user/method/evaluate_main.py", line 190, in main
+    b, s, r = run_experiment('inlp', stringency=n_iter)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/method/evaluate_main.py", line 124, in run_experiment
+    ate = run_batch(seed, method_key, stringency, use_text)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/method/evaluate_main.py", line 108, in run_batch
+    feats = dist.fit_transform(docs_text, T)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/method/distillers.py", line 312, in fit_transform
+    self.fit(documents, treatment_labels)
+  File "/home/user/method/distillers.py", line 275, in fit
+    doc_vectors_norm = doc_vectors @ diags(inv_norms)
+                       ~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+  File "/usr/local/lib/python3.11/site-packages/scipy/sparse/_base.py", line 923, in __matmul__
+    return self._matmul_dispatch(other)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/scipy/sparse/_base.py", line 824, in _matmul_dispatch
+    raise ValueError(
+ValueError: matmul: dimension mismatch with signature (n,k=256),(k=800,m)->(n,m)
