@@ -16,25 +16,117 @@ True ATE=1.0
        threshold=0.9: bias=1.7384, sd=0.1640
        Best: sim_t0.3 with bias=0.9830
 [4/7] classifier distiller (stringency sweep)...
-Traceback (most recent call last):
-  File "/home/user/method/evaluate_main.py", line 266, in <module>
-    main()
-  File "/home/user/method/evaluate_main.py", line 168, in main
-    b, s, r = run_experiment('classifier', stringency=thresh)
-              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/user/method/evaluate_main.py", line 124, in run_experiment
-    ate = run_batch(seed, method_key, stringency, use_text)
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/user/method/evaluate_main.py", line 86, in run_batch
-    distilled = dist.fit_transform(docs_text, T)
-                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/user/method/distillers.py", line 200, in fit_transform
-    self.fit(documents, treatment_labels)
-  File "/home/user/method/distillers.py", line 176, in fit
-    self.tail_classifier.fit(train_vectors, train_labels)
-  File "/usr/local/lib/python3.11/site-packages/sklearn/base.py", line 1336, in wrapper
-    return fit_method(estimator, *args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py", line 1243, in fit
-    raise ValueError(
-ValueError: This solver needs samples of at least 2 classes in the data, but the data contains only one class: np.int64(0)
+/home/user/method/distillers.py:175: UserWarning: Classifier distiller: training data has only one class. Skipping classifier, keeping all passages.
+  warnings.warn("Classifier distiller: training data has only one class. Skipping classifier, keeping all passages.")
+       threshold=0.99: bias=1.7384, sd=0.1640
+/home/user/method/distillers.py:175: UserWarning: Classifier distiller: training data has only one class. Skipping classifier, keeping all passages.
+  warnings.warn("Classifier distiller: training data has only one class. Skipping classifier, keeping all passages.")
+       threshold=0.8: bias=1.7384, sd=0.1640
+/home/user/method/distillers.py:175: UserWarning: Classifier distiller: training data has only one class. Skipping classifier, keeping all passages.
+  warnings.warn("Classifier distiller: training data has only one class. Skipping classifier, keeping all passages.")
+       threshold=0.5: bias=1.7292, sd=0.1684
+/home/user/method/distillers.py:175: UserWarning: Classifier distiller: training data has only one class. Skipping classifier, keeping all passages.
+  warnings.warn("Classifier distiller: training data has only one class. Skipping classifier, keeping all passages.")
+       threshold=0.3: bias=1.7790, sd=0.1559
+/home/user/method/distillers.py:175: UserWarning: Classifier distiller: training data has only one class. Skipping classifier, keeping all passages.
+  warnings.warn("Classifier distiller: training data has only one class. Skipping classifier, keeping all passages.")
+       threshold=0.1: bias=1.8353, sd=0.2263
+/home/user/method/distillers.py:175: UserWarning: Classifier distiller: training data has only one class. Skipping classifier, keeping all passages.
+  warnings.warn("Classifier distiller: training data has only one class. Skipping classifier, keeping all passages.")
+       threshold=0.01: bias=1.8438, sd=0.2375
+       Best: clf_t0.5 with bias=1.7292
+[5/7] topic_finder (stringency sweep)...
+       n_remove=0: bias=1.8336, sd=0.1918
+       n_remove=1: bias=1.8382, sd=0.1925
+       n_remove=2: bias=1.8404, sd=0.1942
+       n_remove=3: bias=1.8461, sd=0.1945
+       n_remove=4: bias=1.8492, sd=0.1978
+       n_remove=5: bias=1.8513, sd=0.1995
+       n_remove=8: bias=1.8576, sd=0.2045
+       n_remove=10: bias=1.8618, sd=0.2032
+       Best: tf_k0 with bias=1.8336
+[6/7] INLP (stringency sweep)...
+       n_iter=1: bias=1.8656, sd=0.1959
+       n_iter=2: bias=1.8726, sd=0.2009
+       n_iter=3: bias=1.8734, sd=0.2009
+       n_iter=5: bias=1.8736, sd=0.2007
+       n_iter=7: bias=1.8738, sd=0.2007
+       Best: inlp_n1 with bias=1.8656
+[7/7] Building scores...
+
+Saved: scoring/scores.json
+
+=== SUMMARY ===
+no_adjustment:    bias=1.8792, sd=0.2008
+no_distillation:  bias=1.7384, sd=0.1640
+similarity_best:   bias=0.9830, sd=0.1673
+classifier_best:   bias=1.7292, sd=0.1684
+topic_finder_best: bias=1.8336, sd=0.1918
+inlp_best:        bias=1.8656, sd=0.1959
+
+Distillation reduces bias from 1.7384 to 0.9830
+============================================================
+── Scoring ──
+  reference.json — OK (3 experiments, 13 methods)
+  scores.json — 52 error(s):
+    ✗ simulation_main.ground_truth.type: must be a number, got str
+    ✗ simulation_main.ground_truth.type: not a known metric in reference.json
+    ✗ simulation_main.no_adjustment.type: must be a number, got str
+    ✗ simulation_main.no_adjustment.type: not a known metric in reference.json
+    ✗ simulation_main.no_distillation.type: must be a number, got str
+    ✗ simulation_main.no_distillation.type: not a known metric in reference.json
+    ✗ simulation_main.similarity_moderate.type: must be a number, got str
+    ✗ simulation_main.similarity_moderate.type: not a known metric in reference.json
+    ✗ simulation_main.classifier_moderate.type: must be a number, got str
+    ✗ simulation_main.classifier_moderate.type: not a known metric in reference.json
+    ✗ simulation_main.topic_finder_moderate.type: must be a number, got str
+    ✗ simulation_main.topic_finder_moderate.type: not a known metric in reference.json
+    ✗ simulation_main.inlp_moderate.type: must be a number, got str
+    ✗ simulation_main.inlp_moderate.type: not a known metric in reference.json
+    ✗ simulation_stringency_ablation.topic_finder_lenient.type: must be a number, got str
+    ✗ simulation_stringency_ablation.topic_finder_lenient.type: not a known metric in reference.json
+    ✗ simulation_stringency_ablation.topic_finder_moderate.type: must be a number, got str
+    ✗ simulation_stringency_ablation.topic_finder_moderate.type: not a known metric in reference.json
+    ✗ simulation_stringency_ablation.topic_finder_stringent.type: must be a number, got str
+    ✗ simulation_stringency_ablation.topic_finder_stringent.type: not a known metric in reference.json
+    ✗ simulation_no_adjustment.no_adjustment.type: must be a number, got str
+    ✗ simulation_no_adjustment.no_adjustment.type: not a known metric in reference.json
+    ✗ simulation_no_adjustment.no_distillation.type: must be a number, got str
+    ✗ simulation_no_adjustment.no_distillation.type: not a known metric in reference.json
+    ✗ simulation_no_adjustment.similarity_best: method not found in reference.json
+    ✗ simulation_no_adjustment.similarity_best.type: must be a number, got str
+    ✗ simulation_no_adjustment.similarity_best.type: not a known metric in reference.json
+    ✗ sim_t0.0: not found in reference.json experiments
+    ✗ sim_t0.1: not found in reference.json experiments
+    ✗ sim_t0.3: not found in reference.json experiments
+    ✗ sim_t0.5: not found in reference.json experiments
+    ✗ sim_t0.7: not found in reference.json experiments
+    ✗ sim_t0.9: not found in reference.json experiments
+    ✗ clf_t0.99: not found in reference.json experiments
+    ✗ clf_t0.8: not found in reference.json experiments
+    ✗ clf_t0.5: not found in reference.json experiments
+    ✗ clf_t0.3: not found in reference.json experiments
+    ✗ clf_t0.1: not found in reference.json experiments
+    ✗ clf_t0.01: not found in reference.json experiments
+    ✗ tf_k0: not found in reference.json experiments
+    ✗ tf_k1: not found in reference.json experiments
+    ✗ tf_k2: not found in reference.json experiments
+    ✗ tf_k3: not found in reference.json experiments
+    ✗ tf_k4: not found in reference.json experiments
+    ✗ tf_k5: not found in reference.json experiments
+    ✗ tf_k8: not found in reference.json experiments
+    ✗ tf_k10: not found in reference.json experiments
+    ✗ inlp_n1: not found in reference.json experiments
+    ✗ inlp_n2: not found in reference.json experiments
+    ✗ inlp_n3: not found in reference.json experiments
+    ✗ inlp_n5: not found in reference.json experiments
+    ✗ inlp_n7: not found in reference.json experiments
+
+── Structure ──
+  import separation — OK (eval/ and data/ do not import from method/)
+  eval reads method outputs — OK (no regen-without-read pattern)
+  gitignored imports — OK (all eval/method/baseline imports resolve to tracked files)
+  eval/train ↔ eval/test independence — OK
+  shared/ references — OK (no shared/ paths in committed code)
+
+FAILED — fix the errors above.

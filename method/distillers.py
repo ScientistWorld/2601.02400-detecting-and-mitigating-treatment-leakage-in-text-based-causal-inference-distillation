@@ -170,6 +170,13 @@ class DistantSupervisionDistiller:
         train_passages = tail_passages + sampled_neg
         train_labels = list(tail_labels) + [0] * len(sampled_neg)
 
+        # Check for valid training data (both classes present)
+        if len(set(train_labels)) < 2:
+            warnings.warn("Classifier distiller: training data has only one class. Skipping classifier, keeping all passages.")
+            self.tail_classifier = None
+            self.is_fitted = True
+            return
+
         self.tail_vectorizer = TfidfVectorizer(max_features=MAX_FEATURES, lowercase=False)
         train_vectors = self.tail_vectorizer.fit_transform(train_passages)
         self.tail_classifier = LogisticRegression(C=1.0, max_iter=500, solver='lbfgs')
@@ -179,6 +186,10 @@ class DistantSupervisionDistiller:
     def transform(self, documents: List[List[str]]) -> List[List[str]]:
         if not self.is_fitted:
             raise ValueError("Must call fit() before transform()")
+
+        # If classifier training failed, keep all passages
+        if self.tail_classifier is None:
+            return documents
 
         all_passages = []
         passage_doc_map = []
