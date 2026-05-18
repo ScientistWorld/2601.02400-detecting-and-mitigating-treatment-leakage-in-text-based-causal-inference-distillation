@@ -1,15 +1,40 @@
 ============================================================
 Treatment Leakage Text Distillation Evaluation
-Batches=5, Instances=800, Paragraphs=20, Tokens=50
+Batches=3, Instances=600, Paragraphs=15, Tokens=40
 True ATE=1.0
 
 [1/7] no_adjustment (X only)...
-       bias=1.8075, sd=0.0360, rmse=1.8078
+       bias=1.8792, sd=0.2008, rmse=1.8899
 [2/7] no_distillation (full text)...
-       bias=1.6990, sd=0.0374, rmse=1.6994
+       bias=1.7384, sd=0.1640, rmse=1.7461
 [3/7] similarity distiller (stringency sweep)...
-       threshold=0.0: bias=1.8075, sd=0.0360
-       threshold=0.1: bias=1.8075, sd=0.0360
-       threshold=0.3: bias=1.6769, sd=0.0353
-       threshold=0.5: bias=1.6990, sd=0.0374
-       threshold=0.7: bias=1.6990, sd=0.0374
+       threshold=0.0: bias=1.8792, sd=0.2008
+       threshold=0.1: bias=1.8792, sd=0.2008
+       threshold=0.3: bias=0.9830, sd=0.1673
+       threshold=0.5: bias=1.7384, sd=0.1640
+       threshold=0.7: bias=1.7384, sd=0.1640
+       threshold=0.9: bias=1.7384, sd=0.1640
+       Best: sim_t0.3 with bias=0.9830
+[4/7] classifier distiller (stringency sweep)...
+Traceback (most recent call last):
+  File "/home/user/method/evaluate_main.py", line 266, in <module>
+    main()
+  File "/home/user/method/evaluate_main.py", line 168, in main
+    b, s, r = run_experiment('classifier', stringency=thresh)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/method/evaluate_main.py", line 124, in run_experiment
+    ate = run_batch(seed, method_key, stringency, use_text)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/method/evaluate_main.py", line 86, in run_batch
+    distilled = dist.fit_transform(docs_text, T)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/method/distillers.py", line 200, in fit_transform
+    self.fit(documents, treatment_labels)
+  File "/home/user/method/distillers.py", line 176, in fit
+    self.tail_classifier.fit(train_vectors, train_labels)
+  File "/usr/local/lib/python3.11/site-packages/sklearn/base.py", line 1336, in wrapper
+    return fit_method(estimator, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py", line 1243, in fit
+    raise ValueError(
+ValueError: This solver needs samples of at least 2 classes in the data, but the data contains only one class: np.int64(0)

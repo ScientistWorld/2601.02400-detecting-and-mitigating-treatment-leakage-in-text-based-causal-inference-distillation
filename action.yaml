@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: method_runs
-notes: "Reverted synthetic data to original design: U-signal in U-topics only (not all paragraphs). This should enable distillation to reduce bias below no_distillation."
+notes: "Reduced batch to 3x600x15x40 to avoid OOM. Testing original data design (U-signal in U-topics only)."
