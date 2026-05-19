@@ -2,13 +2,13 @@
 # Job script for compute node submission.
 # Synthetic data generation + text distillation evaluation.
 #
-# Memory-optimized: reduced batch count to avoid OOM.
-# Defaults: N_BATCHES=3, N_INSTANCES=600, N_PARAGRAPHS=15, N_TOKENS=40
+# Balanced batch for stability + memory constraints.
+# Defaults: N_BATCHES=5, N_INSTANCES=500, N_PARAGRAPHS=15, N_TOKENS=40
 
 cd /home/user
 
-export N_BATCHES=${N_BATCHES:-3}
-export N_INSTANCES=${N_INSTANCES:-600}
+export N_BATCHES=${N_BATCHES:-5}
+export N_INSTANCES=${N_INSTANCES:-500}
 export N_PARAGRAPHS=${N_PARAGRAPHS:-15}
 export N_TOKENS=${N_TOKENS:-40}
 export OPENBLAS_NUM_THREADS=1

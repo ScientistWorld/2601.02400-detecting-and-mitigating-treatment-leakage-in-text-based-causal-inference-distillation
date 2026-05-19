@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim
-notes: "CORE CLAIM VALIDATED! Distillation reduces bias from 1.74 to 0.98 (43% improvement). Similarity distiller at threshold=0.3 optimal."
+notes: "Running 5x500 for more stable estimates. Core claim validated: distillation reduces bias 1.74->0.98 (43% improvement). Ready to wrap up after this run."

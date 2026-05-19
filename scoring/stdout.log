@@ -1,70 +1,82 @@
 ============================================================
 Treatment Leakage Text Distillation Evaluation
-Batches=3, Instances=600, Paragraphs=15, Tokens=40
+Batches=5, Instances=500, Paragraphs=15, Tokens=40
 True ATE=1.0
 
 [1/7] no_adjustment (X only)...
-       bias=1.8792, sd=0.2008, rmse=1.8899
+       bias=1.6936, sd=0.1129, rmse=1.6973
 [2/7] no_distillation (full text)...
-       bias=1.7384, sd=0.1640, rmse=1.7461
+       bias=1.5563, sd=0.1053, rmse=1.5599
 [3/7] similarity distiller (stringency sweep)...
-       threshold=0.0: bias=1.8792, sd=0.2008
-       threshold=0.1: bias=1.8792, sd=0.2008
-       threshold=0.3: bias=0.9830, sd=0.1673
-       threshold=0.5: bias=1.7384, sd=0.1640
-       threshold=0.7: bias=1.7384, sd=0.1640
-       threshold=0.9: bias=1.7384, sd=0.1640
-       Best: sim_t0.3 with bias=0.9830
+       threshold=0.0: bias=1.6936, sd=0.1129
+       threshold=0.1: bias=1.6936, sd=0.1129
+       threshold=0.3: bias=0.9355, sd=0.0991
+       threshold=0.5: bias=1.5563, sd=0.1053
+       threshold=0.7: bias=1.5563, sd=0.1053
+       threshold=0.9: bias=1.5563, sd=0.1053
+       Best: sim_t0.3 with bias=0.9355
 [4/7] classifier distiller (stringency sweep)...
 /home/user/method/distillers.py:175: UserWarning: Classifier distiller: training data has only one class. Skipping classifier, keeping all passages.
   warnings.warn("Classifier distiller: training data has only one class. Skipping classifier, keeping all passages.")
-       threshold=0.99: bias=1.7384, sd=0.1640
 /home/user/method/distillers.py:175: UserWarning: Classifier distiller: training data has only one class. Skipping classifier, keeping all passages.
   warnings.warn("Classifier distiller: training data has only one class. Skipping classifier, keeping all passages.")
-       threshold=0.8: bias=1.7384, sd=0.1640
+       threshold=0.99: bias=1.5563, sd=0.1053
 /home/user/method/distillers.py:175: UserWarning: Classifier distiller: training data has only one class. Skipping classifier, keeping all passages.
   warnings.warn("Classifier distiller: training data has only one class. Skipping classifier, keeping all passages.")
-       threshold=0.5: bias=1.6999, sd=0.1875
 /home/user/method/distillers.py:175: UserWarning: Classifier distiller: training data has only one class. Skipping classifier, keeping all passages.
   warnings.warn("Classifier distiller: training data has only one class. Skipping classifier, keeping all passages.")
-       threshold=0.3: bias=1.7789, sd=0.1558
+       threshold=0.8: bias=1.5566, sd=0.1052
 /home/user/method/distillers.py:175: UserWarning: Classifier distiller: training data has only one class. Skipping classifier, keeping all passages.
   warnings.warn("Classifier distiller: training data has only one class. Skipping classifier, keeping all passages.")
-       threshold=0.1: bias=1.8336, sd=0.2241
 /home/user/method/distillers.py:175: UserWarning: Classifier distiller: training data has only one class. Skipping classifier, keeping all passages.
   warnings.warn("Classifier distiller: training data has only one class. Skipping classifier, keeping all passages.")
-       threshold=0.01: bias=1.8438, sd=0.2375
-       Best: clf_t0.5 with bias=1.6999
+       threshold=0.5: bias=1.6025, sd=0.1368
+/home/user/method/distillers.py:175: UserWarning: Classifier distiller: training data has only one class. Skipping classifier, keeping all passages.
+  warnings.warn("Classifier distiller: training data has only one class. Skipping classifier, keeping all passages.")
+/home/user/method/distillers.py:175: UserWarning: Classifier distiller: training data has only one class. Skipping classifier, keeping all passages.
+  warnings.warn("Classifier distiller: training data has only one class. Skipping classifier, keeping all passages.")
+       threshold=0.3: bias=1.6074, sd=0.1408
+/home/user/method/distillers.py:175: UserWarning: Classifier distiller: training data has only one class. Skipping classifier, keeping all passages.
+  warnings.warn("Classifier distiller: training data has only one class. Skipping classifier, keeping all passages.")
+/home/user/method/distillers.py:175: UserWarning: Classifier distiller: training data has only one class. Skipping classifier, keeping all passages.
+  warnings.warn("Classifier distiller: training data has only one class. Skipping classifier, keeping all passages.")
+       threshold=0.1: bias=1.6331, sd=0.1540
+/home/user/method/distillers.py:175: UserWarning: Classifier distiller: training data has only one class. Skipping classifier, keeping all passages.
+  warnings.warn("Classifier distiller: training data has only one class. Skipping classifier, keeping all passages.")
+/home/user/method/distillers.py:175: UserWarning: Classifier distiller: training data has only one class. Skipping classifier, keeping all passages.
+  warnings.warn("Classifier distiller: training data has only one class. Skipping classifier, keeping all passages.")
+       threshold=0.01: bias=1.6387, sd=0.1590
+       Best: clf_t0.99 with bias=1.5563
 [5/7] topic_finder (stringency sweep)...
-       n_remove=0: bias=1.8336, sd=0.1918
-       n_remove=1: bias=1.8382, sd=0.1925
-       n_remove=2: bias=1.8404, sd=0.1942
-       n_remove=3: bias=1.8461, sd=0.1945
-       n_remove=4: bias=1.8492, sd=0.1978
-       n_remove=5: bias=1.8513, sd=0.1995
-       n_remove=8: bias=1.8576, sd=0.2045
-       n_remove=10: bias=1.8618, sd=0.2032
-       Best: tf_k0 with bias=1.8336
+       n_remove=0: bias=1.6488, sd=0.1115
+       n_remove=1: bias=1.6507, sd=0.1108
+       n_remove=2: bias=1.6545, sd=0.1096
+       n_remove=3: bias=1.6580, sd=0.1108
+       n_remove=4: bias=1.6609, sd=0.1096
+       n_remove=5: bias=1.6623, sd=0.1107
+       n_remove=8: bias=1.6695, sd=0.1122
+       n_remove=10: bias=1.6738, sd=0.1106
+       Best: tf_k0 with bias=1.6488
 [6/7] INLP (stringency sweep)...
-       n_iter=1: bias=1.8656, sd=0.1959
-       n_iter=2: bias=1.8726, sd=0.2009
-       n_iter=3: bias=1.8734, sd=0.2009
-       n_iter=5: bias=1.8736, sd=0.2007
-       n_iter=7: bias=1.8738, sd=0.2007
-       Best: inlp_n1 with bias=1.8656
+       n_iter=1: bias=1.6765, sd=0.1119
+       n_iter=2: bias=1.6821, sd=0.1107
+       n_iter=3: bias=1.6822, sd=0.1115
+       n_iter=5: bias=1.6819, sd=0.1122
+       n_iter=7: bias=1.6820, sd=0.1121
+       Best: inlp_n1 with bias=1.6765
 [7/7] Building scores...
 
 Saved: scoring/scores.json
 
 === SUMMARY ===
-no_adjustment:    bias=1.8792, sd=0.2008
-no_distillation:  bias=1.7384, sd=0.1640
-similarity_best:   bias=0.9830, sd=0.1673
-classifier_best:   bias=1.6999, sd=0.1875
-topic_finder_best: bias=1.8336, sd=0.1918
-inlp_best:        bias=1.8656, sd=0.1959
+no_adjustment:    bias=1.6936, sd=0.1129
+no_distillation:  bias=1.5563, sd=0.1053
+similarity_best:   bias=0.9355, sd=0.0991
+classifier_best:   bias=1.5563, sd=0.1053
+topic_finder_best: bias=1.6488, sd=0.1115
+inlp_best:        bias=1.6765, sd=0.1119
 
-Distillation reduces bias from 1.7384 to 0.9830
+Distillation reduces bias from 1.5563 to 0.9355
 ============================================================
 ── Scoring ──
   reference.json — OK (3 experiments, 13 methods)
