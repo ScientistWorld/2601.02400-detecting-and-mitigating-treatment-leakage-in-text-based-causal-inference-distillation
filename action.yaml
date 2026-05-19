@@ -1,6 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: done
-milestone: core_claim
-notes: "Validation passed. Fixed scores.json and reference.json format. Core claim reproduced: distillation reduces bias 40% (1.56->0.94). Token-based synthetic data at 500x5 scale."
+action: pending
+gpus: 1
+test: false
+milestone: method_runs
+notes: ""
