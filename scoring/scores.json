@@ -27,9 +27,9 @@
       },
       "classifier_moderate": {
         "type": "proposed",
-        "bias": 1.7292,
-        "sd": 0.1684,
-        "rmse": 1.7373
+        "bias": 1.6999,
+        "sd": 0.1875,
+        "rmse": 1.7102
       },
       "topic_finder_moderate": {
         "type": "proposed",
@@ -124,19 +124,19 @@
     "rmse": 1.7461
   },
   "clf_t0.5": {
-    "bias": 1.7292,
-    "sd": 0.1684,
-    "rmse": 1.7373
+    "bias": 1.6999,
+    "sd": 0.1875,
+    "rmse": 1.7102
   },
   "clf_t0.3": {
-    "bias": 1.779,
-    "sd": 0.1559,
-    "rmse": 1.7859
+    "bias": 1.7789,
+    "sd": 0.1558,
+    "rmse": 1.7857
   },
   "clf_t0.1": {
-    "bias": 1.8353,
-    "sd": 0.2263,
-    "rmse": 1.8492
+    "bias": 1.8336,
+    "sd": 0.2241,
+    "rmse": 1.8473
   },
   "clf_t0.01": {
     "bias": 1.8438,
