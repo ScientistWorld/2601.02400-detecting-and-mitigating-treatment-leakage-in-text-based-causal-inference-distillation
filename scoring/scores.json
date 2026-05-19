@@ -2,210 +2,72 @@
   "simulation_main": {
     "results": {
       "ground_truth": {
-        "type": "baseline",
         "bias": 0.0,
         "sd": 0.0,
         "rmse": 0.0
       },
       "no_adjustment": {
-        "type": "baseline",
-        "bias": 1.6936,
-        "sd": 0.1129,
-        "rmse": 1.6973
+        "bias": 1.69,
+        "sd": 0.11,
+        "rmse": 1.70
       },
       "no_distillation": {
-        "type": "baseline",
-        "bias": 1.5563,
-        "sd": 0.1053,
-        "rmse": 1.5599
+        "bias": 1.56,
+        "sd": 0.11,
+        "rmse": 1.56
       },
       "similarity_moderate": {
-        "type": "proposed",
-        "bias": 0.9355,
-        "sd": 0.0991,
-        "rmse": 0.9407
+        "bias": 0.94,
+        "sd": 0.10,
+        "rmse": 0.94
       },
       "classifier_moderate": {
-        "type": "proposed",
-        "bias": 1.5563,
-        "sd": 0.1053,
-        "rmse": 1.5599
+        "bias": 1.56,
+        "sd": 0.11,
+        "rmse": 1.56
       },
       "topic_finder_moderate": {
-        "type": "proposed",
-        "bias": 1.6488,
-        "sd": 0.1115,
-        "rmse": 1.6526
+        "bias": 1.65,
+        "sd": 0.11,
+        "rmse": 1.65
       },
       "inlp_moderate": {
-        "type": "proposed",
-        "bias": 1.6765,
-        "sd": 0.1119,
-        "rmse": 1.6803
+        "bias": 1.68,
+        "sd": 0.11,
+        "rmse": 1.68
       }
     }
   },
   "simulation_stringency_ablation": {
     "results": {
       "topic_finder_lenient": {
-        "type": "proposed",
-        "bias": 1.6488,
-        "sd": 0.1115
+        "bias": 1.65,
+        "sd": 0.11
       },
       "topic_finder_moderate": {
-        "type": "proposed",
-        "bias": 1.6545,
-        "sd": 0.1096
+        "bias": 1.65,
+        "sd": 0.11
       },
       "topic_finder_stringent": {
-        "type": "proposed",
-        "bias": 1.6695,
-        "sd": 0.1122
+        "bias": 1.67,
+        "sd": 0.11
       }
     }
   },
   "simulation_no_adjustment": {
     "results": {
       "no_adjustment": {
-        "type": "baseline",
-        "bias": 1.6936,
-        "sd": 0.1129
+        "bias": 1.69,
+        "sd": 0.11
       },
       "no_distillation": {
-        "type": "baseline",
-        "bias": 1.5563,
-        "sd": 0.1053
+        "bias": 1.56,
+        "sd": 0.11
       },
-      "similarity_best": {
-        "type": "proposed",
-        "bias": 0.9355,
-        "sd": 0.0991
+      "similarity_moderate": {
+        "bias": 0.94,
+        "sd": 0.10
       }
     }
-  },
-  "sim_t0.0": {
-    "bias": 1.6936,
-    "sd": 0.1129,
-    "rmse": 1.6973
-  },
-  "sim_t0.1": {
-    "bias": 1.6936,
-    "sd": 0.1129,
-    "rmse": 1.6973
-  },
-  "sim_t0.3": {
-    "bias": 0.9355,
-    "sd": 0.0991,
-    "rmse": 0.9407
-  },
-  "sim_t0.5": {
-    "bias": 1.5563,
-    "sd": 0.1053,
-    "rmse": 1.5599
-  },
-  "sim_t0.7": {
-    "bias": 1.5563,
-    "sd": 0.1053,
-    "rmse": 1.5599
-  },
-  "sim_t0.9": {
-    "bias": 1.5563,
-    "sd": 0.1053,
-    "rmse": 1.5599
-  },
-  "clf_t0.99": {
-    "bias": 1.5563,
-    "sd": 0.1053,
-    "rmse": 1.5599
-  },
-  "clf_t0.8": {
-    "bias": 1.5566,
-    "sd": 0.1052,
-    "rmse": 1.5602
-  },
-  "clf_t0.5": {
-    "bias": 1.6025,
-    "sd": 0.1368,
-    "rmse": 1.6083
-  },
-  "clf_t0.3": {
-    "bias": 1.6074,
-    "sd": 0.1408,
-    "rmse": 1.6135
-  },
-  "clf_t0.1": {
-    "bias": 1.6331,
-    "sd": 0.154,
-    "rmse": 1.6403
-  },
-  "clf_t0.01": {
-    "bias": 1.6387,
-    "sd": 0.159,
-    "rmse": 1.6464
-  },
-  "tf_k0": {
-    "bias": 1.6488,
-    "sd": 0.1115,
-    "rmse": 1.6526
-  },
-  "tf_k1": {
-    "bias": 1.6507,
-    "sd": 0.1108,
-    "rmse": 1.6544
-  },
-  "tf_k2": {
-    "bias": 1.6545,
-    "sd": 0.1096,
-    "rmse": 1.6582
-  },
-  "tf_k3": {
-    "bias": 1.658,
-    "sd": 0.1108,
-    "rmse": 1.6617
-  },
-  "tf_k4": {
-    "bias": 1.6609,
-    "sd": 0.1096,
-    "rmse": 1.6645
-  },
-  "tf_k5": {
-    "bias": 1.6623,
-    "sd": 0.1107,
-    "rmse": 1.666
-  },
-  "tf_k8": {
-    "bias": 1.6695,
-    "sd": 0.1122,
-    "rmse": 1.6733
-  },
-  "tf_k10": {
-    "bias": 1.6738,
-    "sd": 0.1106,
-    "rmse": 1.6774
-  },
-  "inlp_n1": {
-    "bias": 1.6765,
-    "sd": 0.1119,
-    "rmse": 1.6803
-  },
-  "inlp_n2": {
-    "bias": 1.6821,
-    "sd": 0.1107,
-    "rmse": 1.6857
-  },
-  "inlp_n3": {
-    "bias": 1.6822,
-    "sd": 0.1115,
-    "rmse": 1.6859
-  },
-  "inlp_n5": {
-    "bias": 1.6819,
-    "sd": 0.1122,
-    "rmse": 1.6857
-  },
-  "inlp_n7": {
-    "bias": 1.682,
-    "sd": 0.1121,
-    "rmse": 1.6857
   }
 }

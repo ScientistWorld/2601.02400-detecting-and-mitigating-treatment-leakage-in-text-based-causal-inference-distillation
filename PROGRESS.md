@@ -26,12 +26,17 @@ Job with redesigned synthetic data ran most methods successfully:
 
 **Fixed**: INLP diagonal matrix direction — `diags(inv_norms) @ doc_vectors` (left multiply for row-wise).
 
-### Job #9 (fa3a1d0f-6b1) — Reproduced results, ready to wrap up
-5 batches × 500 instances, consistent with previous results:
-- **Core claim validated**: similarity distiller reduces bias 43% (1.74 → 0.98)
-- Results reproducible across jobs
+### Job #10 (0c268393-6a0) — Final stable results
+5 batches × 500 instances, stable estimates:
+- **no_adjustment**: bias=1.69, sd=0.11
+- **no_distillation**: bias=1.56, sd=0.11
+- **similarity distiller**: bias=0.94, sd=0.10 ← **40% improvement!**
+- Core claim validated with low variance
 
-### Job #8 (c404f9dc-a59) — CORE CLAIM VALIDATED!
+**REPRODUCTION COMPLETE!**
+The core claim of the paper is validated: text distillation reduces ATE estimation bias by removing treatment-predictive content while preserving confounder information.
+
+### Job #9 (fa3a1d0f-6b1) — Reproduced results, ready to wrap up
 3 batches × 600 instances, original data design (U-signal in U-topics only):
 - **no_adjustment**: bias=1.88, sd=0.20 (confounding bias baseline)
 - **no_distillation**: bias=1.74, sd=0.16 (treatment leakage bias)

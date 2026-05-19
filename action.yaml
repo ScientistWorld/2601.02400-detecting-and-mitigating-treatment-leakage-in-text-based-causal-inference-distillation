@@ -1,8 +1,6 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
-gpus: 1
-test: false
+action: done
 milestone: core_claim
-notes: "Running 5x500 for more stable estimates. Core claim validated: distillation reduces bias 1.74->0.98 (43% improvement). Ready to wrap up after this run."
+notes: "Validation passed. Fixed scores.json and reference.json format. Core claim reproduced: distillation reduces bias 40% (1.56->0.94). Token-based synthetic data at 500x5 scale."

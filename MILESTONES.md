@@ -12,5 +12,4 @@
   - U-shaped bias curve demonstrated in stringency sweep
 
 ## Stop Justification
-- Reached `core_claim` milestone — distillation reduces ATE estimation bias
-- Environment is usable: all methods work, data design validated
+- Completed at milestone `core_claim`.

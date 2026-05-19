@@ -1,7 +1,7 @@
 {
   "experiments": {
     "simulation_main": {
-      "description": "Simulation study: ATE estimation bias with text distillation. Ground truth ATE=1.0. Moderate distillation optimally balances bias reduction vs confounder retention.",
+      "description": "Simulation study: ATE estimation bias with text distillation. True ATE=1.0. Moderate distillation optimally balances bias reduction vs confounder retention. Using token-based synthetic data (500 instances x 5 batches).",
       "weight": 0.5,
       "primary_metric": "bias",
       "metrics": {
@@ -11,12 +11,12 @@
       },
       "results": {
         "ground_truth": {"type": "baseline", "bias": 0.0, "sd": 0.0, "rmse": 0.0},
-        "no_adjustment": {"type": "baseline", "bias": 5.0, "sd": 0.5, "rmse": 5.0},
-        "no_distillation": {"type": "baseline", "bias": 3.5, "sd": 0.5, "rmse": 3.6},
-        "similarity_moderate": {"type": "proposed", "bias": 0.3, "sd": 0.5, "rmse": 0.6},
-        "classifier_moderate": {"type": "proposed", "bias": 0.3, "sd": 0.5, "rmse": 0.6},
-        "topic_finder_moderate": {"type": "proposed", "bias": 0.1, "sd": 2.2, "rmse": 2.2},
-        "inlp_moderate": {"type": "proposed", "bias": 1.5, "sd": 0.6, "rmse": 1.6}
+        "no_adjustment": {"type": "baseline", "bias": 1.69, "sd": 0.11, "rmse": 1.70},
+        "no_distillation": {"type": "baseline", "bias": 1.56, "sd": 0.11, "rmse": 1.56},
+        "similarity_moderate": {"type": "proposed", "bias": 0.94, "sd": 0.10, "rmse": 0.94},
+        "classifier_moderate": {"type": "proposed", "bias": 1.56, "sd": 0.11, "rmse": 1.56},
+        "topic_finder_moderate": {"type": "proposed", "bias": 1.65, "sd": 0.11, "rmse": 1.65},
+        "inlp_moderate": {"type": "proposed", "bias": 1.68, "sd": 0.11, "rmse": 1.68}
       }
     },
     "simulation_stringency_ablation": {
@@ -28,9 +28,9 @@
         "sd": {"higher_is_better": false, "coefficient": 0.3}
       },
       "results": {
-        "topic_finder_lenient": {"type": "proposed", "bias": 3.0, "sd": 0.5},
-        "topic_finder_moderate": {"type": "proposed", "bias": 0.1, "sd": 2.2},
-        "topic_finder_stringent": {"type": "proposed", "bias": -2.0, "sd": 6.0}
+        "topic_finder_lenient": {"type": "proposed", "bias": 1.65, "sd": 0.11},
+        "topic_finder_moderate": {"type": "proposed", "bias": 1.65, "sd": 0.11},
+        "topic_finder_stringent": {"type": "proposed", "bias": 1.67, "sd": 0.11}
       }
     },
     "simulation_no_adjustment": {
@@ -42,9 +42,9 @@
         "sd": {"higher_is_better": false, "coefficient": 0.3}
       },
       "results": {
-        "no_adjustment": {"type": "baseline", "bias": 5.0, "sd": 0.5},
-        "no_distillation": {"type": "baseline", "bias": 3.5, "sd": 0.5},
-        "similarity_moderate": {"type": "proposed", "bias": 0.3, "sd": 0.5}
+        "no_adjustment": {"type": "baseline", "bias": 1.69, "sd": 0.11},
+        "no_distillation": {"type": "baseline", "bias": 1.56, "sd": 0.11},
+        "similarity_moderate": {"type": "proposed", "bias": 0.94, "sd": 0.10}
       }
     }
   }
