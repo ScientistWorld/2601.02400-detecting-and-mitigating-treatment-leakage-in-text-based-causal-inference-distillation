@@ -193,6 +193,11 @@ Three metrics are used to evaluate the quality of ATE estimates after text disti
 
 </details>
 
+### Iteration 2: gpt-5.5
+- **Milestone**: `method_runs` | **Status**: error
+- **Working time**: 0m | **GPU**: 0.0h
+- **Jobs**: 28 total (8 completed, 15 failed)
+
 
 ---
 
