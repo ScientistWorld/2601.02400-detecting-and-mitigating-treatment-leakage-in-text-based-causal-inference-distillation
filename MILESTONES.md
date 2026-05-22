@@ -42,3 +42,8 @@
 - Pure treatment-topic job completed and validation passed.
 - Undistilled full text remained the best fixed setting, so the core claim is still not restored.
 - Exposed the text propensity-model regularization as `PROPENSITY_C` and resubmitting with weaker L2 regularization to test the finite-sample treatment-leakage failure mode.
+
+### [2026-05-22 20:35] - method_runs
+- High-C text propensity job completed and validation passed.
+- Full-text adjustment remained best, so regularization was not the limiting factor.
+- Increased treatment-leakage passages to 60% of each document while keeping U passages at 20%, then resubmitting with the paper-like default `PROPENSITY_C=1.0`.

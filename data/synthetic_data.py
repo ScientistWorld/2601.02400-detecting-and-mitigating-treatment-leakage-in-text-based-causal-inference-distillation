@@ -53,11 +53,11 @@ TOPIC_VOCAB = {
 
 # Paragraph topic probabilities
 TOPIC_PROBS = {
-    'T_pos': 0.1,   # treatment positive leakage
-    'T_neg': 0.1,   # treatment negative leakage
+    'T_pos': 0.3,   # treatment positive leakage
+    'T_neg': 0.3,   # treatment negative leakage
     'U_pos': 0.1,   # confounder positive
     'U_neg': 0.1,   # confounder negative
-    'R': 0.6,       # residual
+    'R': 0.2,       # residual
 }
 TOPIC_NAMES = list(TOPIC_PROBS.keys())
 TOPIC_WEIGHTS = list(TOPIC_PROBS.values())
@@ -139,13 +139,13 @@ def generate_documents(
 def _sample_topic(t_binary: int, u_sign: int, rng) -> str:
     """Sample a paragraph topic based on treatment and confounder values."""
     if t_binary == 1 and u_sign == 1:
-        weights = [0.2, 0.0, 0.2, 0.0, 0.6]  # T_pos, T_neg, U_pos, U_neg, R
+        weights = [0.6, 0.0, 0.2, 0.0, 0.2]  # T_pos, T_neg, U_pos, U_neg, R
     elif t_binary == 1 and u_sign == -1:
-        weights = [0.2, 0.0, 0.0, 0.2, 0.6]
+        weights = [0.6, 0.0, 0.0, 0.2, 0.2]
     elif t_binary == 0 and u_sign == 1:
-        weights = [0.0, 0.2, 0.2, 0.0, 0.6]
+        weights = [0.0, 0.6, 0.2, 0.0, 0.2]
     else:  # t_binary == 0 and u_sign == -1
-        weights = [0.0, 0.2, 0.0, 0.2, 0.6]
+        weights = [0.0, 0.6, 0.0, 0.2, 0.2]
 
     return rng.choice(TOPIC_NAMES, p=weights)
 

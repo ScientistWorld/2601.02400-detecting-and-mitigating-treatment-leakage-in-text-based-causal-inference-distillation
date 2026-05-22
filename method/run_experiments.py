@@ -40,7 +40,7 @@ N_PARAGRAPHS = int(os.environ.get('N_PARAGRAPHS', '20'))
 N_TOKENS = int(os.environ.get('N_TOKENS', '50'))
 TRUE_ATE = 1.0
 MAX_FEATURES = 256
-PROPENSITY_C = float(os.environ.get('PROPENSITY_C', '100.0'))
+PROPENSITY_C = float(os.environ.get('PROPENSITY_C', '1.0'))
 
 
 def run_batch(seed, method_key, stringency=None, use_text=True):
