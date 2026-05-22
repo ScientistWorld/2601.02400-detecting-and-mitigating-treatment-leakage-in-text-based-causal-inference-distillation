@@ -72,3 +72,8 @@
 - Sparse L1 text-propensity job completed cleanly, but full-text adjustment remained best, so the benchmark still lacked the paper's bad-control leakage failure mode.
 - Updated the synthetic text generator so treatment-leakage passages include post-treatment outcome-proxy words in addition to treatment words.
 - This keeps the paper's passage-separability structure: treatment/leakage passages are removable, while U-topic passages still carry valid confounder information.
+
+### [2026-05-22 23:01] - method_runs
+- The first post-treatment-leakage run was preempted by worker drain before producing results.
+- Updated `scripts/run.sh` to stream method output with `tee`, so progress checks can see per-method status before job completion.
+- Resubmitting the same benchmark; no method or evaluation logic changed.

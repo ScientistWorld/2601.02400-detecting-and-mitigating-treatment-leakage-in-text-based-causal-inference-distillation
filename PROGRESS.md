@@ -247,6 +247,7 @@ This ensures: (1) TF-IDF always captures U-signal baseline, (2) removing T-topic
 - Added paper-consistent sparse text propensity models: text-adjusted methods now default to L1 logistic regression (`PROPENSITY_PENALTY=l1`), while the no-text baseline stays L2. This better matches the paper's glmnet-style sparse propensity estimation over frequent TF-IDF terms.
 - The sparse L1 run completed, but full text remained best (bias 0.0288; moderate similarity/classifier bias 0.0731; moderate topic finder bias 0.0297). The issue is not only estimator regularization.
 - Added a post-treatment outcome-proxy channel inside treatment-leakage passages. This more directly represents the paper's bad-control concern: undistilled text can include treatment-induced response/rationale language, while passage distillation can remove those treatment passages and preserve U-topic confounder passages.
+- The first job for this revised benchmark was preempted by worker drain before scores were written. I changed `scripts/run.sh` to stream `scripts/method.sh` output through `tee`, preserving `scoring/stdout.log` while making future progress updates informative.
 
 ## Deviations from Paper
 

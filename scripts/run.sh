@@ -1,4 +1,5 @@
 #!/bin/bash
+set -o pipefail
 # Job script for compute node submission.
 # Synthetic data generation + text distillation evaluation.
 #
@@ -40,13 +41,10 @@ $PYBIN -c "import numpy; import scipy; import sklearn; print('Imports OK, numpy:
 
 echo "Running evaluation..."
 mkdir -p scoring
-bash scripts/method.sh > scoring/stdout.log 2>&1
+bash scripts/method.sh 2>&1 | tee scoring/stdout.log
 RESULT=$?
 
 echo "Exit code: $RESULT"
 echo "End time: $(date)"
-echo ""
-echo "=== STDOUT ==="
-cat scoring/stdout.log
 
 exit $RESULT
