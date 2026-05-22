@@ -1,8 +1,9 @@
-"""
-Inverse Propensity Weighting (IPW) estimator for ATE estimation.
+"""Inverse Propensity Weighting (IPW) estimator for ATE estimation.
 
-Implements the standard IPW estimator for ATE, with L2-regularized
-logistic regression for propensity score estimation.
+The paper's simulations use regularized logistic propensity models over TF-IDF
+text features.  The estimator keeps the regularization choice explicit so runs
+can use sparse L1 text models, matching the paper's glmnet-style setup, while
+retaining L2 for low-dimensional non-text baselines.
 """
 
 import numpy as np
@@ -16,10 +17,11 @@ def estimate_propensity(
     X: np.ndarray,
     text_features: Optional[np.ndarray],
     y: np.ndarray,
-    C: float = 1.0
+    C: float = 1.0,
+    penalty: str = "l2",
 ) -> Tuple[np.ndarray, LogisticRegression]:
     """
-    Estimate propensity scores using L2-regularized logistic regression.
+    Estimate propensity scores using regularized logistic regression.
 
     Args:
         X: Numerical covariates (n_samples, n_features)
@@ -27,6 +29,7 @@ def estimate_propensity(
                        Can be None or a numpy array.
         y: Treatment labels (n_samples,)
         C: Inverse regularization strength (smaller = more regularization)
+        penalty: 'l1' for a sparse text propensity model, or 'l2'
 
     Returns:
         propensities: Estimated P(T=1 | X, text) for each unit
@@ -57,8 +60,25 @@ def estimate_propensity(
     else:
         X_combined = X_scaled
 
-    # Fit logistic regression with L2 regularization (use l1_ratio=0)
-    model = LogisticRegression(C=C, l1_ratio=0, solver='lbfgs', max_iter=1000)
+    if penalty == "l1":
+        model = LogisticRegression(
+            C=C,
+            penalty="l1",
+            solver="liblinear",
+            max_iter=2000,
+            random_state=0,
+        )
+    elif penalty == "l2":
+        model = LogisticRegression(
+            C=C,
+            penalty="l2",
+            solver="lbfgs",
+            max_iter=2000,
+            random_state=0,
+        )
+    else:
+        raise ValueError(f"Unsupported propensity penalty: {penalty}")
+
     model.fit(X_combined, y)
 
     # Predict propensity scores
@@ -122,7 +142,8 @@ def estimate_ate_with_text(
     T: np.ndarray,
     Y: np.ndarray,
     use_text: bool = True,
-    C: float = 1.0
+    C: float = 1.0,
+    penalty: str = "l2",
 ) -> Tuple[float, np.ndarray]:
     """
     Estimate ATE using IPW with optional text features.
@@ -134,13 +155,14 @@ def estimate_ate_with_text(
         Y: Outcomes
         use_text: Whether to include text features
         C: Regularization parameter
+        penalty: Propensity-model regularization ('l1' or 'l2')
 
     Returns:
         ate: Estimated ATE
         propensities: Propensity scores
     """
     text_features = text_representations if use_text else None
-    propensities, _ = estimate_propensity(X, text_features, T, C=C)
+    propensities, _ = estimate_propensity(X, text_features, T, C=C, penalty=penalty)
     ate = compute_ate_ipw(Y, T, propensities, treatment_effect='ATE')
     return ate, propensities
 

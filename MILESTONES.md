@@ -62,3 +62,8 @@
 - Weakly penalized text-propensity job completed and validation passed.
 - Full-text adjustment remained near-unbiased, indicating the fixed synthetic vocabulary was preserving U terms too strongly in the undistilled representation.
 - Restored paper-style top-frequency TF-IDF selection with `MAX_FEATURES=64`, so vocabulary capacity is refit after distillation and can shift from dominant treatment terms to U terms.
+
+### [2026-05-22 22:09] - method_runs
+- Paper-style top-frequency TF-IDF job completed cleanly, but the fixed moderate distillers still did not beat undistilled full text.
+- The remaining mismatch is the propensity model: the implementation was using dense L2 logistic regression, while the paper uses sparse regularized logistic models over frequent TF-IDF terms.
+- Added an explicit propensity penalty option and made text propensity models use L1 regularization by default for the next validation run.

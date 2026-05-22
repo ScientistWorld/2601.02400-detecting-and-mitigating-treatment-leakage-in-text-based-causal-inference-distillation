@@ -243,6 +243,8 @@ This ensures: (1) TF-IDF always captures U-signal baseline, (2) removing T-topic
 - Increased the treatment-leakage passage share again after the 60% run showed full text still recovered U too easily.
 - Increased text-propensity `C` on the treatment-dominant benchmark after the 80% run showed passage mixture alone was not enough to expose no-overlap behavior.
 - Restored top-frequency TF-IDF feature selection after the weakly penalized run showed the fixed vocabulary was artificially preserving U terms in full text.
+- The paper-style top-frequency TF-IDF run completed, but full text remained best (bias 0.0294) while moderate similarity/classifier were worse (bias 0.0733) and topic finder was similar (bias 0.0332). This is not enough for `core_claim`.
+- Added paper-consistent sparse text propensity models: text-adjusted methods now default to L1 logistic regression (`PROPENSITY_PENALTY=l1`), while the no-text baseline stays L2. This better matches the paper's glmnet-style sparse propensity estimation over frequent TF-IDF terms.
 
 ## Deviations from Paper
 
@@ -253,5 +255,5 @@ This ensures: (1) TF-IDF always captures U-signal baseline, (2) removing T-topic
 
 ## Current Submission
 
-- CPU stability job with `N_BATCHES=5`, `N_INSTANCES=800`, `N_PARAGRAPHS=20`, `N_TOKENS=50`, `MAX_FEATURES=64`, `PROPENSITY_C=100000.0`.
-- Purpose: test whether paper-style top-frequency TF-IDF capacity makes full-text adjustment over-focus on dominant treatment leakage while the refit distilled representation preserves U terms.
+- CPU stability job with `N_BATCHES=5`, `N_INSTANCES=800`, `N_PARAGRAPHS=20`, `N_TOKENS=50`, `MAX_FEATURES=64`, `PROPENSITY_C=100000.0`, `PROPENSITY_PENALTY=l1`.
+- Purpose: test whether the paper-style sparse TF-IDF propensity model over-selects dominant treatment leakage in full text while refit distilled representations recover U adjustment.

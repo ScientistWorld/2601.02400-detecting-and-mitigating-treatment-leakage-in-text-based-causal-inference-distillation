@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: false
 milestone: method_runs
-notes: "CPU stability run with paper-style top-frequency TF-IDF (MAX_FEATURES=64) on 80% treatment-leakage documents; test whether full-text vocabulary capacity is dominated by leakage while distilled text recovers U terms."
+notes: "CPU stability run using paper-style sparse L1 text propensity models with top-frequency TF-IDF on treatment-dominant documents; test whether sparse propensity selection over-focuses on leakage while distillation recovers U adjustment."
