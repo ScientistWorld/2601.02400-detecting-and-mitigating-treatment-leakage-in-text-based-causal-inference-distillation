@@ -91,6 +91,19 @@ Follow-up fix:
 - Reverted the default text propensity regularization to the paper-like `C=1.0` while keeping `PROPENSITY_C` as an override.
 - Increased the probability of treatment-leakage passages from 20% to 60% of each document and reduced residual passages from 60% to 20%, leaving U passages at 20%. This preserves passage separability and keeps confounder information available after T-passage removal, but makes post-treatment text dominate the undistilled representation.
 
+### Job #8449ee62-186 — 60% treatment-leakage passage run
+5 batches × 800 instances completed and validation passed:
+- **no_adjustment**: bias=0.805, sd=0.036
+- **no_distillation**: bias=0.040, sd=0.037
+- **similarity_moderate**: bias=0.160, sd=0.057
+- **topic_finder_moderate**: bias=0.122, sd=0.048
+- **INLP sweep**: n=1 bias=0.498, n=7 bias=0.800
+
+Assessment: still `method_runs`, not `core_claim`. The run produced a strong stringency harm curve for INLP/topic removal, but full-text adjustment still recovered the sparse U signal well enough to beat fixed distillation.
+
+Follow-up fix:
+- Increased treatment-leakage passages further to 80% of each document and removed residual-only passages, leaving 20% U passages as the only non-treatment signal. This keeps the same passage-separable DGP while making treatment leakage dominate the undistilled representation much more strongly.
+
 ### Job #6 (b2c59e6f-8e7) — INLP crash with redesigned data (fixed)
 Job with redesigned synthetic data ran most methods successfully:
 - **no_adjustment**: bias=1.81, sd=0.04
@@ -200,6 +213,7 @@ This ensures: (1) TF-IDF always captures U-signal baseline, (2) removing T-topic
 - Increased treatment-topic purity again after the 60% leakage run still left full-text adjustment nearly unbiased.
 - Parameterized text-propensity regularization after the pure treatment-topic run showed the undistilled full-text model was still too well regularized to reveal leakage-induced bias.
 - Increased the treatment-leakage passage share after the high-C run showed regularization was not the limiting factor.
+- Increased the treatment-leakage passage share again after the 60% run showed full text still recovered U too easily.
 
 ## Deviations from Paper
 
@@ -211,4 +225,4 @@ This ensures: (1) TF-IDF always captures U-signal baseline, (2) removing T-topic
 ## Current Submission
 
 - CPU stability job with `N_BATCHES=5`, `N_INSTANCES=800`, `N_PARAGRAPHS=20`, `N_TOKENS=50`, `PROPENSITY_C=1.0`.
-- Purpose: test whether documents dominated by treatment-leakage passages, with U passages still present, finally produce the intended full-text leakage bias and moderate-distillation improvement.
+- Purpose: test whether documents with 80% treatment-leakage passages and 20% U passages produce full-text leakage bias while leaving enough U signal for moderate passage removal to improve ATE bias.

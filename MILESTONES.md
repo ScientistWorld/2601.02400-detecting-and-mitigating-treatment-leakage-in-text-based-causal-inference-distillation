@@ -47,3 +47,8 @@
 - High-C text propensity job completed and validation passed.
 - Full-text adjustment remained best, so regularization was not the limiting factor.
 - Increased treatment-leakage passages to 60% of each document while keeping U passages at 20%, then resubmitting with the paper-like default `PROPENSITY_C=1.0`.
+
+### [2026-05-22 21:10] - method_runs
+- The 60% treatment-leakage passage job completed and validation passed.
+- It strengthened over-distillation harm, especially for INLP, but full-text adjustment still had the lowest bias.
+- Increased treatment-leakage passages to 80% of each document and removed residual-only passages, leaving 20% U passages for distillation to preserve.
