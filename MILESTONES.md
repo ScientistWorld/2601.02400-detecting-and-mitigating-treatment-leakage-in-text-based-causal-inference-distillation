@@ -52,3 +52,8 @@
 - The 60% treatment-leakage passage job completed and validation passed.
 - It strengthened over-distillation harm, especially for INLP, but full-text adjustment still had the lowest bias.
 - Increased treatment-leakage passages to 80% of each document and removed residual-only passages, leaving 20% U passages for distillation to preserve.
+
+### [2026-05-22 21:35] - method_runs
+- The 80% treatment-leakage passage job completed and validation passed.
+- Full-text adjustment was still near-unbiased under `PROPENSITY_C=1.0`, so the synthetic benchmark still has not restored the core claim.
+- Resubmitting the treatment-dominant benchmark with weakly penalized L2 text propensities (`PROPENSITY_C=100000.0`) to test the no-overlap behavior caused by dominant treatment leakage.

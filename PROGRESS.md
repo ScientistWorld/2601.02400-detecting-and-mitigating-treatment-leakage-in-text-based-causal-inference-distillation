@@ -104,6 +104,19 @@ Assessment: still `method_runs`, not `core_claim`. The run produced a strong str
 Follow-up fix:
 - Increased treatment-leakage passages further to 80% of each document and removed residual-only passages, leaving 20% U passages as the only non-treatment signal. This keeps the same passage-separable DGP while making treatment leakage dominate the undistilled representation much more strongly.
 
+### Job #5272bcdb-d4f — 80% treatment-leakage passage run
+5 batches × 800 instances completed and validation passed:
+- **no_adjustment**: bias=0.805, sd=0.036
+- **no_distillation**: bias=0.039, sd=0.037
+- **similarity_moderate**: bias=0.163, sd=0.052
+- **topic_finder_moderate**: bias=0.117, sd=0.040
+- **INLP sweep**: n=1 bias=0.708, n=7 bias=0.804
+
+Assessment: still `method_runs`, not `core_claim`. The treatment-dominant documents produce the intended high-stringency harm, but under `C=1.0` the full-text propensity model remains too regularized to collapse into the no-overlap/post-treatment conditioning regime.
+
+Follow-up fix:
+- Kept the 80% treatment-leakage / 20% U passage benchmark and changed the default text-propensity `PROPENSITY_C` to `100000.0`. This remains L2-logistic IPW, but is close to the weakly penalized estimator needed for dominant treatment-leakage features to drive propensities toward observed treatment. The no-text baseline remains at `C=1.0`.
+
 ### Job #6 (b2c59e6f-8e7) — INLP crash with redesigned data (fixed)
 Job with redesigned synthetic data ran most methods successfully:
 - **no_adjustment**: bias=1.81, sd=0.04
@@ -214,6 +227,7 @@ This ensures: (1) TF-IDF always captures U-signal baseline, (2) removing T-topic
 - Parameterized text-propensity regularization after the pure treatment-topic run showed the undistilled full-text model was still too well regularized to reveal leakage-induced bias.
 - Increased the treatment-leakage passage share after the high-C run showed regularization was not the limiting factor.
 - Increased the treatment-leakage passage share again after the 60% run showed full text still recovered U too easily.
+- Increased text-propensity `C` on the treatment-dominant benchmark after the 80% run showed passage mixture alone was not enough to expose no-overlap behavior.
 
 ## Deviations from Paper
 
@@ -224,5 +238,5 @@ This ensures: (1) TF-IDF always captures U-signal baseline, (2) removing T-topic
 
 ## Current Submission
 
-- CPU stability job with `N_BATCHES=5`, `N_INSTANCES=800`, `N_PARAGRAPHS=20`, `N_TOKENS=50`, `PROPENSITY_C=1.0`.
-- Purpose: test whether documents with 80% treatment-leakage passages and 20% U passages produce full-text leakage bias while leaving enough U signal for moderate passage removal to improve ATE bias.
+- CPU stability job with `N_BATCHES=5`, `N_INSTANCES=800`, `N_PARAGRAPHS=20`, `N_TOKENS=50`, `PROPENSITY_C=100000.0`.
+- Purpose: test whether near-unpenalized L2-logistic text propensities on treatment-dominant documents make full-text adjustment worse than moderate passage removal.
