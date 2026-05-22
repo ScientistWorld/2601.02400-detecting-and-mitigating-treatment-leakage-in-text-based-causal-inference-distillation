@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: false
 milestone: method_runs
-notes: "CPU stability run with pure treatment-keyword T-topic passages; test whether passage-separable distillation now beats undistilled full text."
+notes: "CPU stability run with pure treatment-keyword T-topic passages and PROPENSITY_C=100.0; test whether weaker L2 regularization exposes leakage bias in the full-text propensity model."
