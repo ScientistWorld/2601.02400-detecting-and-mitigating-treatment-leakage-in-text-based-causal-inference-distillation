@@ -82,3 +82,8 @@
 - Post-treatment-leakage run completed, but undistilled full text remained near-unbiased, so the core claim is still not restored.
 - The full-text TF-IDF representation still had enough capacity to include U terms despite dominant leakage.
 - Reduced the synthetic benchmark's TF-IDF cap from 64 to 40 features, matching the treatment-vocabulary size, so undistilled text should spend capacity on leakage while distilled text can refit the same capacity on U terms.
+
+### [2026-05-22 23:56] - method_runs
+- The `MAX_FEATURES=40` run was cancelled after partial logs showed the same pattern: undistilled full text stayed near-unbiased and moderate distillation was worse.
+- Strengthened the synthetic bad-control channel inside treatment passages: post-treatment proxy words now dominate T passages and use a compact vocabulary keyed to the observed outcome.
+- Resubmitting the CPU benchmark to test whether full-text TF-IDF capacity is consumed by treatment/outcome leakage while distilled text refits onto U-topic confounder terms.

@@ -117,6 +117,21 @@ Assessment: still `method_runs`, not `core_claim`. The treatment-dominant docume
 Follow-up fix:
 - Kept the 80% treatment-leakage / 20% U passage benchmark and changed the default text-propensity `PROPENSITY_C` to `100000.0`. This remains L2-logistic IPW, but is close to the weakly penalized estimator needed for dominant treatment-leakage features to drive propensities toward observed treatment. The no-text baseline remains at `C=1.0`.
 
+### Job #119cc8a3-bdb — cancelled `MAX_FEATURES=40` post-treatment leakage run
+Partial logs were enough to diagnose the result:
+- **no_adjustment**: mean ATE=1.8053
+- **no_distillation**: mean ATE=1.0288
+- **similarity thresholds 0.0/0.1/0.3**: mean ATE=1.0942
+- **classifier thresholds 0.8/0.5/0.3**: mean ATE=1.0942
+- **topic_finder early sweep**: k=0 mean ATE=1.0288, k=2 mean ATE=1.0340, k=3 mean ATE=1.0962
+
+Assessment: still `method_runs`, not `core_claim`. Reducing TF-IDF capacity alone did not create the paper's bad-control failure mode; the undistilled representation still recovered enough valid confounder signal.
+
+Follow-up fix:
+- Made post-treatment outcome-proxy tokens dominate T passages (`60%` proxy, `40%` treatment words).
+- Reduced the outcome-proxy vocabulary to 20 total tokens, so these invalid leakage terms are frequent enough to consume top-frequency TF-IDF capacity in undistilled text.
+- Changed the proxy to depend on the observed outcome rather than a noisy baseline-risk surrogate, making it a genuine post-treatment bad-control signal localized in removable treatment passages.
+
 ### Job #35e8d402-c6b — weakly penalized text-propensity run
 5 batches × 800 instances completed and validation passed:
 - **no_adjustment**: bias=0.805, sd=0.036

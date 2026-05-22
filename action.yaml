@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: false
 milestone: method_runs
-notes: "CPU stability run with MAX_FEATURES=40 after post-treatment leakage; test whether the limited full-text TF-IDF vocabulary is consumed by leakage while distilled text refits to U terms."
+notes: "CPU stability run with outcome-dominant treatment passages (40% treatment words, 60% observed-outcome proxy); test whether full-text propensities condition on bad-control leakage while distilled text preserves U topics."

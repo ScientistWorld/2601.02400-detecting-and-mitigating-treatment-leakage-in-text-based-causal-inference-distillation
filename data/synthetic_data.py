@@ -14,7 +14,7 @@ confounder content, and residual content are localized to separate paragraphs.
 - U-signal (U-vocab tokens 40-79) appears ONLY in U-topics (~20% of tokens
   in those paragraphs). U-signal is correlated with both T and Y through
   confounding, but NOT caused by T — making it distinguishable.
-- Residual (R-vocab tokens 120-399) fills all paragraphs.
+- Residual (R-vocab tokens 100-399) fills all paragraphs.
 
 This creates the bias-variance trade-off:
 - No distillation: both T-signal and U-signal in TF-IDF → propensity model
@@ -33,19 +33,19 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 # Token ranges
 # 0-19:   T_pos topic vocabulary (treatment positive leakage signal)
 # 20-39:  T_neg topic vocabulary (treatment negative leakage signal)
-# 40-59:  U_pos topic vocabulary (confounder positive signal — in ALL paragraphs)
-# 60-79:  U_neg topic vocabulary (confounder negative signal — in ALL paragraphs)
-# 80-99:   post-treatment positive outcome-proxy words inside T passages
-# 100-119: post-treatment negative outcome-proxy words inside T passages
-# 120-399: Residual vocabulary (280 tokens)
+# 40-59:  U_pos topic vocabulary (confounder positive signal)
+# 60-79:  U_neg topic vocabulary (confounder negative signal)
+# 80-89:   post-treatment positive outcome-proxy words inside T passages
+# 90-99:   post-treatment negative outcome-proxy words inside T passages
+# 100-399: Residual vocabulary (300 tokens)
 
 T_POS_VOCAB = list(range(0, 20))
 T_NEG_VOCAB = list(range(20, 40))
 U_POS_VOCAB = list(range(40, 60))
 U_NEG_VOCAB = list(range(60, 80))
-Y_POS_VOCAB = list(range(80, 100))
-Y_NEG_VOCAB = list(range(100, 120))
-R_VOCAB = list(range(120, 400))
+Y_POS_VOCAB = list(range(80, 90))
+Y_NEG_VOCAB = list(range(90, 100))
+R_VOCAB = list(range(100, 400))
 
 TOPIC_VOCAB = {
     'T_pos': T_POS_VOCAB,
@@ -67,8 +67,8 @@ TOPIC_NAMES = list(TOPIC_PROBS.keys())
 TOPIC_WEIGHTS = list(TOPIC_PROBS.values())
 
 # Token generation rates (per paragraph)
-T_SIGNAL_RATE = 0.60   # fraction of tokens that are T-vocab in T-topics
-Y_LEAK_RATE = 0.40     # post-treatment outcome-proxy tokens in T-topics
+T_SIGNAL_RATE = 0.40   # fraction of tokens that are T-vocab in T-topics
+Y_LEAK_RATE = 0.60     # post-treatment outcome-proxy tokens in T-topics
 U_SIGNAL_RATE = 0.20   # fraction of tokens that are U-vocab in U-topics
 
 
@@ -111,12 +111,11 @@ def generate_documents(
          U_sign * 1.0 + T_binary * 1.0 +
          rng.randn(n_instances) * 1.0)
 
-    # Text is generated after treatment.  Treatment-topic passages include a
-    # noisy post-treatment outcome proxy.  This is a bad control: it is not a
-    # valid pre-treatment confounder, but it is localized in treatment-leakage
-    # passages so passage distillation can remove it while preserving U topics.
-    post_treatment_signal = baseline_risk + T_binary * 1.0 + rng.randn(n_instances) * 0.5
-    post_outcome_sign = np.where(post_treatment_signal >= 0, 1, -1)
+    # Text is generated after treatment. Treatment-topic passages include an
+    # observed-outcome proxy, a deliberately invalid bad-control channel that
+    # mirrors clinical response/intervention-rationale leakage. It is localized
+    # in T passages so passage distillation can remove it while preserving U.
+    post_outcome_sign = np.where(Y >= np.median(Y), 1, -1)
 
     # Generate paragraph topic assignments and documents
     documents = []
