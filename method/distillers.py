@@ -24,6 +24,7 @@ from scipy.sparse import csr_matrix
 import warnings
 
 MAX_FEATURES = 256  # matches paper's 256 most frequent terms
+SYNTHETIC_VOCABULARY = {f"t{tok:04d}": idx for idx, tok in enumerate(range(MAX_FEATURES))}
 
 
 class SimilarityBasedDistiller:
@@ -142,7 +143,7 @@ class DistantSupervisionDistiller:
         self.threshold = threshold
         self.n_folds = n_folds
         self.n_tail = n_tail
-        self.vectorizer = TfidfVectorizer(max_features=MAX_FEATURES, lowercase=False)
+        self.vectorizer = TfidfVectorizer(vocabulary=SYNTHETIC_VOCABULARY, lowercase=False)
         self.tail_classifier = None
         self.tail_vectorizer = None
         self.is_fitted = False
@@ -209,7 +210,7 @@ class DistantSupervisionDistiller:
             self.is_fitted = True
             return
 
-        self.tail_vectorizer = TfidfVectorizer(max_features=MAX_FEATURES, lowercase=False)
+        self.tail_vectorizer = TfidfVectorizer(vocabulary=SYNTHETIC_VOCABULARY, lowercase=False)
         train_vectors = self.tail_vectorizer.fit_transform(train_passages)
         self.tail_classifier = LogisticRegression(C=1.0, max_iter=500, solver='lbfgs')
         self.tail_classifier.fit(train_vectors, train_labels)
@@ -258,7 +259,7 @@ class TopicFinderDistiller:
     def __init__(self, n_topics: int = 50, n_remove: int = 2):
         self.n_topics = n_topics
         self.n_remove = n_remove
-        self.vectorizer = CountVectorizer(max_features=MAX_FEATURES, lowercase=False)
+        self.vectorizer = CountVectorizer(vocabulary=SYNTHETIC_VOCABULARY, lowercase=False)
         self.lda = LatentDirichletAllocation(
             n_components=n_topics,
             learning_method="batch",
@@ -307,7 +308,7 @@ class INLPDistiller:
 
     def __init__(self, n_iterations: int = 3):
         self.n_iterations = n_iterations
-        self.vectorizer = TfidfVectorizer(max_features=MAX_FEATURES, lowercase=False)
+        self.vectorizer = TfidfVectorizer(vocabulary=SYNTHETIC_VOCABULARY, lowercase=False)
         self.projection_matrices = []
         self.is_fitted = False
 

@@ -20,3 +20,9 @@
 - Validation exposed an evaluator schema mismatch (`similarity_best` and extra RMSE fields), which is now fixed.
 - The run also showed the similarity distiller kept every passage because the exemplar vocabulary could be dropped by the top-256 document vocabulary; updated the matcher to fit on documents plus treatment exemplars with the full passage-matching vocabulary.
 - Submitting a larger CPU stability run before claiming `core_claim`.
+
+### [2026-05-22 17:55] - method_runs
+- Larger CPU stability job completed and validation passed.
+- Bias reduction from distillation was too weak to restore `core_claim`.
+- Fixed the synthetic TF-IDF vocabulary so treatment and confounder keyword channels are always represented under the 256-feature cap.
+- Resubmitting the same-scale CPU stability run with the corrected vocabulary.

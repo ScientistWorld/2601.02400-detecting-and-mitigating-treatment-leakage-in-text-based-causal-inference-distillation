@@ -24,6 +24,20 @@ Follow-up fixes from this job:
 - Fixed the similarity matcher vocabulary. It now fits on document text plus treatment exemplars and uses the full passage-matching vocabulary, preventing synthetic treatment exemplar tokens from being dropped by the top-256 document vocabulary before cosine matching.
 - Increased `scripts/run.sh` defaults to 5 batches × 800 instances for the next CPU stability run.
 
+### Job #7326732c-856 — stability run after matcher/schema fixes
+5 batches × 800 instances completed without errors and validated structurally:
+- **no_adjustment**: bias=0.805, sd=0.036
+- **no_distillation**: bias=0.743, sd=0.039
+- **similarity_moderate**: bias=0.740, sd=0.037
+- **classifier best sweep point**: threshold=0.3, bias=0.720
+- **topic_finder / INLP**: ran without errors but trended toward no-text adjustment
+
+Assessment: this is still only `method_runs`. The implementation runs, but the bias reduction over full text is too weak to support the core claim. The run revealed that downstream TF-IDF feature selection still muted the synthetic treatment and confounder keyword channels by selecting mostly residual terms under the 256-feature cap.
+
+Follow-up fix:
+- The synthetic TF-IDF loader now uses a fixed 256-token vocabulary that always includes all treatment and confounder keyword channels plus residual terms.
+- Method-side classifier, topic finder, and INLP vectorizers use the same fixed synthetic vocabulary, while the similarity matcher keeps its full exemplar vocabulary for passage removal.
+
 ### Job #6 (b2c59e6f-8e7) — INLP crash with redesigned data (fixed)
 Job with redesigned synthetic data ran most methods successfully:
 - **no_adjustment**: bias=1.81, sd=0.04
@@ -114,6 +128,7 @@ This ensures: (1) TF-IDF always captures U-signal baseline, (2) removing T-topic
 ## Remaining
 
 - Run the larger stability job with the fixed similarity matcher.
+- Run the fixed-vocabulary stability job.
 - If the stability run shows a distiller reducing bias below both no-text and full-text baselines while preserving confounder adjustment, update `scores.json`, `PROGRESS.md`, and `MILESTONES.md` to `core_claim`.
 - Improve the reference file if exact figure values can be extracted from the PDF/images.
 
@@ -127,6 +142,7 @@ This ensures: (1) TF-IDF always captures U-signal baseline, (2) removing T-topic
 - Removed oracle stringency selection from `eval/evaluate_scores.py`; moderate rows now use fixed thresholds (`sim_t0.3`, `clf_t0.5`, `tf_k2`, `inlp_n3`).
 - Fixed evaluator schema after compute validation: `scores.json` now uses the same method names and metrics as `reference.json`.
 - Fixed similarity distiller vocabulary construction after the smoke run showed no passage removal.
+- Fixed the downstream synthetic vocabulary after the stability run showed treatment/confounder keyword channels were too often dropped under the 256-feature cap.
 
 ## Deviations from Paper
 
@@ -138,4 +154,4 @@ This ensures: (1) TF-IDF always captures U-signal baseline, (2) removing T-topic
 ## Current Submission
 
 - CPU stability job with `N_BATCHES=5`, `N_INSTANCES=800`, `N_PARAGRAPHS=20`, `N_TOKENS=50`.
-- Purpose: verify the corrected similarity matcher and schema-valid evaluator on a less noisy reproduction run.
+- Purpose: verify the fixed synthetic vocabulary preserves the designed treatment/confounder channels and produces a meaningful distillation effect.

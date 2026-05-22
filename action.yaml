@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: false
 milestone: method_runs
-notes: "CPU stability run after fixing evaluator schema and similarity exemplar vocabulary; regenerate fresh scores with 5 batches x 800 instances."
+notes: "CPU stability run after fixing synthetic TF-IDF vocabularies so T/U keyword channels are retained under the 256-feature cap."
