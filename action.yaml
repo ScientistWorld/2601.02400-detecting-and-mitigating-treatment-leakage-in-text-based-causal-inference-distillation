@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: false
 milestone: method_runs
-notes: "CPU stability run with 80% treatment-leakage passages and weakly penalized text propensity models (PROPENSITY_C=100000.0); test whether full text now shows leakage/no-overlap bias while moderate distillation preserves U adjustment."
+notes: "CPU stability run with paper-style top-frequency TF-IDF (MAX_FEATURES=64) on 80% treatment-leakage documents; test whether full-text vocabulary capacity is dominated by leakage while distilled text recovers U terms."

@@ -9,18 +9,18 @@ True ATE=1.0
 [2/7] no_distillation (full text)...
        mean ATE=1.0294
 [3/7] similarity distiller (stringency sweep)...
-       threshold=0.0: mean ATE=1.1071
-       threshold=0.1: mean ATE=1.1071
-       threshold=0.3: mean ATE=1.1071
-       threshold=0.5: mean ATE=1.1273
+       threshold=0.0: mean ATE=1.0733
+       threshold=0.1: mean ATE=1.0733
+       threshold=0.3: mean ATE=1.0733
+       threshold=0.5: mean ATE=1.0734
        threshold=0.7: mean ATE=1.0294
        threshold=0.9: mean ATE=1.0294
 [4/7] classifier distiller (stringency sweep)...
        threshold=0.99: mean ATE=1.0294
-       threshold=0.8: mean ATE=1.1255
-       threshold=0.5: mean ATE=1.1071
-       threshold=0.3: mean ATE=1.1071
-       threshold=0.1: mean ATE=-0.2992
+       threshold=0.8: mean ATE=1.0734
+       threshold=0.5: mean ATE=1.0733
+       threshold=0.3: mean ATE=1.0733
+       threshold=0.1: mean ATE=1.0686
        threshold=0.01: mean ATE=1.8053
 [5/7] topic_finder (stringency sweep)...
        n_remove=0: mean ATE=1.0290
