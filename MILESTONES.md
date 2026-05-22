@@ -32,3 +32,8 @@
 - Undistilled full text was nearly unbiased, so the run did not support the core distillation-benefit claim.
 - Increased treatment keyword strength in T-topic passages to make treatment leakage dominate the undistilled representation while preserving passage separability.
 - Resubmitting the same-scale CPU stability run.
+
+### [2026-05-22 19:00] - method_runs
+- Stronger treatment-leakage job completed and validation passed.
+- Full-text adjustment was still nearly unbiased, so the core claim remains unrecovered.
+- Increased T-topic passages to pure treatment-keyword passages and resubmitting the same-scale stability run.

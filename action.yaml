@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: false
 milestone: method_runs
-notes: "CPU stability run with stronger treatment leakage in T-topic passages; test whether fixed-vocabulary distillation now reduces bias below undistilled full text."
+notes: "CPU stability run with pure treatment-keyword T-topic passages; test whether passage-separable distillation now beats undistilled full text."
