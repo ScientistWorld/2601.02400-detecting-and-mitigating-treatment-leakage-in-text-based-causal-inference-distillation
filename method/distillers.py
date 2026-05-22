@@ -41,7 +41,12 @@ class SimilarityBasedDistiller:
 
     def __init__(self, threshold: float = 0.3):
         self.threshold = threshold
-        self.vectorizer = TfidfVectorizer(max_features=MAX_FEATURES, lowercase=False)
+        # Exemplar matching is a passage-level lexical operation.  Restricting
+        # the vocabulary to the document-level top 256 terms can silently drop
+        # rare treatment keywords in the synthetic benchmark, so this distiller
+        # uses the full vocabulary observed in documents plus treatment
+        # exemplars.  Downstream causal estimation still uses MAX_FEATURES.
+        self.vectorizer = TfidfVectorizer(lowercase=False)
         self.treatment_corpus_vector = None
         self.is_fitted = False
 
@@ -67,7 +72,7 @@ class SimilarityBasedDistiller:
             return
 
         all_texts = [' '.join(doc) for doc in documents]
-        self.vectorizer.fit(all_texts)
+        self.vectorizer.fit(all_texts + list(treatment_corpus))
 
         if len(treatment_corpus) > 0:
             treatment_vectors = self.vectorizer.transform(treatment_corpus)

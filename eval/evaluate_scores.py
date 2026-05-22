@@ -73,16 +73,16 @@ def build_scores(true_ate: float, ates: dict[str, list[float]]) -> dict:
         },
         "simulation_stringency_ablation": {
             "results": {
-                "topic_finder_lenient": summaries.get("tf_k0", no_distillation),
-                "topic_finder_moderate": summaries["tf_k2"],
-                "topic_finder_stringent": summaries.get("tf_k8", summaries["tf_k10"]),
+                "topic_finder_lenient": {k: summaries.get("tf_k0", no_distillation)[k] for k in ["bias", "sd"]},
+                "topic_finder_moderate": {k: summaries["tf_k2"][k] for k in ["bias", "sd"]},
+                "topic_finder_stringent": {k: summaries.get("tf_k8", summaries["tf_k10"])[k] for k in ["bias", "sd"]},
             }
         },
         "simulation_no_adjustment": {
             "results": {
                 "no_adjustment": {k: no_adjustment[k] for k in ["bias", "sd"]},
                 "no_distillation": {k: no_distillation[k] for k in ["bias", "sd"]},
-                "similarity_best": {k: summaries["sim_t0.3"][k] for k in ["bias", "sd"]},
+                "similarity_moderate": {k: summaries["sim_t0.3"][k] for k in ["bias", "sd"]},
             }
         },
     }

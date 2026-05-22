@@ -48,18 +48,15 @@
     "results": {
       "topic_finder_lenient": {
         "bias": 0.6091,
-        "sd": 0.1688,
-        "rmse": 0.632
+        "sd": 0.1688
       },
       "topic_finder_moderate": {
         "bias": 0.6068,
-        "sd": 0.166,
-        "rmse": 0.6291
+        "sd": 0.166
       },
       "topic_finder_stringent": {
         "bias": 0.6144,
-        "sd": 0.1708,
-        "rmse": 0.6377
+        "sd": 0.1708
       }
     }
   },
@@ -73,7 +70,7 @@
         "bias": 0.5195,
         "sd": 0.1714
       },
-      "similarity_best": {
+      "similarity_moderate": {
         "bias": 0.5195,
         "sd": 0.1714
       }

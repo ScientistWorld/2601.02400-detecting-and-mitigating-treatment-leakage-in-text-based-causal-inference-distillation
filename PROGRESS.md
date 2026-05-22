@@ -11,6 +11,19 @@
 
 ## Results
 
+### Job #295a33de-a30 — audited smoke run after ATE/eval fixes
+2 batches × 300 instances ran end-to-end in the compute container:
+- **no_adjustment**: bias=0.63, sd=0.18
+- **no_distillation**: bias=0.52, sd=0.17
+- **classifier distiller**: best observed sweep point at threshold=0.3 with bias=0.48
+- **topic_finder / INLP**: ran without errors but did not reduce bias in this tiny run
+- **similarity distiller**: kept all passages, producing the same result as no distillation
+
+Follow-up fixes from this job:
+- Fixed `eval/evaluate_scores.py` so `scores.json` mirrors `reference.json`: no extra RMSE fields in experiments that do not define RMSE, and `simulation_no_adjustment` reports `similarity_moderate`.
+- Fixed the similarity matcher vocabulary. It now fits on document text plus treatment exemplars and uses the full passage-matching vocabulary, preventing synthetic treatment exemplar tokens from being dropped by the top-256 document vocabulary before cosine matching.
+- Increased `scripts/run.sh` defaults to 5 batches × 800 instances for the next CPU stability run.
+
 ### Job #6 (b2c59e6f-8e7) — INLP crash with redesigned data (fixed)
 Job with redesigned synthetic data ran most methods successfully:
 - **no_adjustment**: bias=1.81, sd=0.04
@@ -100,8 +113,8 @@ This ensures: (1) TF-IDF always captures U-signal baseline, (2) removing T-topic
 
 ## Remaining
 
-- Verify the repackaged method/evaluation pipeline on a compute node.
-- If the smoke job passes, run a larger stability job and then update `scores.json`, `PROGRESS.md`, and `MILESTONES.md` to `core_claim`.
+- Run the larger stability job with the fixed similarity matcher.
+- If the stability run shows a distiller reducing bias below both no-text and full-text baselines while preserving confounder adjustment, update `scores.json`, `PROGRESS.md`, and `MILESTONES.md` to `core_claim`.
 - Improve the reference file if exact figure values can be extracted from the PDF/images.
 
 ## Issues
@@ -112,6 +125,8 @@ This ensures: (1) TF-IDF always captures U-signal baseline, (2) removing T-topic
 - Continuing audit found a distant-supervision bug: low-probability tail passages were labeled as negative, although the paper trains the second-stage classifier to detect both low and high treatment-predictability tails as strong treatment signal. Fixed in `method/distillers.py`.
 - Continuing audit found the synthetic outcome used `2*T - 1` but scored against a true ATE of 1.0. Fixed the outcome model to use the 0/1 treatment indicator so the generated estimand and evaluator agree.
 - Removed oracle stringency selection from `eval/evaluate_scores.py`; moderate rows now use fixed thresholds (`sim_t0.3`, `clf_t0.5`, `tf_k2`, `inlp_n3`).
+- Fixed evaluator schema after compute validation: `scores.json` now uses the same method names and metrics as `reference.json`.
+- Fixed similarity distiller vocabulary construction after the smoke run showed no passage removal.
 
 ## Deviations from Paper
 
@@ -122,5 +137,5 @@ This ensures: (1) TF-IDF always captures U-signal baseline, (2) removing T-topic
 
 ## Current Submission
 
-- CPU test job with `N_BATCHES=2`, `N_INSTANCES=300`, `N_PARAGRAPHS=15`, `N_TOKENS=40`.
-- Purpose: verify the corrected outcome DGP, distant-supervision distiller, fixed-threshold scoring, and the method/eval artifact contract in the compute container.
+- CPU stability job with `N_BATCHES=5`, `N_INSTANCES=800`, `N_PARAGRAPHS=20`, `N_TOKENS=50`.
+- Purpose: verify the corrected similarity matcher and schema-valid evaluator on a less noisy reproduction run.

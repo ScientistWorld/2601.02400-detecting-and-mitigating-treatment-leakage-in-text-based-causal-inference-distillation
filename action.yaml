@@ -3,6 +3,6 @@
 # only after your turn ends. Sleeping blocks the entire pipeline.
 action: submit
 gpus: 0
-test: true
+test: false
 milestone: method_runs
-notes: "CPU smoke job after audit fixes: true ATE correction, fixed distant-supervision tail detector, LDA topic finder, explicit treatment exemplars, and fixed non-oracle moderate thresholds."
+notes: "CPU stability run after fixing evaluator schema and similarity exemplar vocabulary; regenerate fresh scores with 5 batches x 800 instances."

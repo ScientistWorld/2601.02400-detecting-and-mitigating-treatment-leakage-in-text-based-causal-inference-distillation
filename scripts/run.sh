@@ -2,15 +2,16 @@
 # Job script for compute node submission.
 # Synthetic data generation + text distillation evaluation.
 #
-# CPU smoke batch for validating the packaged method/eval separation.
-# Full runs can override these environment variables in later submissions.
+# CPU stability batch for validating the packaged method/eval separation and
+# the fixed treatment-exemplar matcher.  Override these environment variables
+# for faster smoke tests or larger reproductions.
 
 cd /home/user
 
-export N_BATCHES=${N_BATCHES:-2}
-export N_INSTANCES=${N_INSTANCES:-300}
-export N_PARAGRAPHS=${N_PARAGRAPHS:-15}
-export N_TOKENS=${N_TOKENS:-40}
+export N_BATCHES=${N_BATCHES:-5}
+export N_INSTANCES=${N_INSTANCES:-800}
+export N_PARAGRAPHS=${N_PARAGRAPHS:-20}
+export N_TOKENS=${N_TOKENS:-50}
 export OPENBLAS_NUM_THREADS=1
 export OMP_NUM_THREADS=1
 export MKL_NUM_THREADS=1

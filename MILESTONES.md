@@ -14,3 +14,9 @@
 - Fixed passage scoring with cross-fitted document classifiers and corrected tail labels so both probability tails are positive examples.
 - Fixed the synthetic outcome model so the true ATE is 1.0, and removed oracle stringency selection from evaluation.
 - Resubmitting a CPU smoke job before restoring `core_claim`.
+
+### [2026-05-22 17:05] - method_runs
+- CPU smoke job completed end-to-end in the container and wrote fresh raw ATE artifacts.
+- Validation exposed an evaluator schema mismatch (`similarity_best` and extra RMSE fields), which is now fixed.
+- The run also showed the similarity distiller kept every passage because the exemplar vocabulary could be dropped by the top-256 document vocabulary; updated the matcher to fit on documents plus treatment exemplars with the full passage-matching vocabulary.
+- Submitting a larger CPU stability run before claiming `core_claim`.
