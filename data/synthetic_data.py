@@ -99,10 +99,10 @@ def generate_documents(
     T_prob = 1 / (1 + np.exp(-linear_T))
     T_binary = (rng.rand(n_instances) < T_prob).astype(int)
 
-    # Outcome: depends on X, U, and T. True ATE = 1.0
-    T_sign = 2 * T_binary - 1
+    # Outcome: depends on X, U, and T. True ATE = 1.0 because treatment
+    # enters as the 0/1 indicator, matching the IPW estimand.
     Y = (X[:, 0] * 0.5 + X[:, 1] * 0.3 + X[:, 2] * 0.2 +
-         U_sign * 1.0 + T_sign * 1.0 +
+         U_sign * 1.0 + T_binary * 1.0 +
          rng.randn(n_instances) * 1.0)
 
     # Generate paragraph topic assignments and documents
@@ -202,6 +202,21 @@ def documents_to_text(documents):
             paras.append(text)
         text_docs.append(paras)
     return text_docs
+
+
+def treatment_exemplar_texts(n_repeats: int = 4) -> list[str]:
+    """Return synthetic treatment descriptions used by exemplar distillers.
+
+    The paper's similarity distiller assumes known treatment exemplar text
+    ``C_T``.  In this token benchmark the treatment exemplars are generated
+    from the two treatment topic vocabularies, not from treated documents,
+    so confounder and residual passages do not contaminate the exemplar set.
+    """
+    exemplars = []
+    for vocab in (T_POS_VOCAB, T_NEG_VOCAB):
+        tokens = [f"t{tok:04d}" for tok in vocab for _ in range(n_repeats)]
+        exemplars.append(" ".join(tokens))
+    return exemplars
 
 
 def documents_to_tfidf_features(documents, vectorizer=None, fit=True, max_features=256):

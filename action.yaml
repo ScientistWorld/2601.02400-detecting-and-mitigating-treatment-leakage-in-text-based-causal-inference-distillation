@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: true
 milestone: method_runs
-notes: "CPU smoke job for the repackaged method/eval pipeline. Runs a small synthetic sweep, writes raw ATE artifacts, then scores through eval/ without importing method/."
+notes: "CPU smoke job after audit fixes: true ATE correction, fixed distant-supervision tail detector, LDA topic finder, explicit treatment exemplars, and fixed non-oracle moderate thresholds."

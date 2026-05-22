@@ -15,11 +15,11 @@ The paper's approach:
 
 import numpy as np
 from typing import List, Tuple, Optional
-from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.feature_extraction.text import CountVectorizer, TfidfVectorizer
 from sklearn.linear_model import LogisticRegression, RidgeClassifier
-from sklearn.decomposition import TruncatedSVD
+from sklearn.decomposition import LatentDirichletAllocation
 from sklearn.feature_selection import f_classif
-from sklearn.model_selection import KFold
+from sklearn.model_selection import StratifiedKFold
 from scipy.sparse import csr_matrix
 import warnings
 
@@ -45,9 +45,21 @@ class SimilarityBasedDistiller:
         self.treatment_corpus_vector = None
         self.is_fitted = False
 
-    def fit(self, documents: List[List[str]], treatment_labels: np.ndarray):
-        treated_docs = [doc for doc, t in zip(documents, treatment_labels) if t == 1]
-        treatment_corpus = [' '.join(doc) for doc in treated_docs]
+    def fit(
+        self,
+        documents: List[List[str]],
+        treatment_labels: np.ndarray,
+        treatment_exemplars: Optional[List[str]] = None,
+    ):
+        if treatment_exemplars is None:
+            warnings.warn(
+                "No treatment exemplars supplied; falling back to treated documents. "
+                "Synthetic benchmark runs should pass explicit exemplars."
+            )
+            treated_docs = [doc for doc, t in zip(documents, treatment_labels) if t == 1]
+            treatment_corpus = [' '.join(doc) for doc in treated_docs]
+        else:
+            treatment_corpus = treatment_exemplars
 
         if len(treatment_corpus) == 0:
             warnings.warn("No treated documents found for similarity distiller")
@@ -98,8 +110,13 @@ class SimilarityBasedDistiller:
             distilled.append(kept_passages)
         return distilled
 
-    def fit_transform(self, documents: List[List[str]], treatment_labels: np.ndarray) -> List[List[str]]:
-        self.fit(documents, treatment_labels)
+    def fit_transform(
+        self,
+        documents: List[List[str]],
+        treatment_labels: np.ndarray,
+        treatment_exemplars: Optional[List[str]] = None,
+    ) -> List[List[str]]:
+        self.fit(documents, treatment_labels, treatment_exemplars=treatment_exemplars)
         return self.transform(documents)
 
 
@@ -129,46 +146,56 @@ class DistantSupervisionDistiller:
         all_texts = [' '.join(doc) for doc in documents]
         doc_vectors = self.vectorizer.fit_transform(all_texts)
 
-        kf = KFold(n_splits=self.n_folds, shuffle=True, random_state=42)
-        doc_probs = np.zeros(len(documents))
+        n_splits = min(self.n_folds, np.bincount(treatment_labels).min())
+        if n_splits < 2:
+            warnings.warn("Classifier distiller: treatment labels have fewer than two examples per class. Keeping all passages.")
+            self.tail_classifier = None
+            self.is_fitted = True
+            return
 
-        for train_idx, val_idx in kf.split(documents):
+        kf = StratifiedKFold(n_splits=n_splits, shuffle=True, random_state=42)
+        passage_probs_by_fold = [[] for _ in documents]
+
+        all_passages_by_doc = []
+        for doc in documents:
+            all_passages_by_doc.append(list(doc))
+
+        for train_idx, val_idx in kf.split(documents, treatment_labels):
             clf = LogisticRegression(C=1.0, max_iter=500, solver='lbfgs')
             clf.fit(doc_vectors[train_idx], treatment_labels[train_idx])
-            doc_probs[val_idx] = clf.predict_proba(doc_vectors[val_idx])[:, 1]
+            val_passages = []
+            val_doc_offsets = []
+            for doc_idx in val_idx:
+                val_doc_offsets.append((doc_idx, len(val_passages), len(all_passages_by_doc[doc_idx])))
+                val_passages.extend(all_passages_by_doc[doc_idx])
+            val_vectors = self.vectorizer.transform(val_passages)
+            val_probs = clf.predict_proba(val_vectors)[:, 1]
+            for doc_idx, start, length in val_doc_offsets:
+                passage_probs_by_fold[doc_idx] = val_probs[start:start + length].tolist()
 
-        # Assign passage-level probabilities (same as document probability)
         all_passages = []
-        for doc in documents:
-            all_passages.extend(doc)
-        n_passages = len(all_passages)
-        passage_doc_idx = []
+        passage_probs = []
         for doc_idx, doc in enumerate(documents):
-            for _ in doc:
-                passage_doc_idx.append(doc_idx)
-        passage_probs = doc_probs[passage_doc_idx]
+            all_passages.extend(doc)
+            passage_probs.extend(passage_probs_by_fold[doc_idx])
+        passage_probs = np.asarray(passage_probs)
+        n_passages = len(all_passages)
 
-        # Select tail passages (most extreme probabilities)
-        sorted_indices = np.argsort(np.abs(passage_probs - 0.5))[::-1]
-        tail_indices = sorted_indices[: 2 * self.n_tail]
+        # Positive examples are both tails: passages whose text strongly
+        # predicts either treatment class.  The tail detector then learns
+        # "strong treatment signal" versus "weak/no treatment signal."
+        n_tail = min(self.n_tail, n_passages // 4)
+        low_tail = np.argsort(passage_probs)[:n_tail]
+        high_tail = np.argsort(passage_probs)[-n_tail:]
+        tail_indices = np.unique(np.concatenate([low_tail, high_tail]))
 
-        tail_passages = [all_passages[i] for i in tail_indices]
-        tail_labels = (passage_probs[tail_indices] > 0.5).astype(int)
+        non_tail_indices = np.setdiff1d(np.arange(n_passages), tail_indices, assume_unique=False)
+        middle_order = np.argsort(np.abs(passage_probs[non_tail_indices] - 0.5))
+        n_negative = min(2 * len(tail_indices), len(non_tail_indices))
+        negative_indices = non_tail_indices[middle_order[:n_negative]]
 
-        # Sample non-tail from middle of distribution as negatives
-        non_tail_mask = np.ones(n_passages, dtype=bool)
-        non_tail_mask[tail_indices] = False
-        non_tail_probs = passage_probs[non_tail_mask]
-        middle_mask = (non_tail_probs > 0.3) & (non_tail_probs < 0.7)
-        middle_passages = [all_passages[i] for i in np.where(non_tail_mask)[0][middle_mask]]
-        if len(middle_passages) > self.n_tail:
-            idx = np.random.choice(len(middle_passages), self.n_tail, replace=False)
-            sampled_neg = [middle_passages[i] for i in idx]
-        else:
-            sampled_neg = middle_passages
-
-        train_passages = tail_passages + sampled_neg
-        train_labels = list(tail_labels) + [0] * len(sampled_neg)
+        train_passages = [all_passages[i] for i in tail_indices] + [all_passages[i] for i in negative_indices]
+        train_labels = [1] * len(tail_indices) + [0] * len(negative_indices)
 
         # Check for valid training data (both classes present)
         if len(set(train_labels)) < 2:
@@ -214,11 +241,11 @@ class DistantSupervisionDistiller:
 
 class TopicFinderDistiller:
     """
-    Salient feature removal via SVD-based topic representation.
+    Salient feature removal via LDA topic representation.
 
-    1. Compute TF-IDF, then SVD to get topic dimensions
+    1. Compute a document-term matrix, then LDA topic proportions
     2. Rank topics by ANOVA F-statistic association with T
-    3. Remove top K treatment-associated dimensions from SVD space
+    3. Remove top K treatment-associated topic dimensions
 
     Paper: "we used the ANOVA F-statistic to measure this association"
     """
@@ -226,15 +253,20 @@ class TopicFinderDistiller:
     def __init__(self, n_topics: int = 50, n_remove: int = 2):
         self.n_topics = n_topics
         self.n_remove = n_remove
-        self.vectorizer = TfidfVectorizer(max_features=MAX_FEATURES, lowercase=False)
-        self.svd = TruncatedSVD(n_components=n_topics, random_state=42)
+        self.vectorizer = CountVectorizer(max_features=MAX_FEATURES, lowercase=False)
+        self.lda = LatentDirichletAllocation(
+            n_components=n_topics,
+            learning_method="batch",
+            max_iter=10,
+            random_state=42,
+        )
         self.topic_ranking = None
         self.is_fitted = False
 
     def fit(self, documents: List[List[str]], treatment_labels: np.ndarray):
         all_texts = [' '.join(doc) for doc in documents]
         doc_vectors = self.vectorizer.fit_transform(all_texts)
-        topic_vectors = self.svd.fit_transform(doc_vectors)
+        topic_vectors = self.lda.fit_transform(doc_vectors)
         f_scores, _ = f_classif(topic_vectors, treatment_labels)
         self.topic_ranking = np.argsort(f_scores)[::-1]
         self.is_fitted = True
@@ -244,7 +276,7 @@ class TopicFinderDistiller:
             raise ValueError("Must call fit() before transform()")
         all_texts = [' '.join(doc) for doc in documents]
         doc_vectors = self.vectorizer.transform(all_texts)
-        topic_vectors = self.svd.transform(doc_vectors)
+        topic_vectors = self.lda.transform(doc_vectors)
         distilled = topic_vectors.copy()
         if self.n_remove > 0:
             topics_to_remove = self.topic_ranking[:self.n_remove]

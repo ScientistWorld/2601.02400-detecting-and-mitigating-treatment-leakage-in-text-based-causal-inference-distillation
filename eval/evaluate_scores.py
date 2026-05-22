@@ -31,13 +31,6 @@ def summarize(ates: list[float], true_ate: float) -> dict[str, float]:
     return {"bias": round(bias, 4), "sd": round(sd, 4), "rmse": round(rmse, 4)}
 
 
-def best_by_abs_bias(summaries: dict[str, dict[str, float]], keys: list[str]) -> tuple[str, dict[str, float]]:
-    available = [(k, summaries[k]) for k in keys if k in summaries]
-    if not available:
-        raise ValueError(f"None of the requested keys are available: {keys}")
-    return min(available, key=lambda item: abs(item[1]["bias"]))
-
-
 def load_outputs(path: Path) -> tuple[float, dict[str, list[float]]]:
     with path.open() as f:
         raw = json.load(f)
@@ -50,10 +43,15 @@ def load_outputs(path: Path) -> tuple[float, dict[str, list[float]]]:
 def build_scores(true_ate: float, ates: dict[str, list[float]]) -> dict:
     summaries = {key: summarize(vals, true_ate) for key, vals in ates.items()}
 
-    best_sim_key, best_sim = best_by_abs_bias(summaries, SIM_KEYS)
-    best_clf_key, best_clf = best_by_abs_bias(summaries, CLF_KEYS)
-    best_tf_key, best_tf = best_by_abs_bias(summaries, TF_KEYS)
-    best_inlp_key, best_inlp = best_by_abs_bias(summaries, INLP_KEYS)
+    moderate_keys = {
+        "similarity_moderate": "sim_t0.3",
+        "classifier_moderate": "clf_t0.5",
+        "topic_finder_moderate": "tf_k2",
+        "inlp_moderate": "inlp_n3",
+    }
+    missing = [key for key in moderate_keys.values() if key not in summaries]
+    if missing:
+        raise ValueError(f"Missing fixed moderate stringency outputs: {missing}")
 
     no_adjustment = summaries["no_adjustment"]
     no_distillation = summaries["no_distillation"]
@@ -61,33 +59,30 @@ def build_scores(true_ate: float, ates: dict[str, list[float]]) -> dict:
     scores = {
         "simulation_main": {
             "_selected_stringencies": {
-                "similarity_moderate": best_sim_key,
-                "classifier_moderate": best_clf_key,
-                "topic_finder_moderate": best_tf_key,
-                "inlp_moderate": best_inlp_key,
+                **moderate_keys,
             },
             "results": {
                 "ground_truth": {"bias": 0.0, "sd": 0.0, "rmse": 0.0},
                 "no_adjustment": no_adjustment,
                 "no_distillation": no_distillation,
-                "similarity_moderate": best_sim,
-                "classifier_moderate": best_clf,
-                "topic_finder_moderate": best_tf,
-                "inlp_moderate": best_inlp,
+                "similarity_moderate": summaries[moderate_keys["similarity_moderate"]],
+                "classifier_moderate": summaries[moderate_keys["classifier_moderate"]],
+                "topic_finder_moderate": summaries[moderate_keys["topic_finder_moderate"]],
+                "inlp_moderate": summaries[moderate_keys["inlp_moderate"]],
             },
         },
         "simulation_stringency_ablation": {
             "results": {
                 "topic_finder_lenient": summaries.get("tf_k0", no_distillation),
-                "topic_finder_moderate": summaries.get("tf_k2", best_tf),
-                "topic_finder_stringent": summaries.get("tf_k8", summaries.get("tf_k10", best_tf)),
+                "topic_finder_moderate": summaries["tf_k2"],
+                "topic_finder_stringent": summaries.get("tf_k8", summaries["tf_k10"]),
             }
         },
         "simulation_no_adjustment": {
             "results": {
                 "no_adjustment": {k: no_adjustment[k] for k in ["bias", "sd"]},
                 "no_distillation": {k: no_distillation[k] for k in ["bias", "sd"]},
-                "similarity_best": {k: best_sim[k] for k in ["bias", "sd"]},
+                "similarity_best": {k: summaries["sim_t0.3"][k] for k in ["bias", "sd"]},
             }
         },
     }

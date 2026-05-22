@@ -24,7 +24,7 @@ sys.path.insert(0, str(WORKSPACE / "data"))
 
 from synthetic_data import (
     generate_documents, documents_to_text,
-    documents_to_tfidf_features,
+    documents_to_tfidf_features, treatment_exemplar_texts,
 )
 from distillers import (
     SimilarityBasedDistiller, DistantSupervisionDistiller,
@@ -70,7 +70,7 @@ def run_batch(seed, method_key, stringency=None, use_text=True):
     elif method_key == 'similarity':
         threshold = float(stringency)
         dist = SimilarityBasedDistiller(threshold=threshold)
-        distilled = dist.fit_transform(docs_text, T)
+        distilled = dist.fit_transform(docs_text, T, treatment_exemplars=treatment_exemplar_texts())
         del dist; gc.collect()
         if not distilled or all(len(d) == 0 for d in distilled):
             propensities, _ = estimate_propensity(X, None, T, C=1.0)

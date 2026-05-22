@@ -109,6 +109,9 @@ This ensures: (1) TF-IDF always captures U-signal baseline, (2) removing T-topic
 - Login node numpy crashes (segfaults) — compute node works fine
 - OOM with large batches, using 10x1000 instead
 - INLP sparse multiply bug: `doc_vectors.multiply(1/norms)` fails — fixed with `doc_vectors @ diags(inv_norms)`
+- Continuing audit found a distant-supervision bug: low-probability tail passages were labeled as negative, although the paper trains the second-stage classifier to detect both low and high treatment-predictability tails as strong treatment signal. Fixed in `method/distillers.py`.
+- Continuing audit found the synthetic outcome used `2*T - 1` but scored against a true ATE of 1.0. Fixed the outcome model to use the 0/1 treatment indicator so the generated estimand and evaluator agree.
+- Removed oracle stringency selection from `eval/evaluate_scores.py`; moderate rows now use fixed thresholds (`sim_t0.3`, `clf_t0.5`, `tf_k2`, `inlp_n3`).
 
 ## Deviations from Paper
 
@@ -116,3 +119,8 @@ This ensures: (1) TF-IDF always captures U-signal baseline, (2) removing T-topic
 - **Scale**: 1000 instances/batch vs 10000, 10 batches vs 1000
 - **Topic structure**: Same 5 topics, same probabilities, different token design
 - **Signal mechanism**: U-signal is concentrated in U-topic passages to preserve the paper's passage-separability mechanism at smaller scale.
+
+## Current Submission
+
+- CPU test job with `N_BATCHES=2`, `N_INSTANCES=300`, `N_PARAGRAPHS=15`, `N_TOKENS=40`.
+- Purpose: verify the corrected outcome DGP, distant-supervision distiller, fixed-threshold scoring, and the method/eval artifact contract in the compute container.
