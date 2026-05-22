@@ -63,15 +63,15 @@ def estimate_propensity(
     if penalty == "l1":
         model = LogisticRegression(
             C=C,
-            penalty="l1",
+            l1_ratio=1.0,
             solver="liblinear",
-            max_iter=2000,
+            max_iter=5000,
             random_state=0,
         )
     elif penalty == "l2":
         model = LogisticRegression(
             C=C,
-            penalty="l2",
+            l1_ratio=0.0,
             solver="lbfgs",
             max_iter=2000,
             random_state=0,

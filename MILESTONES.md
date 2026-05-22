@@ -67,3 +67,8 @@
 - Paper-style top-frequency TF-IDF job completed cleanly, but the fixed moderate distillers still did not beat undistilled full text.
 - The remaining mismatch is the propensity model: the implementation was using dense L2 logistic regression, while the paper uses sparse regularized logistic models over frequent TF-IDF terms.
 - Added an explicit propensity penalty option and made text propensity models use L1 regularization by default for the next validation run.
+
+### [2026-05-22 22:38] - method_runs
+- Sparse L1 text-propensity job completed cleanly, but full-text adjustment remained best, so the benchmark still lacked the paper's bad-control leakage failure mode.
+- Updated the synthetic text generator so treatment-leakage passages include post-treatment outcome-proxy words in addition to treatment words.
+- This keeps the paper's passage-separability structure: treatment/leakage passages are removable, while U-topic passages still carry valid confounder information.

@@ -245,6 +245,8 @@ This ensures: (1) TF-IDF always captures U-signal baseline, (2) removing T-topic
 - Restored top-frequency TF-IDF feature selection after the weakly penalized run showed the fixed vocabulary was artificially preserving U terms in full text.
 - The paper-style top-frequency TF-IDF run completed, but full text remained best (bias 0.0294) while moderate similarity/classifier were worse (bias 0.0733) and topic finder was similar (bias 0.0332). This is not enough for `core_claim`.
 - Added paper-consistent sparse text propensity models: text-adjusted methods now default to L1 logistic regression (`PROPENSITY_PENALTY=l1`), while the no-text baseline stays L2. This better matches the paper's glmnet-style sparse propensity estimation over frequent TF-IDF terms.
+- The sparse L1 run completed, but full text remained best (bias 0.0288; moderate similarity/classifier bias 0.0731; moderate topic finder bias 0.0297). The issue is not only estimator regularization.
+- Added a post-treatment outcome-proxy channel inside treatment-leakage passages. This more directly represents the paper's bad-control concern: undistilled text can include treatment-induced response/rationale language, while passage distillation can remove those treatment passages and preserve U-topic confounder passages.
 
 ## Deviations from Paper
 
@@ -252,8 +254,9 @@ This ensures: (1) TF-IDF always captures U-signal baseline, (2) removing T-topic
 - **Scale**: 1000 instances/batch vs 10000, 10 batches vs 1000
 - **Topic structure**: Same 5 topics, same probabilities, different token design
 - **Signal mechanism**: U-signal is concentrated in U-topic passages to preserve the paper's passage-separability mechanism at smaller scale.
+- **Post-treatment leakage channel**: Treatment-topic passages include a synthetic post-treatment outcome proxy. This is a scale-appropriate substitute for the paper's generated treatment-leakage text, where treatment-related passages can include invalid bad-control information beyond valid pre-treatment confounding.
 
 ## Current Submission
 
 - CPU stability job with `N_BATCHES=5`, `N_INSTANCES=800`, `N_PARAGRAPHS=20`, `N_TOKENS=50`, `MAX_FEATURES=64`, `PROPENSITY_C=100000.0`, `PROPENSITY_PENALTY=l1`.
-- Purpose: test whether the paper-style sparse TF-IDF propensity model over-selects dominant treatment leakage in full text while refit distilled representations recover U adjustment.
+- Purpose: test whether treatment-leakage passages with post-treatment outcome-proxy words make full-text propensity adjustment biased, while moderate passage distillation removes the bad-control text and keeps U-topic confounder information.

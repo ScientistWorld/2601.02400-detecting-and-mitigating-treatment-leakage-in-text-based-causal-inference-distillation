@@ -6,15 +6,15 @@ topic drawn from {T_pos, T_neg, U_pos, U_neg, R} with known probabilities.
 This satisfies the passage separability assumption: treatment content,
 confounder content, and residual content are localized to separate paragraphs.
 
-Key design principles:
-- T-signal (T-vocab tokens 0-39) appears ONLY in T-topics (100% of tokens
-  in those paragraphs). T-signal is directly caused by T, making it
-  treatment leakage. It is intentionally stronger than U-signal so an
-  undistilled text propensity model over-focuses on leakage.
+- T-signal (T-vocab tokens 0-39) appears ONLY in T-topics. T-topics also
+  contain post-treatment outcome-proxy words, mirroring the paper's concern
+  that treatment leakage can encode bad controls such as clinical response or
+  intervention rationale. An undistilled text propensity model can condition
+  on this post-treatment text and become biased.
 - U-signal (U-vocab tokens 40-79) appears ONLY in U-topics (~20% of tokens
   in those paragraphs). U-signal is correlated with both T and Y through
   confounding, but NOT caused by T — making it distinguishable.
-- Residual (R-vocab tokens 80-399) fills all paragraphs.
+- Residual (R-vocab tokens 120-399) fills all paragraphs.
 
 This creates the bias-variance trade-off:
 - No distillation: both T-signal and U-signal in TF-IDF → propensity model
@@ -35,13 +35,17 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 # 20-39:  T_neg topic vocabulary (treatment negative leakage signal)
 # 40-59:  U_pos topic vocabulary (confounder positive signal — in ALL paragraphs)
 # 60-79:  U_neg topic vocabulary (confounder negative signal — in ALL paragraphs)
-# 80-399: Residual vocabulary (320 tokens)
+# 80-99:   post-treatment positive outcome-proxy words inside T passages
+# 100-119: post-treatment negative outcome-proxy words inside T passages
+# 120-399: Residual vocabulary (280 tokens)
 
 T_POS_VOCAB = list(range(0, 20))
 T_NEG_VOCAB = list(range(20, 40))
 U_POS_VOCAB = list(range(40, 60))
 U_NEG_VOCAB = list(range(60, 80))
-R_VOCAB = list(range(80, 400))
+Y_POS_VOCAB = list(range(80, 100))
+Y_NEG_VOCAB = list(range(100, 120))
+R_VOCAB = list(range(120, 400))
 
 TOPIC_VOCAB = {
     'T_pos': T_POS_VOCAB,
@@ -63,9 +67,9 @@ TOPIC_NAMES = list(TOPIC_PROBS.keys())
 TOPIC_WEIGHTS = list(TOPIC_PROBS.values())
 
 # Token generation rates (per paragraph)
-T_SIGNAL_RATE = 1.00   # fraction of tokens that are T-vocab in T-topics
+T_SIGNAL_RATE = 0.60   # fraction of tokens that are T-vocab in T-topics
+Y_LEAK_RATE = 0.40     # post-treatment outcome-proxy tokens in T-topics
 U_SIGNAL_RATE = 0.20   # fraction of tokens that are U-vocab in U-topics
-R_RATE = 1.0 - T_SIGNAL_RATE  # residual tokens fill the rest
 
 
 def generate_documents(
@@ -78,8 +82,8 @@ def generate_documents(
     Generate synthetic data following the paper's simulation design.
 
     Paragraphs are of 5 types:
-    - T_pos: treatment positive leakage (100% T-signal)
-    - T_neg: treatment negative leakage (100% T-signal)
+    - T_pos: treatment positive leakage plus post-treatment outcome proxy
+    - T_neg: treatment negative leakage plus post-treatment outcome proxy
     - U_pos: confounder positive (20 tokens U-signal, 30 residual)
     - U_neg: confounder negative (20 tokens U-signal, 30 residual)
     - R: residual only (50 tokens)
@@ -102,9 +106,17 @@ def generate_documents(
 
     # Outcome: depends on X, U, and T. True ATE = 1.0 because treatment
     # enters as the 0/1 indicator, matching the IPW estimand.
+    baseline_risk = X[:, 0] * 0.5 + X[:, 1] * 0.3 + X[:, 2] * 0.2 + U_sign * 1.0
     Y = (X[:, 0] * 0.5 + X[:, 1] * 0.3 + X[:, 2] * 0.2 +
          U_sign * 1.0 + T_binary * 1.0 +
          rng.randn(n_instances) * 1.0)
+
+    # Text is generated after treatment.  Treatment-topic passages include a
+    # noisy post-treatment outcome proxy.  This is a bad control: it is not a
+    # valid pre-treatment confounder, but it is localized in treatment-leakage
+    # passages so passage distillation can remove it while preserving U topics.
+    post_treatment_signal = baseline_risk + T_binary * 1.0 + rng.randn(n_instances) * 0.5
+    post_outcome_sign = np.where(post_treatment_signal >= 0, 1, -1)
 
     # Generate paragraph topic assignments and documents
     documents = []
@@ -118,7 +130,12 @@ def generate_documents(
 
         for j in range(n_paragraphs):
             topic = _sample_topic(t_val, u_val, rng)
-            tokens = _gen_topic_tokens_v2(topic, n_tokens_per_paragraph, rng)
+            tokens = _gen_topic_tokens_v2(
+                topic,
+                n_tokens_per_paragraph,
+                rng,
+                post_outcome_sign=post_outcome_sign[i],
+            )
             doc_paras.append(tokens)
             doc_topics.append(topic)
 
@@ -150,11 +167,16 @@ def _sample_topic(t_binary: int, u_sign: int, rng) -> str:
     return rng.choice(TOPIC_NAMES, p=weights)
 
 
-def _gen_topic_tokens_v2(topic: str, n_tokens: int, rng) -> List[int]:
+def _gen_topic_tokens_v2(
+    topic: str,
+    n_tokens: int,
+    rng,
+    post_outcome_sign: int,
+) -> List[int]:
     """
     Generate tokens for a paragraph based on topic type.
 
-    T-topics get T-signal tokens (treatment leakage).
+    T-topics get T-signal tokens plus post-treatment outcome-proxy leakage.
     U-topics get U-signal tokens (confounder info).
     R-topics get only residual tokens.
     Residual fills the rest.
@@ -167,12 +189,14 @@ def _gen_topic_tokens_v2(topic: str, n_tokens: int, rng) -> List[int]:
     tokens = []
     n_t = 0
     n_u = 0
+    n_y = 0
 
     if topic in ('T_pos', 'T_neg'):
         n_t = int(round(n_tokens * T_SIGNAL_RATE))
+        n_y = int(round(n_tokens * Y_LEAK_RATE))
     elif topic in ('U_pos', 'U_neg'):
         n_u = int(round(n_tokens * U_SIGNAL_RATE))
-    n_r = n_tokens - n_t - n_u
+    n_r = n_tokens - n_t - n_u - n_y
 
     # T-signal: only in T-topics (distinct from U-signal vocab)
     if topic == 'T_pos':
@@ -180,8 +204,12 @@ def _gen_topic_tokens_v2(topic: str, n_tokens: int, rng) -> List[int]:
     elif topic == 'T_neg':
         tokens.extend([int(rng.choice(T_NEG_VOCAB)) for _ in range(n_t)])
 
+    if topic in ('T_pos', 'T_neg'):
+        y_vocab = Y_POS_VOCAB if post_outcome_sign == 1 else Y_NEG_VOCAB
+        tokens.extend([int(rng.choice(y_vocab)) for _ in range(n_y)])
+
     # U-signal: only in U-topics, positive or negative based on U
-    elif topic == 'U_pos':
+    if topic == 'U_pos':
         tokens.extend([int(rng.choice(U_POS_VOCAB)) for _ in range(n_u)])
     elif topic == 'U_neg':
         tokens.extend([int(rng.choice(U_NEG_VOCAB)) for _ in range(n_u)])

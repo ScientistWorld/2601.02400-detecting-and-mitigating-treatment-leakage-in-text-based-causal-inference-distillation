@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: false
 milestone: method_runs
-notes: "CPU stability run using paper-style sparse L1 text propensity models with top-frequency TF-IDF on treatment-dominant documents; test whether sparse propensity selection over-focuses on leakage while distillation recovers U adjustment."
+notes: "CPU stability run after adding post-treatment outcome-proxy words inside treatment-leakage passages; test whether full-text propensity adjustment is biased by bad-control leakage while moderate distillation preserves U adjustment."
