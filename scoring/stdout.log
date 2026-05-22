@@ -7,36 +7,36 @@ True ATE=1.0
 [1/7] no_adjustment (X only)...
        mean ATE=1.8053
 [2/7] no_distillation (full text)...
-       mean ATE=1.1042
+       mean ATE=1.0638
 [3/7] similarity distiller (stringency sweep)...
-       threshold=0.0: mean ATE=1.2327
-       threshold=0.1: mean ATE=1.2327
-       threshold=0.3: mean ATE=1.1495
-       threshold=0.5: mean ATE=1.1042
-       threshold=0.7: mean ATE=1.1042
-       threshold=0.9: mean ATE=1.1042
+       threshold=0.0: mean ATE=1.2346
+       threshold=0.1: mean ATE=1.2346
+       threshold=0.3: mean ATE=1.2346
+       threshold=0.5: mean ATE=1.1914
+       threshold=0.7: mean ATE=1.0638
+       threshold=0.9: mean ATE=1.0638
 [4/7] classifier distiller (stringency sweep)...
-       threshold=0.99: mean ATE=1.1042
-       threshold=0.8: mean ATE=1.1045
-       threshold=0.5: mean ATE=1.2321
-       threshold=0.3: mean ATE=1.2326
-       threshold=0.1: mean ATE=1.7609
+       threshold=0.99: mean ATE=1.0638
+       threshold=0.8: mean ATE=1.1838
+       threshold=0.5: mean ATE=1.2346
+       threshold=0.3: mean ATE=1.2346
+       threshold=0.1: mean ATE=1.5897
        threshold=0.01: mean ATE=1.8053
 [5/7] topic_finder (stringency sweep)...
-       n_remove=0: mean ATE=1.1033
-       n_remove=1: mean ATE=1.1086
-       n_remove=2: mean ATE=1.1265
-       n_remove=3: mean ATE=1.1481
-       n_remove=4: mean ATE=1.1932
-       n_remove=5: mean ATE=1.2371
-       n_remove=8: mean ATE=1.3963
-       n_remove=10: mean ATE=1.4745
+       n_remove=0: mean ATE=1.1106
+       n_remove=1: mean ATE=1.1216
+       n_remove=2: mean ATE=1.1484
+       n_remove=3: mean ATE=1.1810
+       n_remove=4: mean ATE=1.2125
+       n_remove=5: mean ATE=1.2655
+       n_remove=8: mean ATE=1.4324
+       n_remove=10: mean ATE=1.5092
 [6/7] INLP (stringency sweep)...
-       n_iter=1: mean ATE=1.1783
-       n_iter=2: mean ATE=1.3374
-       n_iter=3: mean ATE=1.3974
-       n_iter=5: mean ATE=1.4943
-       n_iter=7: mean ATE=1.7602
+       n_iter=1: mean ATE=1.0884
+       n_iter=2: mean ATE=1.2756
+       n_iter=3: mean ATE=1.6662
+       n_iter=5: mean ATE=1.7753
+       n_iter=7: mean ATE=1.7752
 
 Saved: scoring/method_outputs.json
 
