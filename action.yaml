@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: false
 milestone: method_runs
-notes: "CPU stability run with treatment-leakage passages increased to 60% of each document and PROPENSITY_C reset to 1.0; test whether full-text adjustment now shows leakage bias and moderate distillation improves it."
+notes: "CPU stability run with 80% treatment-leakage passages, 20% U passages, and no residual-only passages; test whether dominant treatment leakage now makes full-text adjustment worse than moderate distillation."
