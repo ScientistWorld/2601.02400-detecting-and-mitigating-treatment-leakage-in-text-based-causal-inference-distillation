@@ -2,13 +2,13 @@
 # Job script for compute node submission.
 # Synthetic data generation + text distillation evaluation.
 #
-# Balanced batch for stability + memory constraints.
-# Defaults: N_BATCHES=5, N_INSTANCES=500, N_PARAGRAPHS=15, N_TOKENS=40
+# CPU smoke batch for validating the packaged method/eval separation.
+# Full runs can override these environment variables in later submissions.
 
 cd /home/user
 
-export N_BATCHES=${N_BATCHES:-5}
-export N_INSTANCES=${N_INSTANCES:-500}
+export N_BATCHES=${N_BATCHES:-2}
+export N_INSTANCES=${N_INSTANCES:-300}
 export N_PARAGRAPHS=${N_PARAGRAPHS:-15}
 export N_TOKENS=${N_TOKENS:-40}
 export OPENBLAS_NUM_THREADS=1
@@ -33,7 +33,7 @@ $PYBIN -c "import numpy; import scipy; import sklearn; print('Imports OK, numpy:
 
 echo "Running evaluation..."
 mkdir -p scoring
-$PYBIN method/evaluate_main.py scoring/scores.json > scoring/stdout.log 2>&1
+bash scripts/method.sh > scoring/stdout.log 2>&1
 RESULT=$?
 
 echo "Exit code: $RESULT"

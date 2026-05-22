@@ -7,6 +7,7 @@
 - IPW estimator with L2-regularized logistic regression
 - Evaluation pipeline computing bias, SD, RMSE across simulation batches
 - All scripts: evaluate.sh, method.sh, baseline.sh, reproduce.sh, download.sh
+- Evaluation is now separated from the method: `method/run_experiments.py` writes raw ATE estimates to `scoring/method_outputs.json`, and `eval/evaluate_scores.py` computes `scoring/scores.json` without importing from `method/`.
 
 ## Results
 
@@ -99,10 +100,9 @@ This ensures: (1) TF-IDF always captures U-signal baseline, (2) removing T-topic
 
 ## Remaining
 
-- Verify distillation reduces bias below no_distillation with new data
-- Get INLP results
-- Scale up to 20+ batches for stable estimates
-- Compare against reference.json numbers
+- Verify the repackaged method/evaluation pipeline on a compute node.
+- If the smoke job passes, run a larger stability job and then update `scores.json`, `PROGRESS.md`, and `MILESTONES.md` to `core_claim`.
+- Improve the reference file if exact figure values can be extracted from the PDF/images.
 
 ## Issues
 
@@ -115,4 +115,4 @@ This ensures: (1) TF-IDF always captures U-signal baseline, (2) removing T-topic
 - **Text generation**: Paper uses GPT-2; we use token-based synthetic
 - **Scale**: 1000 instances/batch vs 10000, 10 batches vs 1000
 - **Topic structure**: Same 5 topics, same probabilities, different token design
-- **Signal mechanism**: U-signal uniformly distributed across paragraphs vs. concentrated
+- **Signal mechanism**: U-signal is concentrated in U-topic passages to preserve the paper's passage-separability mechanism at smaller scale.

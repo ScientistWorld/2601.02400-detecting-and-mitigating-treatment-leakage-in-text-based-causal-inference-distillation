@@ -13,4 +13,4 @@ set -e
 cd "$(dirname "$0")/.."
 
 echo "No external downloads required — this paper uses synthetic data."
-echo "Data is generated programmatically at runtime by method/synthetic_data.py"
+echo "Data is generated programmatically at runtime by data/synthetic_data.py"

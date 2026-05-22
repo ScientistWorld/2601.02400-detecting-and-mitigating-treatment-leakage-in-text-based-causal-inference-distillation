@@ -21,7 +21,7 @@ echo "=========================================="
 echo "Treatment Leakage Reproduction Pipeline"
 echo "=========================================="
 
-# Run the full evaluation
+# Run the full method and evaluation pipeline.
 echo ""
 echo "[1/1] Running text distillation evaluation..."
 bash scripts/method.sh
