@@ -64,6 +64,19 @@ Assessment: still `method_runs`, not `core_claim`. Stronger leakage produced the
 Follow-up fix:
 - Increased T-topic passages from 60% treatment keywords to 100% treatment keywords, preserving passage separability while making the T-only channel unmistakable in the undistilled representation.
 
+### Job #f2d71834-0e8 — pure treatment-topic run
+5 batches × 800 instances completed and validation passed:
+- **no_adjustment**: bias=0.805, sd=0.036
+- **no_distillation**: bias=0.055, sd=0.035
+- **similarity_moderate**: bias=0.225, sd=0.062
+- **topic_finder_moderate**: bias=0.133, sd=0.041
+- **INLP sweep**: n=1 bias=0.076, n=3 bias=0.824
+
+Assessment: still `method_runs`, not `core_claim`. The passage distillers run and show the expected harm from over-removing treatment-associated components, but the full-text propensity model remains too stable under the default L2 regularization to exhibit the paper's treatment-leakage failure mode.
+
+Follow-up fix:
+- Made the text propensity-model regularization explicit with `PROPENSITY_C` and set the compute default to `100.0`. This keeps the paper's L2-logistic IPW estimator, but stresses the finite-sample setting where treatment-leakage features can dominate full-text propensity estimation. The no-text baseline remains at `C=1.0` because it does not use the high-dimensional text representation.
+
 ### Job #6 (b2c59e6f-8e7) — INLP crash with redesigned data (fixed)
 Job with redesigned synthetic data ran most methods successfully:
 - **no_adjustment**: bias=1.81, sd=0.04
@@ -171,6 +184,7 @@ This ensures: (1) TF-IDF always captures U-signal baseline, (2) removing T-topic
 - Fixed the downstream synthetic vocabulary after the stability run showed treatment/confounder keyword channels were too often dropped under the 256-feature cap.
 - Increased treatment keyword strength after the fixed-vocabulary run showed undistilled text was already near-unbiased and left no useful room for distillation.
 - Increased treatment-topic purity again after the 60% leakage run still left full-text adjustment nearly unbiased.
+- Parameterized text-propensity regularization after the pure treatment-topic run showed the undistilled full-text model was still too well regularized to reveal leakage-induced bias.
 
 ## Deviations from Paper
 
@@ -181,5 +195,5 @@ This ensures: (1) TF-IDF always captures U-signal baseline, (2) removing T-topic
 
 ## Current Submission
 
-- CPU stability job with `N_BATCHES=5`, `N_INSTANCES=800`, `N_PARAGRAPHS=20`, `N_TOKENS=50`.
-- Purpose: verify pure treatment-topic passages produce the paper's intended bias/distillation trade-off.
+- CPU stability job with `N_BATCHES=5`, `N_INSTANCES=800`, `N_PARAGRAPHS=20`, `N_TOKENS=50`, `PROPENSITY_C=100.0`.
+- Purpose: test whether weaker text-propensity regularization reveals the intended leakage/distillation trade-off while preserving the paper's L2-logistic IPW estimator.

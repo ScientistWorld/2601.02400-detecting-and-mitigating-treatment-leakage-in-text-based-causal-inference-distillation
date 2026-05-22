@@ -37,3 +37,8 @@
 - Stronger treatment-leakage job completed and validation passed.
 - Full-text adjustment was still nearly unbiased, so the core claim remains unrecovered.
 - Increased T-topic passages to pure treatment-keyword passages and resubmitting the same-scale stability run.
+
+### [2026-05-22 19:45] - method_runs
+- Pure treatment-topic job completed and validation passed.
+- Undistilled full text remained the best fixed setting, so the core claim is still not restored.
+- Exposed the text propensity-model regularization as `PROPENSITY_C` and resubmitting with weaker L2 regularization to test the finite-sample treatment-leakage failure mode.

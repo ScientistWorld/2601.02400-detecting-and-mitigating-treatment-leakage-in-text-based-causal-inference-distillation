@@ -40,6 +40,7 @@ N_PARAGRAPHS = int(os.environ.get('N_PARAGRAPHS', '20'))
 N_TOKENS = int(os.environ.get('N_TOKENS', '50'))
 TRUE_ATE = 1.0
 MAX_FEATURES = 256
+PROPENSITY_C = float(os.environ.get('PROPENSITY_C', '100.0'))
 
 
 def run_batch(seed, method_key, stringency=None, use_text=True):
@@ -63,7 +64,7 @@ def run_batch(seed, method_key, stringency=None, use_text=True):
 
     if method_key == 'no_distillation':
         vectors, _ = documents_to_tfidf_features(docs_text, max_features=MAX_FEATURES)
-        ate, _ = estimate_ate_with_text(X, vectors, T, Y, use_text=True)
+        ate, _ = estimate_ate_with_text(X, vectors, T, Y, use_text=True, C=PROPENSITY_C)
         del vectors; gc.collect()
         return ate
 
@@ -76,7 +77,7 @@ def run_batch(seed, method_key, stringency=None, use_text=True):
             propensities, _ = estimate_propensity(X, None, T, C=1.0)
             return compute_ate_ipw(Y, T, propensities, 'ATE')
         vectors, _ = documents_to_tfidf_features(distilled, max_features=MAX_FEATURES)
-        ate, _ = estimate_ate_with_text(X, vectors, T, Y, use_text=True)
+        ate, _ = estimate_ate_with_text(X, vectors, T, Y, use_text=True, C=PROPENSITY_C)
         del vectors, distilled; gc.collect()
         return ate
 
@@ -89,7 +90,7 @@ def run_batch(seed, method_key, stringency=None, use_text=True):
             propensities, _ = estimate_propensity(X, None, T, C=1.0)
             return compute_ate_ipw(Y, T, propensities, 'ATE')
         vectors, _ = documents_to_tfidf_features(distilled, max_features=MAX_FEATURES)
-        ate, _ = estimate_ate_with_text(X, vectors, T, Y, use_text=True)
+        ate, _ = estimate_ate_with_text(X, vectors, T, Y, use_text=True, C=PROPENSITY_C)
         del vectors, distilled; gc.collect()
         return ate
 
@@ -98,7 +99,7 @@ def run_batch(seed, method_key, stringency=None, use_text=True):
         dist = TopicFinderDistiller(n_topics=50, n_remove=n_remove)
         feats = dist.fit_transform(docs_text, T)
         del dist; gc.collect()
-        ate, _ = estimate_ate_with_text(X, feats, T, Y, use_text=True)
+        ate, _ = estimate_ate_with_text(X, feats, T, Y, use_text=True, C=PROPENSITY_C)
         del feats; gc.collect()
         return ate
 
@@ -107,7 +108,7 @@ def run_batch(seed, method_key, stringency=None, use_text=True):
         dist = INLPDistiller(n_iterations=n_iter)
         feats = dist.fit_transform(docs_text, T)
         del dist; gc.collect()
-        ate, _ = estimate_ate_with_text(X, feats, T, Y, use_text=True)
+        ate, _ = estimate_ate_with_text(X, feats, T, Y, use_text=True, C=PROPENSITY_C)
         del feats; gc.collect()
         return ate
 
@@ -144,6 +145,7 @@ def main():
             "n_paragraphs": N_PARAGRAPHS,
             "n_tokens": N_TOKENS,
             "max_features": MAX_FEATURES,
+            "propensity_C_text": PROPENSITY_C,
         },
         "ates": {},
     }

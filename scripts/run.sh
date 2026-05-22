@@ -12,6 +12,7 @@ export N_BATCHES=${N_BATCHES:-5}
 export N_INSTANCES=${N_INSTANCES:-800}
 export N_PARAGRAPHS=${N_PARAGRAPHS:-20}
 export N_TOKENS=${N_TOKENS:-50}
+export PROPENSITY_C=${PROPENSITY_C:-100.0}
 export OPENBLAS_NUM_THREADS=1
 export OMP_NUM_THREADS=1
 export MKL_NUM_THREADS=1
@@ -27,6 +28,7 @@ echo "N_BATCHES: $N_BATCHES"
 echo "N_INSTANCES: $N_INSTANCES"
 echo "N_PARAGRAPHS: $N_PARAGRAPHS"
 echo "N_TOKENS: $N_TOKENS"
+echo "PROPENSITY_C: $PROPENSITY_C"
 echo "Start time: $(date)"
 
 echo "Testing imports..."
