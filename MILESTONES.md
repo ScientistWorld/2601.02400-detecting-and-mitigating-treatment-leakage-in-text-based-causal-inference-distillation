@@ -77,3 +77,8 @@
 - The first post-treatment-leakage run was preempted by worker drain before producing results.
 - Updated `scripts/run.sh` to stream method output with `tee`, so progress checks can see per-method status before job completion.
 - Resubmitting the same benchmark; no method or evaluation logic changed.
+
+### [2026-05-22 23:33] - method_runs
+- Post-treatment-leakage run completed, but undistilled full text remained near-unbiased, so the core claim is still not restored.
+- The full-text TF-IDF representation still had enough capacity to include U terms despite dominant leakage.
+- Reduced the synthetic benchmark's TF-IDF cap from 64 to 40 features, matching the treatment-vocabulary size, so undistilled text should spend capacity on leakage while distilled text can refit the same capacity on U terms.

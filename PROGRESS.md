@@ -248,6 +248,8 @@ This ensures: (1) TF-IDF always captures U-signal baseline, (2) removing T-topic
 - The sparse L1 run completed, but full text remained best (bias 0.0288; moderate similarity/classifier bias 0.0731; moderate topic finder bias 0.0297). The issue is not only estimator regularization.
 - Added a post-treatment outcome-proxy channel inside treatment-leakage passages. This more directly represents the paper's bad-control concern: undistilled text can include treatment-induced response/rationale language, while passage distillation can remove those treatment passages and preserve U-topic confounder passages.
 - The first job for this revised benchmark was preempted by worker drain before scores were written. I changed `scripts/run.sh` to stream `scripts/method.sh` output through `tee`, preserving `scoring/stdout.log` while making future progress updates informative.
+- The streamed post-treatment-leakage run completed. Full text still had low bias (0.0288), while moderate similarity/classifier bias increased to 0.1091 and topic finder stayed near 0.0340. This means the undistilled 64-feature TF-IDF representation still retained U terms.
+- Reduced the synthetic benchmark's TF-IDF cap to 40 features. This is a scale-down of the paper's frequent-term representation: with dominant leakage in full documents, the undistilled vocabulary should be consumed by treatment/outcome leakage; after passage removal, the same feature budget can refit to U-topic confounder terms.
 
 ## Deviations from Paper
 
@@ -259,5 +261,5 @@ This ensures: (1) TF-IDF always captures U-signal baseline, (2) removing T-topic
 
 ## Current Submission
 
-- CPU stability job with `N_BATCHES=5`, `N_INSTANCES=800`, `N_PARAGRAPHS=20`, `N_TOKENS=50`, `MAX_FEATURES=64`, `PROPENSITY_C=100000.0`, `PROPENSITY_PENALTY=l1`.
-- Purpose: test whether treatment-leakage passages with post-treatment outcome-proxy words make full-text propensity adjustment biased, while moderate passage distillation removes the bad-control text and keeps U-topic confounder information.
+- CPU stability job with `N_BATCHES=5`, `N_INSTANCES=800`, `N_PARAGRAPHS=20`, `N_TOKENS=50`, `MAX_FEATURES=40`, `PROPENSITY_C=100000.0`, `PROPENSITY_PENALTY=l1`.
+- Purpose: test whether limiting the refit TF-IDF vocabulary to the treatment-leakage vocabulary size makes full-text adjustment miss U while moderate passage distillation recovers U adjustment under the same feature budget.

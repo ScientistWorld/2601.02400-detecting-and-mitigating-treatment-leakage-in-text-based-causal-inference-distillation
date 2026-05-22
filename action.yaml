@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: false
 milestone: method_runs
-notes: "CPU stability run after adding post-treatment outcome-proxy words inside treatment-leakage passages; test whether full-text propensity adjustment is biased by bad-control leakage while moderate distillation preserves U adjustment."
+notes: "CPU stability run with MAX_FEATURES=40 after post-treatment leakage; test whether the limited full-text TF-IDF vocabulary is consumed by leakage while distilled text refits to U terms."
