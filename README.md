@@ -206,4 +206,4 @@ Three metrics are used to evaluate the quality of ATE estimates after text disti
 **Current: method_runs**
 
 ## Stop Justification
-- Completed at milestone `method_runs`.
+- Completed at milestone `core_claim`.
