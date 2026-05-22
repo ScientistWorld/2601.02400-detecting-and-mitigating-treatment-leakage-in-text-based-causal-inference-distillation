@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: false
 milestone: method_runs
-notes: "CPU stability run with 80% treatment-leakage passages, 20% U passages, and no residual-only passages; test whether dominant treatment leakage now makes full-text adjustment worse than moderate distillation."
+notes: "CPU stability run with 80% treatment-leakage passages and weakly penalized text propensity models (PROPENSITY_C=100000.0); test whether full text now shows leakage/no-overlap bias while moderate distillation preserves U adjustment."
