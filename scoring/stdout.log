@@ -1,144 +1,47 @@
+Running treatment leakage text distillation evaluation...
 ============================================================
 Treatment Leakage Text Distillation Evaluation
-Batches=5, Instances=500, Paragraphs=15, Tokens=40
+Batches=2, Instances=300, Paragraphs=15, Tokens=40
 True ATE=1.0
 
 [1/7] no_adjustment (X only)...
-       bias=1.6936, sd=0.1129, rmse=1.6973
+       mean ATE=1.6276
 [2/7] no_distillation (full text)...
-       bias=1.5563, sd=0.1053, rmse=1.5599
+       mean ATE=1.5195
 [3/7] similarity distiller (stringency sweep)...
-       threshold=0.0: bias=1.6936, sd=0.1129
-       threshold=0.1: bias=1.6936, sd=0.1129
-       threshold=0.3: bias=0.9355, sd=0.0991
-       threshold=0.5: bias=1.5563, sd=0.1053
-       threshold=0.7: bias=1.5563, sd=0.1053
-       threshold=0.9: bias=1.5563, sd=0.1053
-       Best: sim_t0.3 with bias=0.9355
+       threshold=0.0: mean ATE=1.5195
+       threshold=0.1: mean ATE=1.5195
+       threshold=0.3: mean ATE=1.5195
+       threshold=0.5: mean ATE=1.5195
+       threshold=0.7: mean ATE=1.5195
+       threshold=0.9: mean ATE=1.5195
 [4/7] classifier distiller (stringency sweep)...
-/home/user/method/distillers.py:175: UserWarning: Classifier distiller: training data has only one class. Skipping classifier, keeping all passages.
-  warnings.warn("Classifier distiller: training data has only one class. Skipping classifier, keeping all passages.")
-/home/user/method/distillers.py:175: UserWarning: Classifier distiller: training data has only one class. Skipping classifier, keeping all passages.
-  warnings.warn("Classifier distiller: training data has only one class. Skipping classifier, keeping all passages.")
-       threshold=0.99: bias=1.5563, sd=0.1053
-/home/user/method/distillers.py:175: UserWarning: Classifier distiller: training data has only one class. Skipping classifier, keeping all passages.
-  warnings.warn("Classifier distiller: training data has only one class. Skipping classifier, keeping all passages.")
-/home/user/method/distillers.py:175: UserWarning: Classifier distiller: training data has only one class. Skipping classifier, keeping all passages.
-  warnings.warn("Classifier distiller: training data has only one class. Skipping classifier, keeping all passages.")
-       threshold=0.8: bias=1.5566, sd=0.1052
-/home/user/method/distillers.py:175: UserWarning: Classifier distiller: training data has only one class. Skipping classifier, keeping all passages.
-  warnings.warn("Classifier distiller: training data has only one class. Skipping classifier, keeping all passages.")
-/home/user/method/distillers.py:175: UserWarning: Classifier distiller: training data has only one class. Skipping classifier, keeping all passages.
-  warnings.warn("Classifier distiller: training data has only one class. Skipping classifier, keeping all passages.")
-       threshold=0.5: bias=1.6025, sd=0.1368
-/home/user/method/distillers.py:175: UserWarning: Classifier distiller: training data has only one class. Skipping classifier, keeping all passages.
-  warnings.warn("Classifier distiller: training data has only one class. Skipping classifier, keeping all passages.")
-/home/user/method/distillers.py:175: UserWarning: Classifier distiller: training data has only one class. Skipping classifier, keeping all passages.
-  warnings.warn("Classifier distiller: training data has only one class. Skipping classifier, keeping all passages.")
-       threshold=0.3: bias=1.6074, sd=0.1408
-/home/user/method/distillers.py:175: UserWarning: Classifier distiller: training data has only one class. Skipping classifier, keeping all passages.
-  warnings.warn("Classifier distiller: training data has only one class. Skipping classifier, keeping all passages.")
-/home/user/method/distillers.py:175: UserWarning: Classifier distiller: training data has only one class. Skipping classifier, keeping all passages.
-  warnings.warn("Classifier distiller: training data has only one class. Skipping classifier, keeping all passages.")
-       threshold=0.1: bias=1.6331, sd=0.1540
-/home/user/method/distillers.py:175: UserWarning: Classifier distiller: training data has only one class. Skipping classifier, keeping all passages.
-  warnings.warn("Classifier distiller: training data has only one class. Skipping classifier, keeping all passages.")
-/home/user/method/distillers.py:175: UserWarning: Classifier distiller: training data has only one class. Skipping classifier, keeping all passages.
-  warnings.warn("Classifier distiller: training data has only one class. Skipping classifier, keeping all passages.")
-       threshold=0.01: bias=1.6387, sd=0.1590
-       Best: clf_t0.99 with bias=1.5563
+       threshold=0.99: mean ATE=1.5195
+       threshold=0.8: mean ATE=1.5195
+       threshold=0.5: mean ATE=1.5263
+       threshold=0.3: mean ATE=1.4839
+       threshold=0.1: mean ATE=1.6276
+       threshold=0.01: mean ATE=1.6276
 [5/7] topic_finder (stringency sweep)...
-       n_remove=0: bias=1.6488, sd=0.1115
-       n_remove=1: bias=1.6507, sd=0.1108
-       n_remove=2: bias=1.6545, sd=0.1096
-       n_remove=3: bias=1.6580, sd=0.1108
-       n_remove=4: bias=1.6609, sd=0.1096
-       n_remove=5: bias=1.6623, sd=0.1107
-       n_remove=8: bias=1.6695, sd=0.1122
-       n_remove=10: bias=1.6738, sd=0.1106
-       Best: tf_k0 with bias=1.6488
+       n_remove=0: mean ATE=1.6091
+       n_remove=1: mean ATE=1.6066
+       n_remove=2: mean ATE=1.6068
+       n_remove=3: mean ATE=1.6118
+       n_remove=4: mean ATE=1.6128
+       n_remove=5: mean ATE=1.6128
+       n_remove=8: mean ATE=1.6144
+       n_remove=10: mean ATE=1.6144
 [6/7] INLP (stringency sweep)...
-       n_iter=1: bias=1.6765, sd=0.1119
-       n_iter=2: bias=1.6821, sd=0.1107
-       n_iter=3: bias=1.6822, sd=0.1115
-       n_iter=5: bias=1.6819, sd=0.1122
-       n_iter=7: bias=1.6820, sd=0.1121
-       Best: inlp_n1 with bias=1.6765
-[7/7] Building scores...
+       n_iter=1: mean ATE=1.6121
+       n_iter=2: mean ATE=1.6165
+       n_iter=3: mean ATE=1.6169
+       n_iter=5: mean ATE=1.6166
+       n_iter=7: mean ATE=1.6170
 
-Saved: scoring/scores.json
+Saved: scoring/method_outputs.json
 
-=== SUMMARY ===
-no_adjustment:    bias=1.6936, sd=0.1129
-no_distillation:  bias=1.5563, sd=0.1053
-similarity_best:   bias=0.9355, sd=0.0991
-classifier_best:   bias=1.5563, sd=0.1053
-topic_finder_best: bias=1.6488, sd=0.1115
-inlp_best:        bias=1.6765, sd=0.1119
-
-Distillation reduces bias from 1.5563 to 0.9355
+=== RAW OUTPUT COMPLETE ===
 ============================================================
-── Scoring ──
-  reference.json — OK (3 experiments, 13 methods)
-  scores.json — 52 error(s):
-    ✗ simulation_main.ground_truth.type: must be a number, got str
-    ✗ simulation_main.ground_truth.type: not a known metric in reference.json
-    ✗ simulation_main.no_adjustment.type: must be a number, got str
-    ✗ simulation_main.no_adjustment.type: not a known metric in reference.json
-    ✗ simulation_main.no_distillation.type: must be a number, got str
-    ✗ simulation_main.no_distillation.type: not a known metric in reference.json
-    ✗ simulation_main.similarity_moderate.type: must be a number, got str
-    ✗ simulation_main.similarity_moderate.type: not a known metric in reference.json
-    ✗ simulation_main.classifier_moderate.type: must be a number, got str
-    ✗ simulation_main.classifier_moderate.type: not a known metric in reference.json
-    ✗ simulation_main.topic_finder_moderate.type: must be a number, got str
-    ✗ simulation_main.topic_finder_moderate.type: not a known metric in reference.json
-    ✗ simulation_main.inlp_moderate.type: must be a number, got str
-    ✗ simulation_main.inlp_moderate.type: not a known metric in reference.json
-    ✗ simulation_stringency_ablation.topic_finder_lenient.type: must be a number, got str
-    ✗ simulation_stringency_ablation.topic_finder_lenient.type: not a known metric in reference.json
-    ✗ simulation_stringency_ablation.topic_finder_moderate.type: must be a number, got str
-    ✗ simulation_stringency_ablation.topic_finder_moderate.type: not a known metric in reference.json
-    ✗ simulation_stringency_ablation.topic_finder_stringent.type: must be a number, got str
-    ✗ simulation_stringency_ablation.topic_finder_stringent.type: not a known metric in reference.json
-    ✗ simulation_no_adjustment.no_adjustment.type: must be a number, got str
-    ✗ simulation_no_adjustment.no_adjustment.type: not a known metric in reference.json
-    ✗ simulation_no_adjustment.no_distillation.type: must be a number, got str
-    ✗ simulation_no_adjustment.no_distillation.type: not a known metric in reference.json
-    ✗ simulation_no_adjustment.similarity_best: method not found in reference.json
-    ✗ simulation_no_adjustment.similarity_best.type: must be a number, got str
-    ✗ simulation_no_adjustment.similarity_best.type: not a known metric in reference.json
-    ✗ sim_t0.0: not found in reference.json experiments
-    ✗ sim_t0.1: not found in reference.json experiments
-    ✗ sim_t0.3: not found in reference.json experiments
-    ✗ sim_t0.5: not found in reference.json experiments
-    ✗ sim_t0.7: not found in reference.json experiments
-    ✗ sim_t0.9: not found in reference.json experiments
-    ✗ clf_t0.99: not found in reference.json experiments
-    ✗ clf_t0.8: not found in reference.json experiments
-    ✗ clf_t0.5: not found in reference.json experiments
-    ✗ clf_t0.3: not found in reference.json experiments
-    ✗ clf_t0.1: not found in reference.json experiments
-    ✗ clf_t0.01: not found in reference.json experiments
-    ✗ tf_k0: not found in reference.json experiments
-    ✗ tf_k1: not found in reference.json experiments
-    ✗ tf_k2: not found in reference.json experiments
-    ✗ tf_k3: not found in reference.json experiments
-    ✗ tf_k4: not found in reference.json experiments
-    ✗ tf_k5: not found in reference.json experiments
-    ✗ tf_k8: not found in reference.json experiments
-    ✗ tf_k10: not found in reference.json experiments
-    ✗ inlp_n1: not found in reference.json experiments
-    ✗ inlp_n2: not found in reference.json experiments
-    ✗ inlp_n3: not found in reference.json experiments
-    ✗ inlp_n5: not found in reference.json experiments
-    ✗ inlp_n7: not found in reference.json experiments
-
-── Structure ──
-  import separation — OK (eval/ and data/ do not import from method/)
-  eval reads method outputs — OK (no regen-without-read pattern)
-  gitignored imports — OK (all eval/method/baseline imports resolve to tracked files)
-  eval/train ↔ eval/test independence — OK
-  shared/ references — OK (no shared/ paths in committed code)
-
-FAILED — fix the errors above.
+Wrote scoring/scores.json
+Evaluation complete. Results in scoring/scores.json
+Done. Results in scoring/scores.json
