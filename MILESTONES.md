@@ -26,3 +26,9 @@
 - Bias reduction from distillation was too weak to restore `core_claim`.
 - Fixed the synthetic TF-IDF vocabulary so treatment and confounder keyword channels are always represented under the 256-feature cap.
 - Resubmitting the same-scale CPU stability run with the corrected vocabulary.
+
+### [2026-05-22 18:25] - method_runs
+- Fixed-vocabulary job completed and validation passed.
+- Undistilled full text was nearly unbiased, so the run did not support the core distillation-benefit claim.
+- Increased treatment keyword strength in T-topic passages to make treatment leakage dominate the undistilled representation while preserving passage separability.
+- Resubmitting the same-scale CPU stability run.

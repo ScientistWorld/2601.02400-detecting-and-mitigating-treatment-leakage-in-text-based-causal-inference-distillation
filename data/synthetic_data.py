@@ -7,9 +7,10 @@ This satisfies the passage separability assumption: treatment content,
 confounder content, and residual content are localized to separate paragraphs.
 
 Key design principles:
-- T-signal (T-vocab tokens 0-39) appears ONLY in T-topics (~20% of tokens
+- T-signal (T-vocab tokens 0-39) appears ONLY in T-topics (~60% of tokens
   in those paragraphs). T-signal is directly caused by T, making it
-  treatment leakage.
+  treatment leakage. It is intentionally stronger than U-signal so an
+  undistilled text propensity model over-focuses on leakage.
 - U-signal (U-vocab tokens 40-79) appears ONLY in U-topics (~20% of tokens
   in those paragraphs). U-signal is correlated with both T and Y through
   confounding, but NOT caused by T — making it distinguishable.
@@ -62,7 +63,7 @@ TOPIC_NAMES = list(TOPIC_PROBS.keys())
 TOPIC_WEIGHTS = list(TOPIC_PROBS.values())
 
 # Token generation rates (per paragraph)
-T_SIGNAL_RATE = 0.20   # fraction of tokens that are T-vocab in T-topics
+T_SIGNAL_RATE = 0.60   # fraction of tokens that are T-vocab in T-topics
 U_SIGNAL_RATE = 0.20   # fraction of tokens that are U-vocab in U-topics
 R_RATE = 1.0 - T_SIGNAL_RATE  # residual tokens fill the rest
 
@@ -77,8 +78,8 @@ def generate_documents(
     Generate synthetic data following the paper's simulation design.
 
     Paragraphs are of 5 types:
-    - T_pos: treatment positive leakage (20 tokens T-signal, 30 residual)
-    - T_neg: treatment negative leakage (20 tokens T-signal, 30 residual)
+    - T_pos: treatment positive leakage (60% T-signal, 40% residual)
+    - T_neg: treatment negative leakage (60% T-signal, 40% residual)
     - U_pos: confounder positive (20 tokens U-signal, 30 residual)
     - U_neg: confounder negative (20 tokens U-signal, 30 residual)
     - R: residual only (50 tokens)

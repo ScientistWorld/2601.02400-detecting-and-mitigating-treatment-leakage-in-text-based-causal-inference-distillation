@@ -38,6 +38,19 @@ Follow-up fix:
 - The synthetic TF-IDF loader now uses a fixed 256-token vocabulary that always includes all treatment and confounder keyword channels plus residual terms.
 - Method-side classifier, topic finder, and INLP vectorizers use the same fixed synthetic vocabulary, while the similarity matcher keeps its full exemplar vocabulary for passage removal.
 
+### Job #25f38740-2e9 — fixed-vocabulary run
+5 batches × 800 instances completed and validation passed:
+- **no_adjustment**: bias=0.805, sd=0.036
+- **no_distillation**: bias=0.104, sd=0.036
+- **similarity_moderate**: bias=0.150, sd=0.031
+- **topic_finder stringency sweep**: k=0 bias=0.103; k=8 bias=0.396; k=10 bias=0.475
+- **INLP stringency sweep**: n=1 bias=0.178; n=7 bias=0.760
+
+Assessment: still `method_runs`, not `core_claim`. The method and evaluation are working, but the DGP became too easy for undistilled full-text adjustment because the fixed vocabulary preserved both treatment and confounder channels and the propensity model could use the U channel well. This reproduces over-distillation harm, but not the central benefit of moderate distillation over no distillation.
+
+Follow-up fix:
+- Increased the T-topic keyword rate from 20% to 60% while leaving U-topic keyword rate at 20%. This preserves the paper's passage-separable setup but makes treatment leakage the dominant text signal, so full-text propensity fitting should over-focus on leakage and distillation has room to help.
+
 ### Job #6 (b2c59e6f-8e7) — INLP crash with redesigned data (fixed)
 Job with redesigned synthetic data ran most methods successfully:
 - **no_adjustment**: bias=1.81, sd=0.04
@@ -128,7 +141,7 @@ This ensures: (1) TF-IDF always captures U-signal baseline, (2) removing T-topic
 ## Remaining
 
 - Run the larger stability job with the fixed similarity matcher.
-- Run the fixed-vocabulary stability job.
+- Run the strong-leakage fixed-vocabulary stability job.
 - If the stability run shows a distiller reducing bias below both no-text and full-text baselines while preserving confounder adjustment, update `scores.json`, `PROGRESS.md`, and `MILESTONES.md` to `core_claim`.
 - Improve the reference file if exact figure values can be extracted from the PDF/images.
 
@@ -143,6 +156,7 @@ This ensures: (1) TF-IDF always captures U-signal baseline, (2) removing T-topic
 - Fixed evaluator schema after compute validation: `scores.json` now uses the same method names and metrics as `reference.json`.
 - Fixed similarity distiller vocabulary construction after the smoke run showed no passage removal.
 - Fixed the downstream synthetic vocabulary after the stability run showed treatment/confounder keyword channels were too often dropped under the 256-feature cap.
+- Increased treatment keyword strength after the fixed-vocabulary run showed undistilled text was already near-unbiased and left no useful room for distillation.
 
 ## Deviations from Paper
 
@@ -154,4 +168,4 @@ This ensures: (1) TF-IDF always captures U-signal baseline, (2) removing T-topic
 ## Current Submission
 
 - CPU stability job with `N_BATCHES=5`, `N_INSTANCES=800`, `N_PARAGRAPHS=20`, `N_TOKENS=50`.
-- Purpose: verify the fixed synthetic vocabulary preserves the designed treatment/confounder channels and produces a meaningful distillation effect.
+- Purpose: verify the strong-leakage DGP produces the paper's intended bias/distillation trade-off.
