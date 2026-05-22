@@ -1,42 +1,42 @@
 Running treatment leakage text distillation evaluation...
 ============================================================
 Treatment Leakage Text Distillation Evaluation
-Batches=2, Instances=300, Paragraphs=15, Tokens=40
+Batches=5, Instances=800, Paragraphs=20, Tokens=50
 True ATE=1.0
 
 [1/7] no_adjustment (X only)...
-       mean ATE=1.6276
+       mean ATE=1.8053
 [2/7] no_distillation (full text)...
-       mean ATE=1.5195
+       mean ATE=1.7430
 [3/7] similarity distiller (stringency sweep)...
-       threshold=0.0: mean ATE=1.5195
-       threshold=0.1: mean ATE=1.5195
-       threshold=0.3: mean ATE=1.5195
-       threshold=0.5: mean ATE=1.5195
-       threshold=0.7: mean ATE=1.5195
-       threshold=0.9: mean ATE=1.5195
+       threshold=0.0: mean ATE=1.7351
+       threshold=0.1: mean ATE=1.7351
+       threshold=0.3: mean ATE=1.7404
+       threshold=0.5: mean ATE=1.7430
+       threshold=0.7: mean ATE=1.7430
+       threshold=0.9: mean ATE=1.7430
 [4/7] classifier distiller (stringency sweep)...
-       threshold=0.99: mean ATE=1.5195
-       threshold=0.8: mean ATE=1.5195
-       threshold=0.5: mean ATE=1.5263
-       threshold=0.3: mean ATE=1.4839
-       threshold=0.1: mean ATE=1.6276
-       threshold=0.01: mean ATE=1.6276
+       threshold=0.99: mean ATE=1.7430
+       threshold=0.8: mean ATE=1.7430
+       threshold=0.5: mean ATE=1.7471
+       threshold=0.3: mean ATE=1.7195
+       threshold=0.1: mean ATE=1.8053
+       threshold=0.01: mean ATE=1.8053
 [5/7] topic_finder (stringency sweep)...
-       n_remove=0: mean ATE=1.6091
-       n_remove=1: mean ATE=1.6066
-       n_remove=2: mean ATE=1.6068
-       n_remove=3: mean ATE=1.6118
-       n_remove=4: mean ATE=1.6128
-       n_remove=5: mean ATE=1.6128
-       n_remove=8: mean ATE=1.6144
-       n_remove=10: mean ATE=1.6144
+       n_remove=0: mean ATE=1.7941
+       n_remove=1: mean ATE=1.7949
+       n_remove=2: mean ATE=1.7967
+       n_remove=3: mean ATE=1.7981
+       n_remove=4: mean ATE=1.7994
+       n_remove=5: mean ATE=1.7992
+       n_remove=8: mean ATE=1.8006
+       n_remove=10: mean ATE=1.8008
 [6/7] INLP (stringency sweep)...
-       n_iter=1: mean ATE=1.6121
-       n_iter=2: mean ATE=1.6165
-       n_iter=3: mean ATE=1.6169
-       n_iter=5: mean ATE=1.6166
-       n_iter=7: mean ATE=1.6170
+       n_iter=1: mean ATE=1.7989
+       n_iter=2: mean ATE=1.8019
+       n_iter=3: mean ATE=1.8025
+       n_iter=5: mean ATE=1.8027
+       n_iter=7: mean ATE=1.8025
 
 Saved: scoring/method_outputs.json
 
