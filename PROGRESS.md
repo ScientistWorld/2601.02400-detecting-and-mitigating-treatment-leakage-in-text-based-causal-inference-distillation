@@ -117,6 +117,20 @@ Assessment: still `method_runs`, not `core_claim`. The treatment-dominant docume
 Follow-up fix:
 - Kept the 80% treatment-leakage / 20% U passage benchmark and changed the default text-propensity `PROPENSITY_C` to `100000.0`. This remains L2-logistic IPW, but is close to the weakly penalized estimator needed for dominant treatment-leakage features to drive propensities toward observed treatment. The no-text baseline remains at `C=1.0`.
 
+### Job #35e8d402-c6b — weakly penalized text-propensity run
+5 batches × 800 instances completed and validation passed:
+- **no_adjustment**: bias=0.805, sd=0.036
+- **no_distillation**: bias=0.029, sd=0.037
+- **similarity_moderate**: bias=0.107, sd=0.104
+- **topic_finder_moderate**: bias=0.033, sd=0.037
+- **INLP n=1** became numerically unstable, showing the expected no-overlap risk under aggressive projection/weak regularization.
+
+Assessment: still `method_runs`, not `core_claim`. Even near-unpenalized full-text logistic regression remains near-unbiased because the fixed synthetic vocabulary preserves U terms in the undistilled representation.
+
+Follow-up fix:
+- Restored paper-style TF-IDF feature selection for document representations: vectorizers now select the top `MAX_FEATURES` terms in the current representation rather than forcing all T/U tokens into a fixed vocabulary.
+- Set scaled-benchmark `MAX_FEATURES=64`. With treatment-leakage passages dominating the undistilled corpus, this makes the full-text vocabulary spend capacity on T terms; after passage removal, the refit distilled vocabulary can recover U terms.
+
 ### Job #6 (b2c59e6f-8e7) — INLP crash with redesigned data (fixed)
 Job with redesigned synthetic data ran most methods successfully:
 - **no_adjustment**: bias=1.81, sd=0.04
@@ -228,6 +242,7 @@ This ensures: (1) TF-IDF always captures U-signal baseline, (2) removing T-topic
 - Increased the treatment-leakage passage share after the high-C run showed regularization was not the limiting factor.
 - Increased the treatment-leakage passage share again after the 60% run showed full text still recovered U too easily.
 - Increased text-propensity `C` on the treatment-dominant benchmark after the 80% run showed passage mixture alone was not enough to expose no-overlap behavior.
+- Restored top-frequency TF-IDF feature selection after the weakly penalized run showed the fixed vocabulary was artificially preserving U terms in full text.
 
 ## Deviations from Paper
 
@@ -238,5 +253,5 @@ This ensures: (1) TF-IDF always captures U-signal baseline, (2) removing T-topic
 
 ## Current Submission
 
-- CPU stability job with `N_BATCHES=5`, `N_INSTANCES=800`, `N_PARAGRAPHS=20`, `N_TOKENS=50`, `PROPENSITY_C=100000.0`.
-- Purpose: test whether near-unpenalized L2-logistic text propensities on treatment-dominant documents make full-text adjustment worse than moderate passage removal.
+- CPU stability job with `N_BATCHES=5`, `N_INSTANCES=800`, `N_PARAGRAPHS=20`, `N_TOKENS=50`, `MAX_FEATURES=64`, `PROPENSITY_C=100000.0`.
+- Purpose: test whether paper-style top-frequency TF-IDF capacity makes full-text adjustment over-focus on dominant treatment leakage while the refit distilled representation preserves U terms.

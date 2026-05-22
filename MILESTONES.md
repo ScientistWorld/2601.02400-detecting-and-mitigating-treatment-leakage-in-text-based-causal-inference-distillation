@@ -57,3 +57,8 @@
 - The 80% treatment-leakage passage job completed and validation passed.
 - Full-text adjustment was still near-unbiased under `PROPENSITY_C=1.0`, so the synthetic benchmark still has not restored the core claim.
 - Resubmitting the treatment-dominant benchmark with weakly penalized L2 text propensities (`PROPENSITY_C=100000.0`) to test the no-overlap behavior caused by dominant treatment leakage.
+
+### [2026-05-22 22:00] - method_runs
+- Weakly penalized text-propensity job completed and validation passed.
+- Full-text adjustment remained near-unbiased, indicating the fixed synthetic vocabulary was preserving U terms too strongly in the undistilled representation.
+- Restored paper-style top-frequency TF-IDF selection with `MAX_FEATURES=64`, so vocabulary capacity is refit after distillation and can shift from dominant treatment terms to U terms.

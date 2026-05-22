@@ -223,20 +223,12 @@ def treatment_exemplar_texts(n_repeats: int = 4) -> list[str]:
 def documents_to_tfidf_features(documents, vectorizer=None, fit=True, max_features=256):
     """Convert documents to TF-IDF features."""
     if vectorizer is None:
-        # The synthetic benchmark is built around explicit treatment and
-        # confounder keyword channels.  A pure top-frequency vocabulary can
-        # drop these lower-frequency but causally important tokens in small
-        # runs, leaving mostly residual words and muting treatment leakage.
-        # Keep all T/U keywords and fill the remaining budget with residual
-        # vocabulary so the representation preserves the paper's intended
-        # keyword-shift mechanism.
-        if max_features is not None:
-            fixed_token_ids = (T_POS_VOCAB + T_NEG_VOCAB + U_POS_VOCAB + U_NEG_VOCAB +
-                               R_VOCAB[:max(0, max_features - 80)])
-            vocabulary = {f"t{tok:04d}": idx for idx, tok in enumerate(fixed_token_ids)}
-            vectorizer = TfidfVectorizer(vocabulary=vocabulary, lowercase=False)
-        else:
-            vectorizer = TfidfVectorizer(lowercase=False)
+        # Match the paper's TF-IDF setup: select the most frequent terms in
+        # the representation being estimated.  Because vectorizers are refit
+        # after passage removal, dominant treatment-leakage terms consume
+        # vocabulary capacity in the undistilled representation, while the
+        # distilled representation can spend that capacity on U-topic terms.
+        vectorizer = TfidfVectorizer(max_features=max_features, lowercase=False)
     all_texts = [' '.join(doc) for doc in documents]
     if fit:
         features = vectorizer.fit_transform(all_texts)

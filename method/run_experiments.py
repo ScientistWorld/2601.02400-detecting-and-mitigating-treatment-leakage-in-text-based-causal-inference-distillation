@@ -39,7 +39,7 @@ N_INSTANCES = int(os.environ.get('N_INSTANCES', '3000'))
 N_PARAGRAPHS = int(os.environ.get('N_PARAGRAPHS', '20'))
 N_TOKENS = int(os.environ.get('N_TOKENS', '50'))
 TRUE_ATE = 1.0
-MAX_FEATURES = 256
+MAX_FEATURES = int(os.environ.get('MAX_FEATURES', '64'))
 PROPENSITY_C = float(os.environ.get('PROPENSITY_C', '100000.0'))
 
 
