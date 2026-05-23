@@ -5,9 +5,21 @@
       "weight": 0.5,
       "primary_metric": "bias",
       "metrics": {
-        "bias": {"higher_is_better": false, "coefficient": 1.0},
-        "sd": {"higher_is_better": false, "coefficient": 0.5},
-        "rmse": {"higher_is_better": false, "coefficient": 0.8}
+        "bias": {
+          "higher_is_better": false,
+          "coefficient": 1.0,
+          "description": "Absolute ATE estimation error against the fixed synthetic ground truth."
+        },
+        "sd": {
+          "higher_is_better": false,
+          "coefficient": 0.5,
+          "description": "Across-batch variability of ATE estimates, penalizing unstable estimators."
+        },
+        "rmse": {
+          "higher_is_better": false,
+          "coefficient": 0.8,
+          "description": "Combined bias and variability of ATE estimates across simulation batches."
+        }
       },
       "results": {
         "ground_truth": {"type": "baseline", "bias": 0.0, "sd": 0.0, "rmse": 0.0},
@@ -24,8 +36,16 @@
       "weight": 0.3,
       "primary_metric": "bias",
       "metrics": {
-        "bias": {"higher_is_better": false, "coefficient": 1.0},
-        "sd": {"higher_is_better": false, "coefficient": 0.3}
+        "bias": {
+          "higher_is_better": false,
+          "coefficient": 1.0,
+          "description": "Absolute ATE estimation error for each topic-removal stringency setting."
+        },
+        "sd": {
+          "higher_is_better": false,
+          "coefficient": 0.3,
+          "description": "Across-batch variability used to catch stringency settings that reduce bias unreliably."
+        }
       },
       "results": {
         "topic_finder_lenient": {"type": "proposed", "bias": 0.8393, "sd": 0.066},
@@ -38,8 +58,16 @@
       "weight": 0.2,
       "primary_metric": "bias",
       "metrics": {
-        "bias": {"higher_is_better": false, "coefficient": 1.0},
-        "sd": {"higher_is_better": false, "coefficient": 0.3}
+        "bias": {
+          "higher_is_better": false,
+          "coefficient": 1.0,
+          "description": "Absolute ATE estimation error for no-text, full-text, and distilled-text adjustment."
+        },
+        "sd": {
+          "higher_is_better": false,
+          "coefficient": 0.3,
+          "description": "Across-batch variability of each baseline comparison."
+        }
       },
       "results": {
         "no_adjustment": {"type": "baseline", "bias": 2.4237, "sd": 0.0999},

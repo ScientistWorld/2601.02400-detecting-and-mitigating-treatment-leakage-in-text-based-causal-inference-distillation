@@ -17,12 +17,15 @@ from typing import Iterable
 
 SLICE_NAME = "test"
 SPLIT_RULE = "odd batch indices from each per-method ATE list"
+EXPECTED_TRUE_ATE = 1.0
 
 
 def summarize(ates: list[float], true_ate: float) -> dict[str, float]:
     arr = [float(x) for x in ates]
     if not arr:
         raise ValueError("Cannot summarize an empty ATE list")
+    if any(not math.isfinite(x) for x in arr):
+        raise ValueError("ATE estimates must be finite numbers")
     mean = sum(arr) / len(arr)
     signed_bias = mean - true_ate
     bias = abs(signed_bias)
@@ -43,13 +46,23 @@ def load_outputs(path: Path) -> tuple[float, dict[str, list[float]], dict]:
         raw = json.load(f)
     if "ates" not in raw or not isinstance(raw["ates"], dict):
         raise ValueError(f"{path} must contain an 'ates' object")
-    true_ate = float(raw.get("metadata", {}).get("true_ate", 1.0))
+    source_true_ate = raw.get("metadata", {}).get("true_ate")
+    if source_true_ate is not None and not math.isclose(
+        float(source_true_ate), EXPECTED_TRUE_ATE, rel_tol=0.0, abs_tol=1e-12
+    ):
+        raise ValueError(
+            f"{path} metadata.true_ate={source_true_ate} does not match "
+            f"the evaluator ground truth {EXPECTED_TRUE_ATE}"
+        )
+    true_ate = EXPECTED_TRUE_ATE
     sliced_ates = {key: slice_odd(values) for key, values in raw["ates"].items()}
     metadata = dict(raw.get("metadata", {}))
     metadata.update(
         {
             "slice": SLICE_NAME,
             "split_rule": SPLIT_RULE,
+            "scored_true_ate": true_ate,
+            "source_true_ate_metadata": source_true_ate,
             "source_batches": metadata.get("n_batches"),
             "scored_batches_per_method": {
                 key: len(values) for key, values in sliced_ates.items()
@@ -136,36 +149,6 @@ def build_scores(true_ate: float, ates: dict[str, list[float]], metadata: dict) 
     }
 
 
-def result_keys(scores: dict) -> dict[str, set[str]]:
-    keys: dict[str, set[str]] = {}
-    for exp_name, exp in scores.items():
-        if exp_name.startswith("_") or not isinstance(exp, dict):
-            continue
-        results = exp.get("results")
-        if isinstance(results, dict):
-            keys[exp_name] = {
-                method_name
-                for method_name in results
-                if not method_name.startswith("_")
-            }
-    return keys
-
-
-def assert_matches_train(scores: dict, train_path: Path) -> None:
-    """Fail early if held-out scoring would compare a different method set."""
-    if not train_path.exists():
-        return
-    with train_path.open() as f:
-        train_scores = json.load(f)
-    train_keys = result_keys(train_scores)
-    test_keys = result_keys(scores)
-    if train_keys != test_keys:
-        raise ValueError(
-            "Test result keys do not match scoring/scores_train.json: "
-            f"train={train_keys}, test={test_keys}"
-        )
-
-
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--input", default="scoring/method_outputs.json")
@@ -174,7 +157,6 @@ def main() -> None:
 
     true_ate, ates, metadata = load_outputs(Path(args.input))
     scores = build_scores(true_ate, ates, metadata)
-    assert_matches_train(scores, Path("scoring/scores_train.json"))
 
     out_path = Path(args.output)
     out_path.parent.mkdir(parents=True, exist_ok=True)

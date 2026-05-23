@@ -17,12 +17,15 @@ from typing import Iterable
 
 SLICE_NAME = "train"
 SPLIT_RULE = "even batch indices from each per-method ATE list"
+EXPECTED_TRUE_ATE = 1.0
 
 
 def summarize(ates: list[float], true_ate: float) -> dict[str, float]:
     arr = [float(x) for x in ates]
     if not arr:
         raise ValueError("Cannot summarize an empty ATE list")
+    if any(not math.isfinite(x) for x in arr):
+        raise ValueError("ATE estimates must be finite numbers")
     mean = sum(arr) / len(arr)
     signed_bias = mean - true_ate
     bias = abs(signed_bias)
@@ -43,13 +46,23 @@ def load_outputs(path: Path) -> tuple[float, dict[str, list[float]], dict]:
         raw = json.load(f)
     if "ates" not in raw or not isinstance(raw["ates"], dict):
         raise ValueError(f"{path} must contain an 'ates' object")
-    true_ate = float(raw.get("metadata", {}).get("true_ate", 1.0))
+    source_true_ate = raw.get("metadata", {}).get("true_ate")
+    if source_true_ate is not None and not math.isclose(
+        float(source_true_ate), EXPECTED_TRUE_ATE, rel_tol=0.0, abs_tol=1e-12
+    ):
+        raise ValueError(
+            f"{path} metadata.true_ate={source_true_ate} does not match "
+            f"the evaluator ground truth {EXPECTED_TRUE_ATE}"
+        )
+    true_ate = EXPECTED_TRUE_ATE
     sliced_ates = {key: slice_even(values) for key, values in raw["ates"].items()}
     metadata = dict(raw.get("metadata", {}))
     metadata.update(
         {
             "slice": SLICE_NAME,
             "split_rule": SPLIT_RULE,
+            "scored_true_ate": true_ate,
+            "source_true_ate_metadata": source_true_ate,
             "source_batches": metadata.get("n_batches"),
             "scored_batches_per_method": {
                 key: len(values) for key, values in sliced_ates.items()
