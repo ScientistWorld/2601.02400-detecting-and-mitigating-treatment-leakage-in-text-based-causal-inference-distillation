@@ -1,54 +1,42 @@
 Running treatment leakage text distillation evaluation...
 ============================================================
 Treatment Leakage Text Distillation Evaluation
-Batches=5, Instances=800, Paragraphs=20, Tokens=50
+Batches=3, Instances=800, Paragraphs=20, Tokens=50
 True ATE=1.0
 
 [1/7] no_adjustment (X only)...
-       mean ATE=3.4554
+       mean ATE=3.5036
 [2/7] no_distillation (full text)...
-       mean ATE=1.7951
+       mean ATE=1.8509
 [3/7] similarity distiller (stringency sweep)...
-       threshold=0.0: mean ATE=1.2306
-       threshold=0.1: mean ATE=1.2306
-       threshold=0.3: mean ATE=1.7951
-       threshold=0.5: mean ATE=1.7951
-       threshold=0.7: mean ATE=1.7951
-       threshold=0.9: mean ATE=1.7951
+       threshold=0.0: mean ATE=1.6358
+       threshold=0.1: mean ATE=1.6358
+       threshold=0.3: mean ATE=1.8509
+       threshold=0.5: mean ATE=1.8509
+       threshold=0.7: mean ATE=1.8509
+       threshold=0.9: mean ATE=1.8509
 [4/7] classifier distiller (stringency sweep)...
-       threshold=0.99: mean ATE=1.7951
-       threshold=0.8: mean ATE=1.2306
-       threshold=0.5: mean ATE=1.2306
-       threshold=0.3: mean ATE=1.2306
-       threshold=0.1: mean ATE=1.2785
-       threshold=0.01: mean ATE=3.4554
+       threshold=0.99: mean ATE=1.8509
+       threshold=0.8: mean ATE=1.6351
+       threshold=0.5: mean ATE=1.6358
+       threshold=0.3: mean ATE=1.6358
+       threshold=0.1: mean ATE=1.6521
+       threshold=0.01: mean ATE=3.5036
 [5/7] topic_finder (stringency sweep)...
-       n_remove=0: mean ATE=1.7951
-       n_remove=1: mean ATE=1.7951
-       n_remove=2: mean ATE=1.7951
-       n_remove=3: mean ATE=1.7951
-/usr/local/lib/python3.11/site-packages/sklearn/svm/_base.py:1258: ConvergenceWarning: Liblinear failed to converge, increase the number of iterations.
-  warnings.warn(
-       n_remove=4: mean ATE=1.8523
-/usr/local/lib/python3.11/site-packages/sklearn/svm/_base.py:1258: ConvergenceWarning: Liblinear failed to converge, increase the number of iterations.
-  warnings.warn(
-/usr/local/lib/python3.11/site-packages/sklearn/svm/_base.py:1258: ConvergenceWarning: Liblinear failed to converge, increase the number of iterations.
-  warnings.warn(
-       n_remove=5: mean ATE=1.8795
-/usr/local/lib/python3.11/site-packages/sklearn/svm/_base.py:1258: ConvergenceWarning: Liblinear failed to converge, increase the number of iterations.
-  warnings.warn(
-/usr/local/lib/python3.11/site-packages/sklearn/svm/_base.py:1258: ConvergenceWarning: Liblinear failed to converge, increase the number of iterations.
-  warnings.warn(
-/usr/local/lib/python3.11/site-packages/sklearn/svm/_base.py:1258: ConvergenceWarning: Liblinear failed to converge, increase the number of iterations.
-  warnings.warn(
-       n_remove=8: mean ATE=2.8099
-       n_remove=10: mean ATE=3.5908
+       n_remove=0: mean ATE=1.8939
+       n_remove=1: mean ATE=1.9406
+       n_remove=2: mean ATE=1.9605
+       n_remove=3: mean ATE=2.0292
+       n_remove=4: mean ATE=2.2623
+       n_remove=5: mean ATE=2.3550
+       n_remove=8: mean ATE=3.0333
+       n_remove=10: mean ATE=3.6425
 [6/7] INLP (stringency sweep)...
-       n_iter=1: mean ATE=716.5885
-       n_iter=2: mean ATE=1.0957
-       n_iter=3: mean ATE=1.0320
-       n_iter=5: mean ATE=3.1985
-       n_iter=7: mean ATE=3.4593
+       n_iter=1: mean ATE=1.1976
+       n_iter=2: mean ATE=1.2131
+       n_iter=3: mean ATE=1.5158
+       n_iter=5: mean ATE=3.4580
+       n_iter=7: mean ATE=3.5026
 
 Saved: scoring/method_outputs.json
 
