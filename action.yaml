@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: false
 milestone: method_runs
-notes: "CPU stability run with outcome-dominant treatment passages (40% treatment words, 60% observed-outcome proxy); test whether full-text propensities condition on bad-control leakage while distilled text preserves U topics."
+notes: "CPU stability run with stronger unobserved confounding plus outcome-dominant treatment passages; test whether distilled U-topic retention now improves bias over leakage-dominated full text."

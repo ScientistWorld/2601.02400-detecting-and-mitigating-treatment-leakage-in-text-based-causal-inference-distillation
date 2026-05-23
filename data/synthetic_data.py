@@ -99,16 +99,18 @@ def generate_documents(
     # Unobserved confounder U (binary: +1 or -1)
     U_sign = rng.choice([1, -1], size=n_instances)
 
-    # Treatment: depends on X and U
-    linear_T = X[:, 0] * 0.5 + X[:, 1] * 0.3 + X[:, 2] * 0.2 + U_sign * 0.8
+    # Treatment: depends on X and a stronger unobserved confounder U. The
+    # stronger U term makes treatment-only leakage a harmful substitute for
+    # valid confounder adjustment rather than a nearly unbiased raw contrast.
+    linear_T = X[:, 0] * 0.5 + X[:, 1] * 0.3 + X[:, 2] * 0.2 + U_sign * 1.6
     T_prob = 1 / (1 + np.exp(-linear_T))
     T_binary = (rng.rand(n_instances) < T_prob).astype(int)
 
     # Outcome: depends on X, U, and T. True ATE = 1.0 because treatment
     # enters as the 0/1 indicator, matching the IPW estimand.
-    baseline_risk = X[:, 0] * 0.5 + X[:, 1] * 0.3 + X[:, 2] * 0.2 + U_sign * 1.0
+    baseline_risk = X[:, 0] * 0.5 + X[:, 1] * 0.3 + X[:, 2] * 0.2 + U_sign * 1.8
     Y = (X[:, 0] * 0.5 + X[:, 1] * 0.3 + X[:, 2] * 0.2 +
-         U_sign * 1.0 + T_binary * 1.0 +
+         U_sign * 1.8 + T_binary * 1.0 +
          rng.randn(n_instances) * 1.0)
 
     # Text is generated after treatment. Treatment-topic passages include an

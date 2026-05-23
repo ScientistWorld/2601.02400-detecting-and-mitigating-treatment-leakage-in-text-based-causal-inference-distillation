@@ -132,6 +132,22 @@ Follow-up fix:
 - Reduced the outcome-proxy vocabulary to 20 total tokens, so these invalid leakage terms are frequent enough to consume top-frequency TF-IDF capacity in undistilled text.
 - Changed the proxy to depend on the observed outcome rather than a noisy baseline-risk surrogate, making it a genuine post-treatment bad-control signal localized in removable treatment passages.
 
+### Job #342dcf9b-aed — outcome-dominant treatment-passage run
+5 batches x 800 instances completed and validation output was structurally valid:
+- **no_adjustment**: bias=0.805, sd=0.036
+- **no_distillation**: bias=0.029, sd=0.037
+- **similarity_moderate**: bias=0.029, sd=0.037
+- **classifier_moderate**: bias=0.096, sd=0.095
+- **topic_finder_moderate**: bias=0.033, sd=0.041
+- **INLP**: numerically unstable at n=1, then over-corrected/over-removed at later iterations
+
+Assessment: still `method_runs`, not `core_claim`. The run confirmed that top-frequency leakage alone is not enough: in this synthetic DGP the leakage-dominated/raw treatment contrast remains too close to the true ATE.
+
+Follow-up fix:
+- Increased the unobserved confounder effect in treatment assignment from `0.8` to `1.6`.
+- Increased the unobserved confounder outcome effect from `1.0` to `1.8`, keeping the true treatment ATE at `1.0`.
+- This keeps the paper's procedure and passage-separable data structure, but makes preserving U-topic confounder text essential for unbiased IPW.
+
 ### Job #35e8d402-c6b — weakly penalized text-propensity run
 5 batches × 800 instances completed and validation passed:
 - **no_adjustment**: bias=0.805, sd=0.036

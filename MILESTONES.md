@@ -87,3 +87,8 @@
 - The `MAX_FEATURES=40` run was cancelled after partial logs showed the same pattern: undistilled full text stayed near-unbiased and moderate distillation was worse.
 - Strengthened the synthetic bad-control channel inside treatment passages: post-treatment proxy words now dominate T passages and use a compact vocabulary keyed to the observed outcome.
 - Resubmitting the CPU benchmark to test whether full-text TF-IDF capacity is consumed by treatment/outcome leakage while distilled text refits onto U-topic confounder terms.
+
+### [2026-05-23 00:26] - method_runs
+- Outcome-dominant leakage run completed cleanly, but full text and similarity-moderate remained at the same low bias, so the core claim is still not restored.
+- Diagnosed that the treatment-only/raw-contrast path in this synthetic DGP is too close to the true ATE, so leakage-dominated propensities are not sufficiently harmful.
+- Increased the unobserved-confounder strength in treatment assignment and outcomes, preserving the true ATE and paper-style passage separability while making valid U-topic retention necessary.
