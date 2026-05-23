@@ -5,4 +5,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim
-notes: "Core claim reproduced on the scaled synthetic benchmark: no_distillation bias 0.795, similarity/classifier moderate bias 0.231, INLP moderate bias 0.032, no_adjustment bias 2.455; evaluator and documentation updated."
+notes: "Core claim reproduced on the scaled synthetic benchmark: no_distillation bias 0.795, similarity/classifier moderate bias 0.231, INLP moderate bias 0.032, no_adjustment bias 2.455; reference, evaluator, and documentation updated."

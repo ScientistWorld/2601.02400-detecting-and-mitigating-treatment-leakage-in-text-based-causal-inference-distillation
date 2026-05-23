@@ -97,3 +97,4 @@
 - Stronger-confounding run completed and validated.
 - Undistilled full text had bias 0.795, while moderate similarity/classifier distillation reduced bias to 0.231 and moderate INLP reduced bias to 0.032.
 - No-text adjustment remained highly biased (2.455), and stringent topic removal was worse (1.810), preserving the benefit/constraint trade-off needed for the research gym.
+- Fixed `reference.json` after validation caught inherited numeric entries that were not verifiable paper-table values; the reference now matches the documented scaled benchmark.

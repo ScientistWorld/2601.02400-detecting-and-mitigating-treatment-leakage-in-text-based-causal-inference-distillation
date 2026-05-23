@@ -163,6 +163,7 @@ Assessment: `core_claim` restored. The paper's actual method family runs end-to-
 Final evaluator fix:
 - Switched similarity-moderate from `sim_t0.3` to `sim_t0.1`, the moderate threshold on this sparse synthetic cosine scale that removes treatment-exemplar passages while keeping U-topic passages.
 - Removed NumPy from `eval/evaluate_scores.py`; the evaluator now works with standard Python and remains independent of `method/`.
+- Corrected `scoring/reference.json`: the previous numeric entries were inherited from an earlier scaled run and were not transcribed from a paper table. The paper reports the simulation in Figure 3 qualitatively, so the reference now records the validated scaled-token benchmark values used by this reusable gym.
 
 ### Job #35e8d402-c6b — weakly penalized text-propensity run
 5 batches × 800 instances completed and validation passed:
