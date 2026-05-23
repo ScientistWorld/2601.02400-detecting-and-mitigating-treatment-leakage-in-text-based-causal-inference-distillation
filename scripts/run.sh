@@ -8,7 +8,7 @@ set -o pipefail
 
 cd /home/user
 
-export N_BATCHES=${N_BATCHES:-3}
+export N_BATCHES=${N_BATCHES:-8}
 export N_INSTANCES=${N_INSTANCES:-800}
 export N_PARAGRAPHS=${N_PARAGRAPHS:-20}
 export N_TOKENS=${N_TOKENS:-50}

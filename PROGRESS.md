@@ -21,6 +21,22 @@ settings, but `method/run_experiments.py` still defaulted to the older L1/high-C
 stress profile. I aligned the method defaults so `scripts/reproduce.sh`,
 `scripts/method.sh`, and submitted jobs now share the same default protocol.
 
+## Job 9d7c26d9-f3d - L2/256 Smoke Run
+
+3 batches x 800 instances completed successfully with the paper-style
+simulation estimator settings:
+- **no_adjustment**: bias=2.5036, sd=0.1130
+- **no_distillation**: bias=0.8509, sd=0.0620
+- **similarity_moderate**: bias=0.6358, sd=0.0866
+- **classifier_moderate**: bias=0.6358, sd=0.0866
+- **INLP n=1 sweep point**: bias=0.1976, sd=0.1716
+- **topic_finder_stringent**: bias=2.0333, sd=0.0752
+
+Assessment: `core_claim`. The aligned simulation shows treatment-leakage
+mitigation from passage distillation and INLP, while overly aggressive removal
+recovers the high-bias no-adjustment behavior. I am submitting a larger
+8-batch CPU run to stabilize these estimates before deciding whether to wrap.
+
 ## What Works
 
 - Synthetic data generator (redesigned for genuine T-U entanglement)
