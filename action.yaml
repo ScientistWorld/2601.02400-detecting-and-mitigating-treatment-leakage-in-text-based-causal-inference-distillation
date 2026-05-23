@@ -1,8 +1,9 @@
-# Train/test split scoring is complete.
-# Once you set action to 'done', STOP immediately.
+# Submit a fresh end-to-end core-claim reproduction job.
+# Once you set action to 'submit', STOP immediately.
 # Do NOT sleep, poll, or wait. The system reads this file
 # only after your turn ends.
-action: done
+action: submit
 gpus: 0
 test: false
-notes: "Even/odd batch split over frozen method_outputs; 33 scored train metrics, 33 scored test metrics; primary bias gaps are modest (mean 0.060/0.084/0.073 across experiments) with matching method sets and no nulls."
+milestone: core_claim_plus
+notes: "Run the actual method end-to-end at the stabilized 8x800 L2/256 scaled benchmark, then populate standard and train/test scores from the fresh artifact."
