@@ -6,4 +6,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Final audit passed on 2026-05-23 03:12 UTC: core-claim-plus simulation reproduction is packaged, validate.py --compare passes, eval/data separation is intact, and no external downloads or shared paths are required."
+notes: "Final audit passed on 2026-05-23 03:18 UTC: core-claim-plus simulation reproduction is packaged, validate.py --compare passes, eval/data separation is intact, and no external downloads or shared paths are required. The remaining GPT-2-to-token synthetic text scale deviation is documented in PROGRESS.md."

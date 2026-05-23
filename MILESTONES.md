@@ -17,3 +17,8 @@
 - Job `48a13b0d-27b` completed the stabilized 8-batch x 800-instance L2/256 scaled simulation and passed `validate.py --compare`.
 - The main result remained positive: full text bias was 0.8001, while moderate similarity/classifier passage distillation reduced bias to 0.5416 and moderate INLP reduced bias to 0.4188.
 - Additional stringency sweeps reproduced the constraint side of the claim: aggressive topic removal raised bias to 2.1150, and aggressive INLP returned to the no-adjustment regime.
+
+### [2026-05-23 03:18] - core_claim_plus
+- Final audit reran `python3 validate.py --compare`; scoring, train/test split checks, eval/method separation, and output-contract checks all passed.
+- Rechecked the paper extraction against the implementation: the four paper distillers and IPW estimator are implemented in `method/`, while `eval/` only scores raw ATE outputs.
+- The documented scale deviation remains the token-based synthetic text backend in place of GPT-2 sampling; the packaged benchmark still preserves the paper's treatment-leakage/confounder-retention trade-off and has a validated core-claim-plus compute result.

@@ -19,6 +19,22 @@ Audit follow-up: `scripts/run.sh`, `scripts/method.sh`, and
 file records the validated scaled-token benchmark values because the paper's
 simulation figure is qualitative rather than a numeric table.
 
+## Final Audit - 2026-05-23 03:18 UTC
+
+I re-read the paper summary and audited the packaged workspace. The method code
+implements the paper's four distillers: similarity passage removal, distant
+supervision passage classification, salient topic removal, and INLP, followed by
+IPW ATE estimation. `python3 validate.py --compare` passes, including
+method/eval import separation, score schema validation, train/test score
+validation, and the check that evaluation reads method outputs rather than
+regenerating the method internally.
+
+The remaining documented deviation is the scaled synthetic text backend:
+`data/synthetic_data.py` uses a token-based topic generator rather than GPT-2
+sampling. This is recorded as a scale/resource substitution; the reproduced
+algorithmic surface remains the paper's distillation and IPW pipeline, and the
+core-claim-plus result is from a completed compute job.
+
 ## Job 48a13b0d-27b - Stabilized L2/256 Run
 
 8 batches x 800 instances completed successfully. The run was preempted once for
