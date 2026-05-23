@@ -307,4 +307,7 @@ Three metrics are used to evaluate the quality of ATE estimates after text disti
 
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: method_runs**
+
+## Stop Justification
+- Completed at milestone `method_runs`.
