@@ -1,8 +1,8 @@
-# This iteration runs the train/test evaluation split on a compute node.
-# Once you set action to 'submit', STOP immediately.
+# Train/test split scoring is complete.
+# Once you set action to 'done', STOP immediately.
 # Do NOT sleep, poll, or wait. The system reads this file
 # only after your turn ends.
-action: submit
+action: done
 gpus: 0
 test: false
-notes: "CPU post-hoc run of evaluate_train.sh and evaluate_test.sh on scoring/method_outputs.json; populate scores_train/test."
+notes: "Even/odd batch split over frozen method_outputs; 33 scored train metrics, 33 scored test metrics; primary bias gaps are modest (mean 0.060/0.084/0.073 across experiments) with matching method sets and no nulls."
