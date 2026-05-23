@@ -21,26 +21,38 @@ Text-based causal inference uses unstructured text documents as proxies for unob
 
 # Problem Definition
 
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
-
-Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
-
 ## Research Question
 
-When text documents are used as proxies for unobserved confounders in causal inference, how can we ensure the text does not also encode treatment status (treatment leakage)? If treatment information leaks into the confounder proxy text, standard causal estimation methods will produce biased results due to post-treatment bias. The core challenge is: given a document W that contains information about both an unobserved confounder U and the treatment T, how do we separate U-related content from T-related content so W can safely serve as a confounder proxy?
+Text documents are often used as proxies for unobserved confounders in causal
+inference. The benchmark problem is to use documents that contain useful
+confounder information while avoiding bias from document content that is
+directly informative about treatment status or post-treatment response.
+
+Given observed covariates, a binary treatment, an outcome, and a document for
+each unit, produce causal effect estimates that are close to the known ground
+truth in a simulation where both confounding information and treatment-related
+information are present in the text.
 
 ## Why It Matters
 
-Text-based causal inference is increasingly used in social science, public policy, and medicine. Researchers use documents (policy texts, medical records, news articles) to measure unobserved confounders. But documents often describe both why a treatment was chosen and the context — if the document also describes the treatment itself, using it as a confounder proxy creates collider bias. This bias can invert or distort estimated causal effects, leading to incorrect policy or medical conclusions.
+If text used as a confounder proxy also encodes treatment status, adjusting for
+that text can create post-treatment bias. Ignoring the text is also inadequate
+when it contains information about an otherwise unobserved confounder. A useful
+solution must therefore preserve information relevant to confounding while
+limiting treatment-leakage bias.
 
 ## Success Criteria
 
-A successful solution must:
-1. Identify treatment-related content within documents that are meant to serve as confounder proxies
-2. Remove or neutralize treatment-predictive text while preserving confounder information
-3. Produce ATE estimates with lower bias than using undiluted text (as measured by RMSE vs. ground truth)
-4. Demonstrate a bias-variance trade-off: too much removal over-distills and increases variance; too little leaves leakage and increases bias
-5. Work across different stringency levels so researchers can conduct sensitivity analysis
+A successful method should:
+
+1. Reduce absolute causal-effect bias relative to using all text without
+   leakage handling.
+2. Improve over the no-text baseline, showing that the document still carries
+   useful confounder information.
+3. Avoid reducing bias only by making estimates unstable; variability and RMSE
+   are scored alongside bias.
+4. Expose enough behavior across method settings for researchers to see when
+   under-handling or over-handling leakage becomes harmful.
 
 ---
 
@@ -87,50 +99,61 @@ After distillation, apply IPW with L2-regularized logistic regression:
 
 # Evaluation
 
-How success is measured. Describe only the metrics, targets, and evaluation protocol — do NOT describe the paper's method or how they achieved these results. Think of this as a general evaluation protocol for other scientists trying to solve the same problem, where they should not see this paper's solution.
+## Output Contract
+
+Evaluation is method-agnostic. A method run must write
+`scoring/method_outputs.json` containing:
+
+- `metadata.true_ate`: the known simulation ground-truth effect.
+- `ates`: a mapping from result key to a list of causal-effect estimates, one
+  per simulation batch.
+
+`scripts/evaluate.sh` reads that artifact and writes `scoring/scores.json`.
+It does not import from `method/` or rerun the method.
 
 ## Metrics
 
-Three metrics are used to evaluate the quality of ATE estimates after text distillation:
+The scored metrics compare each list of estimates against the known true
+effect:
 
-1. **Bias**: The absolute difference between the estimated ATE (τ̂) and the true ATE (τ). Lower is better.
-   - Computed as: bias = |E[τ̂] - τ|
-   - Averaged over 1000 simulation batches
+- **bias**: absolute difference between the mean estimate and the true effect.
+  Lower is better.
+- **sd**: standard deviation of estimates across batches. Lower is better.
+- **rmse**: square root of squared bias plus variance. Lower is better.
 
-2. **Standard Deviation (SD)**: The standard deviation of ATE estimates across simulation batches. Lower SD is better, but must be balanced against bias.
-   - Computed as: SD = std(τ̂) across batches
-   - Each batch contains 10,000 instances
+Bias is the primary benefit metric. SD and RMSE prevent methods from appearing
+better by trading bias for unstable estimates.
 
-3. **Root Mean Squared Error (RMSE)**: Combines bias and variance into a single metric. Lower RMSE is better.
-   - Computed as: RMSE = sqrt(bias² + SD²)
+## Experiments
 
-## Baselines and Targets
+The standard score file contains three comparable experiment groups:
 
-**Reference methods** (these are the baselines to beat or compare against):
-- **No adjustment**: ATE estimated from observed confounders X only (ignoring unobserved confounder U)
-- **No distillation**: Using full text W (without any treatment leakage removal)
-- **Ground truth**: ATE estimated when U is fully observed
+- `simulation_main`: headline comparison of no-text, full-text, and
+  leakage-handled text results.
+- `simulation_stringency_ablation`: checks that overly aggressive handling of
+  treatment-related text can become harmful.
+- `simulation_no_adjustment`: verifies that text is needed to reduce
+  unobserved-confounding bias and that leakage handling improves on full-text
+  adjustment in the reproduced setting.
 
-**Expected behavior**: No adjustment produces biased estimates (U is unobserved). No distillation also produces biased estimates due to treatment leakage. A good distillation method should reduce bias closer to ground truth. However, overly aggressive distillation removes confounder information and increases variance/bias in the other direction.
+Train/test evaluators split the same method-produced batch estimates by even
+and odd batch index. The split is lightweight and checks that improvements are
+not tied to only one visible subset of simulation seeds.
 
-## Evaluation Protocol
+## Reusable Evaluation Command
 
-**Simulation-based evaluation** (primary):
-1. Generate 1000 batches of synthetic data. Each batch has 10,000 instances.
-2. Each instance has: observed confounders X, unobserved confounder U, treatment T, outcome Y, and document W.
-3. The true ATE is known by construction.
-4. Apply the text distillation method at varying stringency levels.
-5. Estimate ATE using Inverse Propensity Weighting (IPW) with L2-regularized logistic regression.
-6. Compute bias, SD, and RMSE of τ̂ across batches for each stringency level.
-7. Plot bias vs. stringency to identify the optimal distillation level.
+After a method writes `scoring/method_outputs.json`, run:
 
-**Stringency sweep**: For each distillation method, evaluate at multiple stringency levels (e.g., removing 0% to 100% of treatment-predictive content) to map the full bias-variance trade-off curve.
+```bash
+bash scripts/evaluate.sh scoring/method_outputs.json scoring/scores.json
+```
 
-**ATE Estimation via IPW**:
-- Propensity model: logistic regression predicting T from X and (distilled) text features
-- ATE estimator: standard IPW formula weighting treated and control observations by inverse propensity scores
-- Text features: L2-normalized TF-IDF vectors (top 256 terms)
-- Numerical covariates: standardized before use
+For visible and held-out slices, run:
+
+```bash
+bash scripts/evaluate_train.sh scoring/method_outputs.json scoring/scores_train.json
+bash scripts/evaluate_test.sh scoring/method_outputs.json scoring/scores_test.json
+```
 
 ---
 
@@ -401,6 +424,30 @@ Three metrics are used to evaluate the quality of ATE estimates after text disti
 ### Iteration 7: gpt-5.5 (packager)
 - **Milestone**: `core_claim_plus` | **Status**: done
 - **Working time**: 1m | **GPU**: 0.0h
+- **Jobs**: 47 total (25 completed, 15 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-05-23 01:12] - method_runs
+- Existing implementation runs all four paper distillers end-to-end on the scaled synthetic treatment-leakage benchmark.
+- A previous scaled stress run demonstrated core-claim-like behavior, but it used weak/L1 text propensity settings; the next submitted job checks the paper's simulation estimator family with L2 logistic regression and 256 TF-IDF features before restoring a higher milestone.
+
+### [2026-05-23 01:29] - core_claim
+- Job `9d7c26d9-f3d` completed under the paper-style simulation estimator settings: L2 logistic propensity model, 256 TF-IDF features, 3 batches x 800 instances.
+- Moderate passage distillation reduced absolute ATE bias from 0.8509 with full text to 0.6358, and low-stringency INLP reduced bias to 0.1976 in the sweep.
+- Aggressive stringency moved estimates back toward the no-adjustment confounding bias, preserving the paper's bias/stringency trade-off.
+
+### [2026-05-23 02:57] - core_claim_plus
+- Job `48a13b0d-27b` completed the stabilized 8-batch x 800-instance L2/256 scaled simulation and passed `validate.py --compare`.
+- The main result remained positive: full text bias was 0.8001, while moderate similarity/classifier passage distillation reduced bias to 0.5416 and moderate INLP reduced bias to 0.4188.
+- Additional stringency sweeps reproduced the constraint side of the claim: aggressive topic removal raised bias to 2.1150, and aggressive INLP returned to the no-adjustment regime.
+
+</details>
+
+### Iteration 8: gpt-5.5 (verifier)
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 6m | **GPU**: 0.0h
 - **Jobs**: 47 total (25 completed, 15 failed)
 
 <details>
