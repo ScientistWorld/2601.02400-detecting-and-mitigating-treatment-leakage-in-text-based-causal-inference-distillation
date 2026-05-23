@@ -9,23 +9,53 @@ True ATE=1.0
 [2/7] no_distillation (full text)...
        mean ATE=1.0288
 [3/7] similarity distiller (stringency sweep)...
-       threshold=0.0: mean ATE=1.0942
-       threshold=0.1: mean ATE=1.0942
-       threshold=0.3: mean ATE=1.0942
+       threshold=0.0: mean ATE=1.0962
+       threshold=0.1: mean ATE=1.0962
+       threshold=0.3: mean ATE=1.0288
        threshold=0.5: mean ATE=1.0288
        threshold=0.7: mean ATE=1.0288
        threshold=0.9: mean ATE=1.0288
 [4/7] classifier distiller (stringency sweep)...
        threshold=0.99: mean ATE=1.0288
-       threshold=0.8: mean ATE=1.0942
-       threshold=0.5: mean ATE=1.0942
-       threshold=0.3: mean ATE=1.0942
-       threshold=0.1: mean ATE=1.1085
+       threshold=0.8: mean ATE=1.0962
+       threshold=0.5: mean ATE=1.0962
+       threshold=0.3: mean ATE=1.0962
+       threshold=0.1: mean ATE=1.1082
        threshold=0.01: mean ATE=1.8053
 [5/7] topic_finder (stringency sweep)...
        n_remove=0: mean ATE=1.0288
        n_remove=1: mean ATE=1.0288
-       n_remove=2: mean ATE=1.0340
-       n_remove=3: mean ATE=1.0962
+       n_remove=2: mean ATE=1.0325
 /usr/local/lib/python3.11/site-packages/sklearn/svm/_base.py:1258: ConvergenceWarning: Liblinear failed to converge, increase the number of iterations.
   warnings.warn(
+       n_remove=3: mean ATE=1.0335
+/usr/local/lib/python3.11/site-packages/sklearn/svm/_base.py:1258: ConvergenceWarning: Liblinear failed to converge, increase the number of iterations.
+  warnings.warn(
+/usr/local/lib/python3.11/site-packages/sklearn/svm/_base.py:1258: ConvergenceWarning: Liblinear failed to converge, increase the number of iterations.
+  warnings.warn(
+       n_remove=4: mean ATE=1.1205
+/usr/local/lib/python3.11/site-packages/sklearn/svm/_base.py:1258: ConvergenceWarning: Liblinear failed to converge, increase the number of iterations.
+  warnings.warn(
+       n_remove=5: mean ATE=1.2473
+/usr/local/lib/python3.11/site-packages/sklearn/svm/_base.py:1258: ConvergenceWarning: Liblinear failed to converge, increase the number of iterations.
+  warnings.warn(
+       n_remove=8: mean ATE=1.9698
+/usr/local/lib/python3.11/site-packages/sklearn/svm/_base.py:1258: ConvergenceWarning: Liblinear failed to converge, increase the number of iterations.
+  warnings.warn(
+/usr/local/lib/python3.11/site-packages/sklearn/svm/_base.py:1258: ConvergenceWarning: Liblinear failed to converge, increase the number of iterations.
+  warnings.warn(
+       n_remove=10: mean ATE=1.8667
+[6/7] INLP (stringency sweep)...
+       n_iter=1: mean ATE=736.6322
+       n_iter=2: mean ATE=0.6537
+       n_iter=3: mean ATE=0.6504
+       n_iter=5: mean ATE=1.0975
+       n_iter=7: mean ATE=1.7599
+
+Saved: scoring/method_outputs.json
+
+=== RAW OUTPUT COMPLETE ===
+============================================================
+Wrote scoring/scores.json
+Evaluation complete. Results in scoring/scores.json
+Done. Results in scoring/scores.json
