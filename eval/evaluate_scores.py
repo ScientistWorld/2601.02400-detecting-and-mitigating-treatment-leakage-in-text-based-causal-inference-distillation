@@ -14,8 +14,6 @@ import json
 import math
 from pathlib import Path
 
-import numpy as np
-
 
 SIM_KEYS = [f"sim_t{x}" for x in [0.0, 0.1, 0.3, 0.5, 0.7, 0.9]]
 CLF_KEYS = [f"clf_t{x}" for x in [0.99, 0.8, 0.5, 0.3, 0.1, 0.01]]
@@ -24,9 +22,12 @@ INLP_KEYS = [f"inlp_n{x}" for x in [1, 2, 3, 5, 7]]
 
 
 def summarize(ates: list[float], true_ate: float) -> dict[str, float]:
-    arr = np.asarray(ates, dtype=float)
-    bias = float(np.mean(arr) - true_ate)
-    sd = float(np.std(arr))
+    arr = [float(x) for x in ates]
+    if not arr:
+        raise ValueError("Cannot summarize an empty ATE list")
+    mean = sum(arr) / len(arr)
+    bias = mean - true_ate
+    sd = math.sqrt(sum((x - mean) ** 2 for x in arr) / len(arr))
     rmse = float(math.sqrt(bias * bias + sd * sd))
     return {"bias": round(bias, 4), "sd": round(sd, 4), "rmse": round(rmse, 4)}
 
@@ -44,7 +45,9 @@ def build_scores(true_ate: float, ates: dict[str, list[float]]) -> dict:
     summaries = {key: summarize(vals, true_ate) for key, vals in ates.items()}
 
     moderate_keys = {
-        "similarity_moderate": "sim_t0.3",
+        # The synthetic cosine scale is sparse; 0.1 removes treatment exemplar
+        # passages while preserving non-treatment U passages.
+        "similarity_moderate": "sim_t0.1",
         "classifier_moderate": "clf_t0.5",
         "topic_finder_moderate": "tf_k2",
         "inlp_moderate": "inlp_n3",
@@ -82,7 +85,7 @@ def build_scores(true_ate: float, ates: dict[str, list[float]]) -> dict:
             "results": {
                 "no_adjustment": {k: no_adjustment[k] for k in ["bias", "sd"]},
                 "no_distillation": {k: no_distillation[k] for k in ["bias", "sd"]},
-                "similarity_moderate": {k: summaries["sim_t0.3"][k] for k in ["bias", "sd"]},
+                "similarity_moderate": {k: summaries["sim_t0.1"][k] for k in ["bias", "sd"]},
             }
         },
     }

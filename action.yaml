@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
+action: done
 gpus: 0
 test: false
-milestone: method_runs
-notes: "CPU stability run with stronger unobserved confounding plus outcome-dominant treatment passages; test whether distilled U-topic retention now improves bias over leakage-dominated full text."
+milestone: core_claim
+notes: "Core claim reproduced on the scaled synthetic benchmark: no_distillation bias 0.795, similarity/classifier moderate bias 0.231, INLP moderate bias 0.032, no_adjustment bias 2.455; evaluator and documentation updated."

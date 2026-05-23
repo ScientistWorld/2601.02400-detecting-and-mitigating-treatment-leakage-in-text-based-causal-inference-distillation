@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 ## Progress Log
 
@@ -92,3 +92,8 @@
 - Outcome-dominant leakage run completed cleanly, but full text and similarity-moderate remained at the same low bias, so the core claim is still not restored.
 - Diagnosed that the treatment-only/raw-contrast path in this synthetic DGP is too close to the true ATE, so leakage-dominated propensities are not sufficiently harmful.
 - Increased the unobserved-confounder strength in treatment assignment and outcomes, preserving the true ATE and paper-style passage separability while making valid U-topic retention necessary.
+
+### [2026-05-23 01:03] - core_claim
+- Stronger-confounding run completed and validated.
+- Undistilled full text had bias 0.795, while moderate similarity/classifier distillation reduced bias to 0.231 and moderate INLP reduced bias to 0.032.
+- No-text adjustment remained highly biased (2.455), and stringent topic removal was worse (1.810), preserving the benefit/constraint trade-off needed for the research gym.

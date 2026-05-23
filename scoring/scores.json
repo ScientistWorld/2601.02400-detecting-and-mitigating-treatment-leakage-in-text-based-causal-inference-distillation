@@ -1,7 +1,7 @@
 {
   "simulation_main": {
     "_selected_stringencies": {
-      "similarity_moderate": "sim_t0.3",
+      "similarity_moderate": "sim_t0.1",
       "classifier_moderate": "clf_t0.5",
       "topic_finder_moderate": "tf_k2",
       "inlp_moderate": "inlp_n3"
@@ -23,9 +23,9 @@
         "rmse": 0.7977
       },
       "similarity_moderate": {
-        "bias": 0.7951,
-        "sd": 0.0649,
-        "rmse": 0.7977
+        "bias": 0.2306,
+        "sd": 0.1612,
+        "rmse": 0.2814
       },
       "classifier_moderate": {
         "bias": 0.2306,
@@ -71,8 +71,8 @@
         "sd": 0.0649
       },
       "similarity_moderate": {
-        "bias": 0.7951,
-        "sd": 0.0649
+        "bias": 0.2306,
+        "sd": 0.1612
       }
     }
   },

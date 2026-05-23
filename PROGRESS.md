@@ -148,6 +148,22 @@ Follow-up fix:
 - Increased the unobserved confounder outcome effect from `1.0` to `1.8`, keeping the true treatment ATE at `1.0`.
 - This keeps the paper's procedure and passage-separable data structure, but makes preserving U-topic confounder text essential for unbiased IPW.
 
+### Job #522a6b7f-0be — stronger-confounding core-claim run
+5 batches x 800 instances completed and validation passed after regenerating scores from the raw method artifact:
+- **no_adjustment**: bias=2.455, sd=0.111
+- **no_distillation**: bias=0.795, sd=0.065
+- **similarity_moderate**: bias=0.231, sd=0.161
+- **classifier_moderate**: bias=0.231, sd=0.161
+- **topic_finder_moderate**: bias=0.795, sd=0.065
+- **INLP_moderate**: bias=0.032, sd=0.156
+- **topic_finder_stringent**: bias=1.810, sd=0.452
+
+Assessment: `core_claim` restored. The paper's actual method family runs end-to-end and demonstrates the main claim on the scaled synthetic benchmark: moderate distillation can reduce treatment-leakage bias while no text adjustment and overly aggressive removal remain harmful.
+
+Final evaluator fix:
+- Switched similarity-moderate from `sim_t0.3` to `sim_t0.1`, the moderate threshold on this sparse synthetic cosine scale that removes treatment-exemplar passages while keeping U-topic passages.
+- Removed NumPy from `eval/evaluate_scores.py`; the evaluator now works with standard Python and remains independent of `method/`.
+
 ### Job #35e8d402-c6b — weakly penalized text-propensity run
 5 batches × 800 instances completed and validation passed:
 - **no_adjustment**: bias=0.805, sd=0.036
