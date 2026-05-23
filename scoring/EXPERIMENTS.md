@@ -1,15 +1,29 @@
 # Experiment Overview
 
-These experiments evaluate text distillation methods for reducing treatment leakage bias in ATE estimation.
+These experiments evaluate whether a method can use text as a confounder proxy
+without being misled by treatment-related content in the same documents.
 
 ## simulation_main
-Tests whether text distillation reduces ATE estimation bias compared to no distillation. Ground truth ATE = 1.0. Compares all four distillation methods (similarity, classifier, topic_finder, INLP) at moderate stringency against ground truth, no distillation, and no adjustment baselines.
+
+Headline comparison across the primary baselines and candidate outputs. This
+experiment asks whether leakage-aware use of text reduces causal-effect bias
+while keeping estimates stable.
 
 ## simulation_stringency_ablation
-Tests the effect of distillation stringency. The key requirement is that overly aggressive removal becomes harmful because it removes useful confounder signal, even when moderate settings reduce leakage bias.
+
+Checks the trade-off created by changing how aggressively treatment-related
+information is suppressed. A useful benchmark should show that too little
+handling leaves leakage, while too much handling can discard useful confounder
+information.
 
 ## simulation_no_adjustment
-Tests the baseline where text is not used for confounder adjustment (only observed confounders X). Shows confounding bias from the unobserved confounder U and how text distillation recovers the signal.
+
+Compares no-text adjustment, full-text adjustment, and a leakage-handled text
+result. This establishes that the text carries useful confounder signal and
+that handling leakage improves the reproduced setting.
 
 ## _sweeps
-Records the full set of evaluated stringency settings for each distillation family. This is included for diagnosis and follow-up optimization: useful settings should reduce bias relative to full-text adjustment, while overly aggressive settings should move back toward the high-bias no-text baseline.
+
+Diagnostic metadata for the full setting sweep. These entries are not scored by
+the reference file, but they help future agents inspect where a method is
+under-handling or over-handling leakage.

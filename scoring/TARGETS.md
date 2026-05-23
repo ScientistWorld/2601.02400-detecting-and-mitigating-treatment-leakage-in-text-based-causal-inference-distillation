@@ -1,24 +1,33 @@
 # Evaluation Targets
 
-## Primary: bias
-ATE estimation bias — the absolute difference between estimated and true ATE.
-- **Metric**: bias (lower is better)
-- **Goal**: achieve bias close to 0 with text distillation
+## Primary Target: bias
 
-## Constraint: sd
-Standard deviation of ATE estimates across simulation batches.
-- **Metric**: sd (lower is better)
-- **Goal**: distillation should not excessively increase variance
+Absolute causal-effect bias against the known simulation ground truth.
 
-## Constraint: rmse
-Root mean squared error combining bias and variance.
-- **Metric**: rmse (lower is better)
-- **Goal**: overall quality of ATE estimates
+- Metric: `bias`
+- Direction: lower is better
+- Goal: reduce bias relative to both the no-text and full-text baselines.
 
-## Ablation: no_adjustment
-Baseline without text adjustment shows confounding bias from unobserved U.
-- **Metric**: bias should be significantly higher than with distillation
+## Stability Target: sd
 
-## Ablation: no_distillation
-Baseline using text without distillation shows treatment leakage bias.
-- **Metric**: bias should be higher than with moderate distillation
+Variability of causal-effect estimates across simulation batches.
+
+- Metric: `sd`
+- Direction: lower is better
+- Goal: avoid methods whose apparent bias improvement comes from unstable
+  estimates.
+
+## Overall Target: rmse
+
+Combined bias and variability.
+
+- Metric: `rmse`
+- Direction: lower is better
+- Goal: reward improvements that are accurate and stable together.
+
+## Required Comparisons
+
+Future methods should report all result keys expected by the evaluator where
+possible. At minimum, scores should include a no-text baseline, a full-text
+baseline, and one leakage-handled text result so the core trade-off remains
+visible.

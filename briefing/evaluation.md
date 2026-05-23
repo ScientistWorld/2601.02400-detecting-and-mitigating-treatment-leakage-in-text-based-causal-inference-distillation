@@ -1,46 +1,57 @@
 # Evaluation
 
-How success is measured. Describe only the metrics, targets, and evaluation protocol — do NOT describe the paper's method or how they achieved these results. Think of this as a general evaluation protocol for other scientists trying to solve the same problem, where they should not see this paper's solution.
+## Output Contract
+
+Evaluation is method-agnostic. A method run must write
+`scoring/method_outputs.json` containing:
+
+- `metadata.true_ate`: the known simulation ground-truth effect.
+- `ates`: a mapping from result key to a list of causal-effect estimates, one
+  per simulation batch.
+
+`scripts/evaluate.sh` reads that artifact and writes `scoring/scores.json`.
+It does not import from `method/` or rerun the method.
 
 ## Metrics
 
-Three metrics are used to evaluate the quality of ATE estimates after text distillation:
+The scored metrics compare each list of estimates against the known true
+effect:
 
-1. **Bias**: The absolute difference between the estimated ATE (τ̂) and the true ATE (τ). Lower is better.
-   - Computed as: bias = |E[τ̂] - τ|
-   - Averaged over 1000 simulation batches
+- **bias**: absolute difference between the mean estimate and the true effect.
+  Lower is better.
+- **sd**: standard deviation of estimates across batches. Lower is better.
+- **rmse**: square root of squared bias plus variance. Lower is better.
 
-2. **Standard Deviation (SD)**: The standard deviation of ATE estimates across simulation batches. Lower SD is better, but must be balanced against bias.
-   - Computed as: SD = std(τ̂) across batches
-   - Each batch contains 10,000 instances
+Bias is the primary benefit metric. SD and RMSE prevent methods from appearing
+better by trading bias for unstable estimates.
 
-3. **Root Mean Squared Error (RMSE)**: Combines bias and variance into a single metric. Lower RMSE is better.
-   - Computed as: RMSE = sqrt(bias² + SD²)
+## Experiments
 
-## Baselines and Targets
+The standard score file contains three comparable experiment groups:
 
-**Reference methods** (these are the baselines to beat or compare against):
-- **No adjustment**: ATE estimated from observed confounders X only (ignoring unobserved confounder U)
-- **No distillation**: Using full text W (without any treatment leakage removal)
-- **Ground truth**: ATE estimated when U is fully observed
+- `simulation_main`: headline comparison of no-text, full-text, and
+  leakage-handled text results.
+- `simulation_stringency_ablation`: checks that overly aggressive handling of
+  treatment-related text can become harmful.
+- `simulation_no_adjustment`: verifies that text is needed to reduce
+  unobserved-confounding bias and that leakage handling improves on full-text
+  adjustment in the reproduced setting.
 
-**Expected behavior**: No adjustment produces biased estimates (U is unobserved). No distillation also produces biased estimates due to treatment leakage. A good distillation method should reduce bias closer to ground truth. However, overly aggressive distillation removes confounder information and increases variance/bias in the other direction.
+Train/test evaluators split the same method-produced batch estimates by even
+and odd batch index. The split is lightweight and checks that improvements are
+not tied to only one visible subset of simulation seeds.
 
-## Evaluation Protocol
+## Reusable Evaluation Command
 
-**Simulation-based evaluation** (primary):
-1. Generate 1000 batches of synthetic data. Each batch has 10,000 instances.
-2. Each instance has: observed confounders X, unobserved confounder U, treatment T, outcome Y, and document W.
-3. The true ATE is known by construction.
-4. Apply the text distillation method at varying stringency levels.
-5. Estimate ATE using Inverse Propensity Weighting (IPW) with L2-regularized logistic regression.
-6. Compute bias, SD, and RMSE of τ̂ across batches for each stringency level.
-7. Plot bias vs. stringency to identify the optimal distillation level.
+After a method writes `scoring/method_outputs.json`, run:
 
-**Stringency sweep**: For each distillation method, evaluate at multiple stringency levels (e.g., removing 0% to 100% of treatment-predictive content) to map the full bias-variance trade-off curve.
+```bash
+bash scripts/evaluate.sh scoring/method_outputs.json scoring/scores.json
+```
 
-**ATE Estimation via IPW**:
-- Propensity model: logistic regression predicting T from X and (distilled) text features
-- ATE estimator: standard IPW formula weighting treated and control observations by inverse propensity scores
-- Text features: L2-normalized TF-IDF vectors (top 256 terms)
-- Numerical covariates: standardized before use
+For visible and held-out slices, run:
+
+```bash
+bash scripts/evaluate_train.sh scoring/method_outputs.json scoring/scores_train.json
+bash scripts/evaluate_test.sh scoring/method_outputs.json scoring/scores_test.json
+```

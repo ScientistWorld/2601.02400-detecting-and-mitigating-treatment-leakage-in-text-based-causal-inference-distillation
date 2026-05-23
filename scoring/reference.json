@@ -2,6 +2,7 @@
   "experiments": {
     "simulation_main": {
       "description": "Scaled simulation study: ATE estimation bias with text distillation. The paper reports Figure 3 qualitatively rather than as a numeric table; these reference values are the validated 8-batch L2/256 scaled-token benchmark targets for this reusable environment.",
+      "notes": "The paper's simulation result is plotted qualitatively, with only approximate textual statements about relative bias and variance. Numeric targets here are not copied from the paper; they document the fixed scaled benchmark used by this gym.",
       "weight": 0.5,
       "primary_metric": "bias",
       "metrics": {
@@ -33,6 +34,7 @@
     },
     "simulation_stringency_ablation": {
       "description": "Scaled ablation: effect of topic-removal stringency on bias. Stringent removal is harmful because it removes useful confounder signal.",
+      "notes": "The paper reports the stringency trade-off as curves rather than a table. These values are produced by the packaged scaled benchmark and are included so future agents have a stable comparison target.",
       "weight": 0.3,
       "primary_metric": "bias",
       "metrics": {
@@ -55,6 +57,7 @@
     },
     "simulation_no_adjustment": {
       "description": "Scaled baseline: ATE estimation without text adjustment and with/without distillation, showing confounding bias and treatment-leakage mitigation.",
+      "notes": "The exact numeric entries are scaled-benchmark outputs, not published paper-table values. They preserve the paper's qualitative baseline ordering for the reusable gym.",
       "weight": 0.2,
       "primary_metric": "bias",
       "metrics": {
