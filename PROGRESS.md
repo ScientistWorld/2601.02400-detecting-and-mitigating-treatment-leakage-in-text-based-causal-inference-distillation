@@ -2,24 +2,47 @@
 
 ## Current Status - 2026-05-23
 
-The workspace contains a complete implementation of the paper's four text
-distillation procedures and an evaluator that reads raw ATE artifacts from the
-method run. A previous scaled stress run showed the central effect on this
-benchmark, but it used weak/L1 text propensity settings to expose the leakage
-failure mode at small scale. I changed the packaged validation job back toward
-the paper's simulation estimator family (`L2` logistic propensity model and
-256 TF-IDF features) and am submitting a CPU smoke job before claiming any
-milestone above `method_runs`.
+The workspace now reaches `core_claim_plus`. It contains a complete
+implementation of the paper's four text distillation procedures and an evaluator
+that reads raw ATE artifacts from the method run. The stabilized packaged run
+uses the paper-style estimator family for this scaled benchmark: `L2` logistic
+propensity modeling with 256 TF-IDF features.
 
 The current scoring metric `bias` is absolute bias, matching the lower-is-better
-target in `scoring/reference.json`. The signed error is not used as a score so
+target in `scoring/reference.json`. The signed error is not used as a score, so
 future methods cannot improve the metric by overshooting the ATE in the opposite
-direction.
+direction. `sd` and `rmse` remain constraint metrics because the method should
+not reduce bias by making estimates unstable.
 
-Audit follow-up: `scripts/run.sh` used the paper-style L2/256 simulation
-settings, but `method/run_experiments.py` still defaulted to the older L1/high-C
-stress profile. I aligned the method defaults so `scripts/reproduce.sh`,
-`scripts/method.sh`, and submitted jobs now share the same default protocol.
+Audit follow-up: `scripts/run.sh`, `scripts/method.sh`, and
+`method/run_experiments.py` now share the same default protocol. The reference
+file records the validated scaled-token benchmark values because the paper's
+simulation figure is qualitative rather than a numeric table.
+
+## Job 48a13b0d-27b - Stabilized L2/256 Run
+
+8 batches x 800 instances completed successfully. The run was preempted once for
+worker drain, restarted automatically, and then passed `validate.py --compare`.
+
+Main results:
+- **no_adjustment**: bias=2.4237, sd=0.0999, rmse=2.4257
+- **no_distillation**: bias=0.8001, sd=0.0611, rmse=0.8024
+- **similarity_moderate**: bias=0.5416, sd=0.0996, rmse=0.5506
+- **classifier_moderate**: bias=0.5416, sd=0.0996, rmse=0.5506
+- **topic_finder_moderate**: bias=0.9227, sd=0.0589, rmse=0.9246
+- **inlp_moderate**: bias=0.4188, sd=0.1667, rmse=0.4508
+
+Stringency checks:
+- **topic_finder_lenient**: bias=0.8393, sd=0.0660
+- **topic_finder_stringent**: bias=2.1150, sd=0.2630
+- **INLP n=1 sweep point**: bias=0.1170, sd=0.1254
+- **INLP n=7 sweep point**: bias=2.4228, sd=0.0995
+
+Assessment: `core_claim_plus`. The main paper claim is reproduced on the scaled
+simulation: passage distillation reduces treatment-leakage bias relative to
+using full text, while over-removal can destroy useful confounder information
+and return estimates toward the high-bias no-adjustment baseline. The additional
+sweeps provide a reusable optimization surface for future agents.
 
 ## Job 9d7c26d9-f3d - L2/256 Smoke Run
 

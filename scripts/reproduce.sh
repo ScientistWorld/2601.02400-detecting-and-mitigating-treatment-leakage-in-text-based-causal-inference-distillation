@@ -25,6 +25,7 @@ echo "=========================================="
 echo ""
 echo "[1/1] Running text distillation evaluation..."
 bash scripts/method.sh
+python3 validate.py --compare
 
 echo ""
 echo "=========================================="

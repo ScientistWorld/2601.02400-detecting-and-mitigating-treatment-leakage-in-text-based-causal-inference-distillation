@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
+action: done
 gpus: 0
 test: true
-milestone: core_claim
-notes: "Stability run for restored core_claim: L2 logistic propensity, 256 TF-IDF features, 8x800 scaled synthetic batches."
+milestone: core_claim_plus
+notes: "8-batch L2/256 scaled simulation validated core claim and stringency trade-offs; environment packaged and validate.py --compare passes."

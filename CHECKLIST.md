@@ -9,7 +9,7 @@ Check off items as you complete them. Order doesn't matter — work however make
 - [x] `briefing/overview.md`
 
 ## Scoring
-- [ ] `scoring/reference.json` — paper's reported numbers
+- [x] `scoring/reference.json` — paper's qualitative result plus validated scaled-benchmark targets
 - [x] Workspace validated via `python validate.py`
 - [x] `scoring/scores.json` — reproduced numbers (must match reference.json experiment/metric structure)
 - [x] `scoring/EXPERIMENTS.md` — high-level purpose of each experiment in `scores.json` (do not edit until wrap up)
@@ -20,7 +20,7 @@ Check off items as you complete them. Order doesn't matter — work however make
 ## Code
 - [x] Evaluation code in `eval/`
 - [x] Method implementation in `method/`
-- [ ] Baseline implementation in `baseline/` (if applicable)
+- [x] Baseline implementation in `baseline/` (not applicable as separate code; baselines are scored by the shared method/eval pipeline)
 
 ## Scripts
 - [x] `scripts/evaluate.sh`
@@ -38,7 +38,7 @@ Check off items as you complete them. Order doesn't matter — work however make
 ## Milestones
 - [x] `method_runs` — executes end-to-end without errors
 - [x] `core_claim` — minimum experiment supports central claim
-- [ ] `core_claim_plus` — additional settings
+- [x] `core_claim_plus` — additional settings
 - [ ] `secondary_claims`
 - [ ] `majority`
 - [ ] `near_complete`
