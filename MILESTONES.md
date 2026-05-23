@@ -22,3 +22,7 @@
 - Final audit reran `python3 validate.py --compare`; scoring, train/test split checks, eval/method separation, and output-contract checks all passed.
 - Rechecked the paper extraction against the implementation: the four paper distillers and IPW estimator are implemented in `method/`, while `eval/` only scores raw ATE outputs.
 - The documented scale deviation remains the token-based synthetic text backend in place of GPT-2 sampling; the packaged benchmark still preserves the paper's treatment-leakage/confounder-retention trade-off and has a validated core-claim-plus compute result.
+
+### [2026-05-23 03:20] - core_claim_plus
+- Final verification confirmed the gym is ready: method-agnostic docs are clean, `eval/` is independent, scoring uses scientific metrics, and `python3 validate.py --compare` passes.
+- Added the tracked `data/downloads/.gitkeep` scaffold so the documented download directory exists on a fresh clone while downloaded contents remain ignored.

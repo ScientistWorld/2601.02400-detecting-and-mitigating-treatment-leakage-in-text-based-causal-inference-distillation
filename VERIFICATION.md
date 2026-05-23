@@ -2,27 +2,42 @@
 
 ## Initial Assessment
 
-The workspace started from a claimed `core_claim_plus` reproduction of a scaled synthetic treatment-leakage benchmark. The core method artifacts, baseline outputs, evaluation scripts, train/test evaluation split, and scoring files were present. The claimed milestone was justified: the reproduced results show lower ATE bias for leakage-controlled text adjustment than full-text adjustment, with additional stringency settings exposing the constraint side of the claim.
+The workspace started at `core_claim_plus` with method outputs, scores,
+train/test evaluation artifacts, documentation, and scripts already present.
+The claimed milestone is justified: the completed scaled simulation shows
+lower ATE bias for leakage-handled text outputs than full-text adjustment, and
+the stringency sweep exposes the expected failure mode when useful confounder
+information is removed too aggressively.
 
 ## Issues Found
 
-- Minor: Several method-agnostic documentation files exposed paper-specific method names and implementation details. This would have weakened from-scratch mode because a scientist could infer the reproduced algorithm from the problem and scoring documentation.
-- Minor: `reference.json` used scaled benchmark numbers rather than directly reported table values without clearly documenting why. The paper reports the relevant simulation behavior qualitatively and visually, so explicit notes were needed to avoid confusing these values with published table entries.
-- Minor: Stale generated root artifacts, including core dump files and a Python cache directory, were present and did not belong in the clean workspace root.
+- Minor: `data/downloads/` was documented as the portable download location but
+  was absent from the tracked scaffold. A fresh clone would still work for this
+  no-download benchmark, but the standard folder should exist for consistency.
 
-No critical issues were found. Evaluation code reads method output artifacts and does not import from `method/`; data generation is in `data/`; `scripts/download.sh` is self-contained and shared-path-free; no wall-clock metric or paper-deviation metric is scored.
+No critical issues were found. The strict method-agnostic files describe the
+problem, evaluation, and experiment goals without naming the paper's algorithms.
+`eval/` reads method-produced artifacts and does not import from `method/`.
+`data/` is self-contained. `scripts/download.sh` is self-contained and contains
+no `shared/` references. The scored metrics are scientific quantities, not
+wall-clock time or deviation from the paper.
 
 ## Fixes Applied
 
-- Rewrote `briefing/problem.md`, `briefing/evaluation.md`, and `scoring/EXPERIMENTS.md` to describe the task and experiments without leaking architecture, algorithm, loss, or implementation details.
-- Refined `scoring/TARGETS.md`, `scoring/CONSTRAINTS.md`, and `scoring/DIRECTION.md` so future scientists have clear optimization targets, fixed constraints, and allowed research directions without being handed the paper's solution.
-- Added `notes` fields to `scoring/reference.json` explaining that the benchmark reference values are scaled reproducibility targets derived from the local simulation gym, while the paper reports the corresponding simulation patterns qualitatively rather than as directly comparable numeric tables.
-- Removed stale generated root artifacts.
-- Re-ran lightweight checks: `python3 validate.py --compare` passed, and standalone evaluation reproduced the checked `scores.json` values.
+- Added tracked `data/downloads/.gitkeep`.
+- Updated `.gitignore` so `data/downloads/` exists in fresh clones while its
+  downloaded contents remain ignored.
+- Re-ran `python3 validate.py --compare`; scoring, train/test, structure, and
+  method/eval separation checks passed.
 
 ## Final Judgment
 
-The workspace is ready to serve as a research gym. Improve-mode scientists can run the provided method and compare against the reproduced outputs; from-scratch scientists can use the method-agnostic problem, data, and evaluation interface without seeing the paper's algorithm. The main limitation is scope: this gym reproduces the scaled synthetic simulation core claim and additional stringency settings, not the paper's full empirical application.
+The workspace is ready to serve as a research gym. Improve-mode scientists can
+run the packaged method and compare against the reproduced outputs.
+From-scratch scientists can use the problem definition, data generator, and
+evaluation interface without being handed the paper's solution. The main
+limitation is scope: this is a scaled synthetic benchmark, not the full
+empirical application.
 
 - Milestone: core_claim_plus
 - Ready for gym use: yes
