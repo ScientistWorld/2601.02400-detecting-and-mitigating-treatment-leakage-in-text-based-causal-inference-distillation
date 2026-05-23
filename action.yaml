@@ -2,8 +2,8 @@
 # Once you set action to 'done', STOP immediately.
 # Do NOT sleep, poll, or wait. The system reads this file
 # only after your turn ends.
-action: done
+action: pending
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Fixed parity split over existing per-batch ATE artifacts: train uses even batch indices, test uses odd batch indices; 3 experiments with existing bias/sd/rmse metrics in each slice; scripts written, scores produced later."
+notes: ""
