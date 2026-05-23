@@ -1,9 +1,9 @@
 """Inverse Propensity Weighting (IPW) estimator for ATE estimation.
 
-The paper's simulations use regularized logistic propensity models over TF-IDF
-text features.  The estimator keeps the regularization choice explicit so runs
-can use sparse L1 text models, matching the paper's glmnet-style setup, while
-retaining L2 for low-dimensional non-text baselines.
+The paper's simulation uses a regularized logistic propensity model over
+TF-IDF text features. The estimator keeps the regularization choice explicit
+so simulation runs can use the paper-style L2 model while sensitivity or
+application-style runs can test sparse L1 propensity fits.
 """
 
 import numpy as np

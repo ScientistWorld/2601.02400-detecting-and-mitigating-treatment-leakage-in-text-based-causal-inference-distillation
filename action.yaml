@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: true
 milestone: method_runs
-notes: "CPU smoke job for paper-style simulation estimator settings: L2 logistic propensity, 256 TF-IDF features, 3x800 scaled synthetic batches."
+notes: "CPU smoke job after audit/default alignment: paper-style L2 logistic propensity, 256 TF-IDF features, 3x800 scaled synthetic batches."

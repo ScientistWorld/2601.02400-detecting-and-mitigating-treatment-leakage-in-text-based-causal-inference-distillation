@@ -16,6 +16,11 @@ target in `scoring/reference.json`. The signed error is not used as a score so
 future methods cannot improve the metric by overshooting the ATE in the opposite
 direction.
 
+Audit follow-up: `scripts/run.sh` used the paper-style L2/256 simulation
+settings, but `method/run_experiments.py` still defaulted to the older L1/high-C
+stress profile. I aligned the method defaults so `scripts/reproduce.sh`,
+`scripts/method.sh`, and submitted jobs now share the same default protocol.
+
 ## What Works
 
 - Synthetic data generator (redesigned for genuine T-U entanglement)
