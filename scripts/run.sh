@@ -3,19 +3,18 @@ set -o pipefail
 # Job script for compute node submission.
 # Synthetic data generation + text distillation evaluation.
 #
-# CPU stability batch for validating the packaged method/eval separation and
-# the fixed treatment-exemplar matcher.  Override these environment variables
-# for faster smoke tests or larger reproductions.
+# CPU validation batch for the packaged method/eval separation. Override these
+# environment variables for faster smoke tests or larger reproductions.
 
 cd /home/user
 
-export N_BATCHES=${N_BATCHES:-5}
+export N_BATCHES=${N_BATCHES:-3}
 export N_INSTANCES=${N_INSTANCES:-800}
 export N_PARAGRAPHS=${N_PARAGRAPHS:-20}
 export N_TOKENS=${N_TOKENS:-50}
-export MAX_FEATURES=${MAX_FEATURES:-40}
-export PROPENSITY_C=${PROPENSITY_C:-100000.0}
-export PROPENSITY_PENALTY=${PROPENSITY_PENALTY:-l1}
+export MAX_FEATURES=${MAX_FEATURES:-256}
+export PROPENSITY_C=${PROPENSITY_C:-1.0}
+export PROPENSITY_PENALTY=${PROPENSITY_PENALTY:-l2}
 export OPENBLAS_NUM_THREADS=1
 export OMP_NUM_THREADS=1
 export MKL_NUM_THREADS=1
@@ -43,6 +42,12 @@ echo "Running evaluation..."
 mkdir -p scoring
 bash scripts/method.sh 2>&1 | tee scoring/stdout.log
 RESULT=$?
+
+if [ "$RESULT" -eq 0 ]; then
+  echo "Validating scoring files..."
+  $PYBIN validate.py --compare
+  RESULT=$?
+fi
 
 echo "Exit code: $RESULT"
 echo "End time: $(date)"

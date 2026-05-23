@@ -26,9 +26,10 @@ def summarize(ates: list[float], true_ate: float) -> dict[str, float]:
     if not arr:
         raise ValueError("Cannot summarize an empty ATE list")
     mean = sum(arr) / len(arr)
-    bias = mean - true_ate
+    signed_bias = mean - true_ate
+    bias = abs(signed_bias)
     sd = math.sqrt(sum((x - mean) ** 2 for x in arr) / len(arr))
-    rmse = float(math.sqrt(bias * bias + sd * sd))
+    rmse = float(math.sqrt(signed_bias * signed_bias + sd * sd))
     return {"bias": round(bias, 4), "sd": round(sd, 4), "rmse": round(rmse, 4)}
 
 

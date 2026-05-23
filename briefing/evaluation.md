@@ -6,8 +6,8 @@ How success is measured. Describe only the metrics, targets, and evaluation prot
 
 Three metrics are used to evaluate the quality of ATE estimates after text distillation:
 
-1. **Bias**: The difference between the estimated ATE (τ̂) and the true ATE (τ). Lower absolute bias is better.
-   - Computed as: bias = E[τ̂] - τ
+1. **Bias**: The absolute difference between the estimated ATE (τ̂) and the true ATE (τ). Lower is better.
+   - Computed as: bias = |E[τ̂] - τ|
    - Averaged over 1000 simulation batches
 
 2. **Standard Deviation (SD)**: The standard deviation of ATE estimates across simulation batches. Lower SD is better, but must be balanced against bias.

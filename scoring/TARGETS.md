@@ -1,9 +1,8 @@
 # Evaluation Targets
 
 ## Primary: bias
-ATE estimation bias — the difference between estimated and true ATE.
+ATE estimation bias — the absolute difference between estimated and true ATE.
 - **Metric**: bias (lower is better)
-- **Direction**: negative bias means over-correction, positive means under-correction
 - **Goal**: achieve bias close to 0 with text distillation
 
 ## Constraint: sd

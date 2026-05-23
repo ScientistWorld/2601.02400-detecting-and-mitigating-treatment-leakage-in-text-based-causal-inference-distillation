@@ -1,10 +1,26 @@
 # Progress
 
+## Current Status - 2026-05-23
+
+The workspace contains a complete implementation of the paper's four text
+distillation procedures and an evaluator that reads raw ATE artifacts from the
+method run. A previous scaled stress run showed the central effect on this
+benchmark, but it used weak/L1 text propensity settings to expose the leakage
+failure mode at small scale. I changed the packaged validation job back toward
+the paper's simulation estimator family (`L2` logistic propensity model and
+256 TF-IDF features) and am submitting a CPU smoke job before claiming any
+milestone above `method_runs`.
+
+The current scoring metric `bias` is absolute bias, matching the lower-is-better
+target in `scoring/reference.json`. The signed error is not used as a score so
+future methods cannot improve the metric by overshooting the ATE in the opposite
+direction.
+
 ## What Works
 
 - Synthetic data generator (redesigned for genuine T-U entanglement)
 - Four distillation methods: similarity-based, distant supervision, topic finder, INLP
-- IPW estimator with L2-regularized logistic regression
+- IPW estimator with configurable L1/L2-regularized logistic regression
 - Evaluation pipeline computing bias, SD, RMSE across simulation batches
 - All scripts: evaluate.sh, method.sh, baseline.sh, reproduce.sh, download.sh
 - Evaluation is now separated from the method: `method/run_experiments.py` writes raw ATE estimates to `scoring/method_outputs.json`, and `eval/evaluate_scores.py` computes `scoring/scores.json` without importing from `method/`.
