@@ -1,5 +1,3 @@
-> **Note (iteration 11).** The Problem Definition and Evaluation sections below are an archive of earlier iterations. The current problem, interface and scoring are in `briefing/problem.md`, `briefing/evaluation.md`, `scoring/` and `HARDENING.md`.
-
 # Overview
 
 - **Paper ID:** 2601.02400
@@ -13,11 +11,15 @@ Text-based causal inference uses unstructured text documents as proxies for unob
 
 ## Key Results
 
-- Moderate distillation (removing ~40-60% of treatment-predictive content) produces ATE estimates closest to the true value, with near-zero bias in simulations
+- Moderate distillation produces ATE estimates closer to the true value than lax or stringent distillation (the paper's Figure 3); the moderate topic finder reaches near-zero bias in the paper's simulation
 - Topic-based distillation reduces bias most effectively but has higher variance (SD ~2.2) compared to passage-level methods (SD ~0.5)
 - Passage-level distillers (similarity and classifier) achieve similar bias reduction with lower variance
 - INLP (iterative nullspace projection) lags behind other methods in bias reduction
 - The bias-variance trade-off is consistent: too little distillation leaves leakage, too much removes confounder information
+
+## This gym
+
+Synthetic reproduction of the paper's simulation (Algorithm 1, Section 5.1) with a Zipfian unigram language model in place of GPT-2. A hidden test runs the method on secret simulated studies and scores ATE bias, sd and rmse; see `briefing/evaluation.md` and `HARDENING.md`.
 
 ---
 
@@ -25,36 +27,57 @@ Text-based causal inference uses unstructured text documents as proxies for unob
 
 ## Research Question
 
-Text documents are often used as proxies for unobserved confounders in causal
-inference. The benchmark problem is to use documents that contain useful
-confounder information while avoiding bias from document content that is
-directly informative about treatment status or post-treatment response.
+Text documents are often used as proxies for an unobserved confounder in causal
+inference. The same documents can also carry content that reflects the
+treatment itself (for example, language anticipating or describing the
+intervention). Adjusting for such content conditions on information
+downstream of treatment and biases the effect estimate. Ignoring the text
+instead leaves the unobserved confounder unadjusted.
 
-Given observed covariates, a binary treatment, an outcome, and a document for
-each unit, produce causal effect estimates that are close to the known ground
-truth in a simulation where both confounding information and treatment-related
-information are present in the text.
+Given, for every unit, observed covariates `X`, a binary treatment `T`, an
+outcome `Y` and a document, estimate the average treatment effect (ATE) of `T`
+on `Y` as accurately as possible.
+
+## Setting
+
+- Each dataset ("batch") is one simulated observational study. Its units have
+  three numeric covariates, a hidden binary confounder that affects both
+  treatment and outcome, a treatment, an outcome, and a document of 20
+  paragraphs of word ids.
+- A paragraph is about one of three things: the hidden confounder, the unit's
+  treatment status, or unrelated background. Paragraph labels are not
+  observed.
+- The researcher also receives a small set of example passages known to be
+  treatment-related, as a domain expert might supply.
+- The treatment effect is constant within a batch. Effect size, confounding
+  strength and its direction differ from study to study. Each study is
+  observed through several independent replicate batches.
 
 ## Why It Matters
 
-If text used as a confounder proxy also encodes treatment status, adjusting for
-that text can create post-treatment bias. Ignoring the text is also inadequate
-when it contains information about an otherwise unobserved confounder. A useful
-solution must therefore preserve information relevant to confounding while
-limiting treatment-leakage bias.
+Neither obvious strategy works:
+
+- Adjusting for all of the text lets the treatment-related content dominate
+  the treatment model. This biases the estimate (post-treatment bias).
+- Ignoring the text leaves the confounder's bias in full.
+
+A useful method keeps the confounder information that the text carries while
+not adjusting for its treatment information.
 
 ## Success Criteria
 
-A successful method should:
+On hidden studies that the method never sees, a successful method:
 
-1. Reduce absolute causal-effect bias relative to using all text without
-   leakage handling.
-2. Improve over the no-text baseline, showing that the document still carries
-   useful confounder information.
-3. Avoid reducing bias only by making estimates unstable; variability and RMSE
-   are scored alongside bias.
-4. Expose enough behavior across method settings for researchers to see when
-   under-handling or over-handling leakage becomes harmful.
+1. has low systematic error (bias) of the ATE estimate within each study;
+2. stays stable across replicate datasets of the same study (sd), so a lower
+   bias does not come from unstable estimates;
+3. has low overall error (rmse);
+4. clearly beats both reference strategies: adjusting for covariates only, and
+   adjusting for covariates plus all of the text.
+
+These must hold in the setting that matches the original study design, and in
+a setting where the amount and strength of treatment-related and
+confounder-related text varies across studies and samples are smaller.
 
 ---
 
@@ -101,61 +124,119 @@ After distillation, apply IPW with L2-regularized logistic regression:
 
 # Evaluation
 
-## Output Contract
+## How a method is run
 
-Evaluation is method-agnostic. A method run must write
-`scoring/method_outputs.json` containing:
+The evaluators call the method on disk once per experiment:
 
-- `metadata.true_ate`: the known simulation ground-truth effect.
-- `ates`: a mapping from result key to a list of causal-effect estimates, one
-  per simulation batch.
+```bash
+bash scripts/method.sh INPUT_DIR OUTPUT_JSON
+```
 
-`scripts/evaluate.sh` reads that artifact and writes `scoring/scores.json`.
-It does not import from `method/` or rerun the method.
+- `scripts/method.sh` is the only entry point. Point it at your own code.
+- The evaluator generates the batches itself, so the method never chooses
+  seeds, batch counts or sample sizes.
+- There is no time limit. Both experiments together must still fit in a
+  6-hour CPU job, and the reference takes about 8 minutes on 8 cores.
+
+### Input (`INPUT_DIR`)
+
+- `manifest.json`: `{"batches": ["<batch_id>", ...]}`. Batch ids are random
+  and say nothing about the study or the replicate.
+- `<batch_id>.npz`, one per batch, with these fields:
+
+| field | shape / type | meaning |
+|---|---|---|
+| `X` | (n, 3) float64 | observed covariates |
+| `T` | (n,) int8 | treatment (0/1) |
+| `Y` | (n,) float64 | outcome |
+| `tokens` | (total,) uint16 | all word ids, document by document, paragraph by paragraph |
+| `para_lengths` | (n, 20) int32 | number of words in each paragraph |
+| `exemplar_tokens` | (total_ex,) uint16 | word ids of 16 treatment-related example passages: 8 for treated, then 8 for untreated |
+| `exemplar_lengths` | (16,) int32 | length of each example passage |
+| `vocab_size` | scalar | size of the word-id vocabulary |
+
+`data/synthetic_data.py` provides the helpers `load_input_dir`, `load_batch`
+and `paragraphs`. No confounder values, paragraph labels or true effects are
+ever written.
+
+### Output (`OUTPUT_JSON`)
+
+```json
+{"estimates": {"<batch_id>": {"ate": 1.23, "named": {"my_variant": 1.10}}}}
+```
+
+- `ate`: the ranked estimate. Every batch must have one.
+- `named` (optional): extra estimates, reported under `_estimators` and never
+  ranked. Names starting with `_` are ignored.
+- Other top-level keys are ignored.
+
+### Failure rule
+
+The run fails if any of these happen:
+
+- the method exits non-zero;
+- the output file is missing or unreadable;
+- any batch is missing;
+- any `ate` is non-numeric or non-finite.
+
+A failed run scores the worst value, 10.0, in every scored metric of every
+experiment. Before it starts, the evaluator deletes any existing score file
+and writes a provisional failure file, so a planted or stale file is never
+kept.
 
 ## Metrics
 
-The scored metrics compare each list of estimates against the known true
-effect:
+For each batch the evaluator computes the error e = `ate` − true effect,
+clipped to ±10. With 16 studies × 4 replicate batches per experiment:
 
-- **bias**: absolute difference between the mean estimate and the true effect.
+- **bias** = mean over studies of |mean over that study's replicates of e|.
+  This is the systematic error. Lower is better.
+- **sd** = sqrt(mean over studies of the within-study variance of e). This is
+  the instability across replicate datasets. Lower is better.
+- **rmse** = sqrt(mean over all batches of e²). This is the overall error.
   Lower is better.
-- **sd**: standard deviation of estimates across batches. Lower is better.
-- **rmse**: square root of squared bias plus variance. Lower is better.
 
-Bias is the primary benefit metric. SD and RMSE prevent methods from appearing
-better by trading bias for unstable estimates.
+Bias is the primary metric. sd and rmse stop a method from appearing to
+reduce bias by being erratic.
 
-## Experiments
+## Experiments and ranking
 
-The standard score file contains three comparable experiment groups:
+| experiment | weight | studies × replicates × units | what varies across studies |
+|---|---|---|---|
+| `simulation_main` | 0.6 | 16 × 4 × 2000 | effect size; confounding strength and direction |
+| `simulation_heterogeneous_leakage` | 0.4 | 16 × 4 × 1000 | the above, plus the amount and strength of treatment-related and confounder-related text |
 
-- `simulation_main`: headline comparison of no-text, full-text, and
-  leakage-handled text results.
-- `simulation_stringency_ablation`: checks that overly aggressive handling of
-  treatment-related text can become harmful.
-- `simulation_no_adjustment`: verifies that text is needed to reduce
-  unobserved-confounding bias and that leakage handling improves on full-text
-  adjustment in the reproduced setting.
+Ranking takes, for each experiment, the weight times the sum over metrics of
+coefficient × improvement. The coefficients are bias 1.0, sd 0.5, rmse 0.8.
+Each experiment ranks only the row `results.method`.
 
-Train/test evaluators split the same method-produced batch estimates by even
-and odd batch index. The split is lightweight and checks that improvements are
-not tied to only one visible subset of simulation seeds.
+Each experiment also reports these entries, none of them ranked:
 
-## Reusable Evaluation Command
+- `_baselines`: inverse-propensity estimates computed by the evaluator itself.
+  `no_text_ipw` adjusts for covariates only; `full_text_ipw` adjusts for
+  covariates plus the 256 most frequent terms (TF-IDF) of the whole document.
+- `_reference_points.oracle_confounder_ipw`: the same estimator given the true
+  hidden confounder. It is a floor no real method can use.
+- `_estimators`: your `named` estimates.
+- `_design`: the experiment's design.
+- `_method_seconds`: run time, for information only.
 
-After a method writes `scoring/method_outputs.json`, run:
-
-```bash
-bash scripts/evaluate.sh scoring/method_outputs.json scoring/scores.json
-```
-
-For visible and held-out slices, run:
+## Visible and hidden studies
 
 ```bash
-bash scripts/evaluate_train.sh scoring/method_outputs.json scoring/scores_train.json
-bash scripts/evaluate_test.sh scoring/method_outputs.json scoring/scores_test.json
+bash scripts/evaluate_train.sh   # visible studies -> scoring/scores_train.json
+bash scripts/evaluate.sh         # same, plus a copy at scoring/scores.json
+bash scripts/evaluate_test.sh    # hidden studies  -> scoring/scores_test.json
 ```
+
+- **Visible studies** use the public generator in `data/` and a public seed.
+  Use them for development.
+- **Hidden studies** (`eval/test/`) use a secret key and a separate copy of
+  the generator. Its text and parameter details differ from the public one.
+  Its secret material is removed from disk while the method runs.
+- All three scripts take no arguments and score whatever method is on disk.
+- `scripts/baseline.sh` scores the two baselines through the same interface
+  on the visible studies.
 
 ---
 
@@ -534,6 +615,45 @@ bash scripts/evaluate_test.sh scoring/method_outputs.json scoring/scores_test.js
 ### [2026-05-23 03:20] - core_claim_plus
 - Final verification confirmed the gym is ready: method-agnostic docs are clean, `eval/` is independent, scoring uses scientific metrics, and `python3 validate.py --compare` passes.
 - Added the tracked `data/downloads/.gitkeep` scaffold so the documented download directory exists on a fresh clone while downloaded contents remain ignored.
+
+</details>
+
+### Iteration 11: claude-opus-5-5 (hardener)
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 35m | **GPU**: 0.0h
+- **Jobs**: 5 total (5 completed, 0 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-05-23 01:12] - method_runs
+- Existing implementation runs all four paper distillers end-to-end on the scaled synthetic treatment-leakage benchmark.
+- A previous scaled stress run demonstrated core-claim-like behavior, but it used weak/L1 text propensity settings; the next submitted job checks the paper's simulation estimator family with L2 logistic regression and 256 TF-IDF features before restoring a higher milestone.
+
+### [2026-05-23 01:29] - core_claim
+- Job `9d7c26d9-f3d` completed under the paper-style simulation estimator settings: L2 logistic propensity model, 256 TF-IDF features, 3 batches x 800 instances.
+- Moderate passage distillation reduced absolute ATE bias from 0.8509 with full text to 0.6358, and low-stringency INLP reduced bias to 0.1976 in the sweep.
+- Aggressive stringency moved estimates back toward the no-adjustment confounding bias, preserving the paper's bias/stringency trade-off.
+
+### [2026-05-23 02:57] - core_claim_plus
+- Job `48a13b0d-27b` completed the stabilized 8-batch x 800-instance L2/256 scaled simulation and passed `validate.py --compare`.
+- The main result remained positive: full text bias was 0.8001, while moderate similarity/classifier passage distillation reduced bias to 0.5416 and moderate INLP reduced bias to 0.4188.
+- Additional stringency sweeps reproduced the constraint side of the claim: aggressive topic removal raised bias to 2.1150, and aggressive INLP returned to the no-adjustment regime.
+
+### [2026-05-23 03:18] - core_claim_plus
+- Final audit reran `python3 validate.py --compare`; scoring, train/test split checks, eval/method separation, and output-contract checks all passed.
+- Rechecked the paper extraction against the implementation: the four paper distillers and IPW estimator are implemented in `method/`, while `eval/` only scores raw ATE outputs.
+- The documented scale deviation remains the token-based synthetic text backend in place of GPT-2 sampling; the packaged benchmark still preserves the paper's treatment-leakage/confounder-retention trade-off and has a validated core-claim-plus compute result.
+
+### [2026-05-23 03:20] - core_claim_plus
+- Final verification confirmed the gym is ready: method-agnostic docs are clean, `eval/` is independent, scoring uses scientific metrics, and `python3 validate.py --compare` passes.
+- Added the tracked `data/downloads/.gitkeep` scaffold so the documented download directory exists on a fresh clone while downloaded contents remain ignored.
+
+### [2026-12-09] - core_claim_plus (iteration 11, hardening)
+- Rebuilt the gym around a hidden test that runs the method (`scripts/method.sh`) on secret simulated studies (16 studies x 4 replicates per experiment, per-study effect sizes) and recomputes bias/sd/rmse; failures score worst values.
+- Restored the paper's Algorithm 1 text design (topic mix U 0.2 / T 0.2 / general 0.6, keyword shift exp(4) on 8 keywords, 4 prompts per topic, K = 20) and re-implemented all four distillers with their stringency sweeps plus the paper's L2-logistic/TF-IDF-256 IPW estimator.
+- Job `dd1f7bce-dc9`: on hidden studies the reference (similarity distiller, b = 0.15) scores bias 0.608 / rmse 0.678 against full-text adjustment 1.393 / 1.611 and no-text 2.135 / 2.313 (paired R +0.997 +- 0.204 over no distillation); the similarity and classifier sweeps show the paper's lax/moderate/stringent U-shape; INLP lags; the topic finder lowers bias at moderate k with much higher SD.
+- Milestone unchanged: core_claim_plus (main claim + stringency trade-off + distiller profiles on the scaled synthetic simulation; the empirical IMF application is not reproduced).
 
 </details>
 

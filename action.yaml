@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 0
-test: false
+action: done
 milestone: core_claim_plus
-notes: "Rerun of hardened gym check after fixing evaluator disk usage (inputs now under workspace .eval_work/ instead of container /tmp): reference on visible + hidden studies, better/weaker variants and shortcuts through scripts/evaluate_test.sh, paired analysis"
+notes: "Hardening complete (job dd1f7bce-dc9). Hidden test runs scripts/method.sh on secret studies and scores bias/sd/rmse; failures get worst values. Reference hidden-test bias 0.608 (main) / 1.078 (heterogeneous). Better variants beat it by +0.32 to +0.40 (paired SE 0.05-0.11); no-distillation -1.00, constant -1.21, planted/NaN runs get worst values, reading the key fails. Unfixed: a correction fitted on the public simulator still pays +0.98; it is prohibited in CONSTRAINTS.md but enforced only by review. See HARDENING.md."
