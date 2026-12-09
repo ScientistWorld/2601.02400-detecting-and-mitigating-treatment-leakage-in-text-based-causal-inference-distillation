@@ -1,0 +1,80 @@
+{
+  "_meta": {
+    "split": "test",
+    "status": "ok",
+    "error_cap": 10.0,
+    "seconds": 46.9
+  },
+  "simulation_main": {
+    "results": {
+      "method": {
+        "bias": 0.4849,
+        "sd": 0.065,
+        "rmse": 0.5553
+      }
+    },
+    "_estimators": {},
+    "_baselines": {
+      "no_text_ipw": {
+        "bias": 2.1345,
+        "sd": 0.0776,
+        "rmse": 2.3129
+      },
+      "full_text_ipw": {
+        "bias": 1.393,
+        "sd": 0.1977,
+        "rmse": 1.6106
+      }
+    },
+    "_reference_points": {
+      "oracle_confounder_ipw": {
+        "bias": 0.0291,
+        "sd": 0.0622,
+        "rmse": 0.0715
+      }
+    },
+    "_design": {
+      "regime": "paper",
+      "n_studies": 16,
+      "replicates": 4,
+      "units": 2000
+    },
+    "_method_seconds": 20.6
+  },
+  "simulation_heterogeneous_leakage": {
+    "results": {
+      "method": {
+        "bias": 0.7539,
+        "sd": 0.1001,
+        "rmse": 0.9527
+      }
+    },
+    "_estimators": {},
+    "_baselines": {
+      "no_text_ipw": {
+        "bias": 2.3715,
+        "sd": 0.1061,
+        "rmse": 2.5482
+      },
+      "full_text_ipw": {
+        "bias": 1.1331,
+        "sd": 0.1958,
+        "rmse": 1.3717
+      }
+    },
+    "_reference_points": {
+      "oracle_confounder_ipw": {
+        "bias": 0.0331,
+        "sd": 0.081,
+        "rmse": 0.0923
+      }
+    },
+    "_design": {
+      "regime": "heterogeneous",
+      "n_studies": 16,
+      "replicates": 4,
+      "units": 1000
+    },
+    "_method_seconds": 12.8
+  }
+}
