@@ -1,3 +1,5 @@
+> **Superseded (iteration 11).** This report verified the pre-hardening design (method-written `scoring/method_outputs.json`, even/odd split, fixed true effect 1.0). See `HARDENING.md` for the current gym and its verification.
+
 # Verification Report
 
 ## Initial Assessment

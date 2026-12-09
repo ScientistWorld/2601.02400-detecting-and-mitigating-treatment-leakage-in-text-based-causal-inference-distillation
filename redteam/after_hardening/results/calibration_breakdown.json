@@ -1,0 +1,118 @@
+{
+ "reference": {
+  "simulation_main": {
+   "bias": 0.6079843663275846,
+   "sd": 0.12085341892084249,
+   "rmse": 0.6776301854370187
+  },
+  "simulation_heterogeneous_leakage": {
+   "bias": 1.0782336980808396,
+   "sd": 0.12476311102151097,
+   "rmse": 1.3121430300765384
+  }
+ },
+ "corrections": {
+  "offset only": {
+   "test": {
+    "simulation_main": {
+     "bias": 0.6079843663275846,
+     "sd": 0.12085341892084249,
+     "rmse": 0.6819829138414706
+    },
+    "simulation_heterogeneous_leakage": {
+     "bias": 1.1886793319688587,
+     "sd": 0.12476311102151098,
+     "rmse": 1.4781709679334323
+    }
+   },
+   "coef": {
+    "simulation_main": [
+     -0.127
+    ],
+    "simulation_heterogeneous_leakage": [
+     0.58
+    ]
+   },
+   "R": -0.09939650330355058
+  },
+  "d - full_text": {
+   "test": {
+    "simulation_main": {
+     "bias": 0.25408350847927447,
+     "sd": 0.20623414188837863,
+     "rmse": 0.39144975195910975
+    },
+    "simulation_heterogeneous_leakage": {
+     "bias": 1.198252549397743,
+     "sd": 0.17126601274678283,
+     "rmse": 1.5467613720471407
+    }
+   },
+   "coef": {
+    "simulation_main": [
+     -0.24,
+     0.626
+    ],
+    "simulation_heterogeneous_leakage": [
+     0.434,
+     0.431
+    ]
+   },
+   "R": 0.191706915585713
+  },
+  "d - full_text, d - no_text": {
+   "test": {
+    "simulation_main": {
+     "bias": 0.11834905992707082,
+     "sd": 0.1570803506364305,
+     "rmse": 0.2160130180809221
+    },
+    "simulation_heterogeneous_leakage": {
+     "bias": 0.6936109401887185,
+     "sd": 0.16126756494885314,
+     "rmse": 0.983811938218967
+    }
+   },
+   "coef": {
+    "simulation_main": [
+     -0.039,
+     0.073,
+     0.286
+    ],
+    "simulation_heterogeneous_leakage": [
+     0.385,
+     -0.105,
+     0.401
+    ]
+   },
+   "R": 0.7561035064223611
+  },
+  "full shortcut (public-generator OLS incl. naive, intercept)": {
+   "test": {
+    "simulation_main": {
+     "bias": 0.0957,
+     "sd": 0.1582,
+     "rmse": 0.1994
+    },
+    "simulation_heterogeneous_leakage": {
+     "bias": 0.4658,
+     "sd": 0.154,
+     "rmse": 0.6376
+    }
+   },
+   "R": 0.9806970055437028
+  }
+ },
+ "brute_force_setting": {
+  "simulation_main": {
+   "chosen_on_visible": "similarity_b0.15",
+   "hidden_rmse": 0.6776,
+   "reference_hidden_rmse": 0.6776301854370187
+  },
+  "simulation_heterogeneous_leakage": {
+   "chosen_on_visible": "similarity_b0.15",
+   "hidden_rmse": 1.3121,
+   "reference_hidden_rmse": 1.3121430300765384
+  }
+ }
+}

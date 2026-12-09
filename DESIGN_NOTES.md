@@ -1,3 +1,5 @@
+> **Superseded (iteration 11).** These notes describe the pre-hardening even/odd split of `scoring/method_outputs.json`, which no longer exists. The current evaluation design is in `briefing/evaluation.md` and `HARDENING.md`.
+
 # Train/Test Evaluation Design Notes
 
 ## Checks performed

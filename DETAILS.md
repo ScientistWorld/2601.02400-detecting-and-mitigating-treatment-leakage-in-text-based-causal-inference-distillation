@@ -1,3 +1,5 @@
+> **Note (iteration 11).** The Problem Definition and Evaluation sections below are an archive of earlier iterations. The current problem, interface and scoring are in `briefing/problem.md`, `briefing/evaluation.md`, `scoring/` and `HARDENING.md`.
+
 # Overview
 
 - **Paper ID:** 2601.02400

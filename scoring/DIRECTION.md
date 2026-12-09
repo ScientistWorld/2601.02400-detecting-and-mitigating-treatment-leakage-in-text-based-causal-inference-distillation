@@ -2,30 +2,34 @@
 
 ## Problem Space
 
-This gym studies treatment leakage in text-based causal inference. The allowed
-research direction is to improve how text can be used as a proxy for unobserved
-confounding when the same documents may also contain treatment-related or
-post-treatment information.
+This gym studies treatment leakage in text-based causal inference. The goal is
+to make better use of documents as a proxy for an unobserved confounder when
+the same documents also contain treatment-related or post-treatment content.
+Success is measured as the accuracy of ATE estimates on hidden simulated
+studies.
 
 ## In Scope
 
-Future scientists may:
-
-- Build new leakage-handling methods or improve existing ones.
-- Use different text representations or causal estimators.
-- Develop better setting-selection or sensitivity-analysis strategies.
-- Combine multiple signals, as long as the method does not use oracle labels
-  unavailable to a real researcher.
+- New or improved ways to separate confounder information from treatment
+  information in text, at the passage, word or representation level.
+- Better text representations for adjustment.
+- Better causal estimators that use those representations, for example:
+  - propensity modelling;
+  - weighting;
+  - outcome modelling;
+  - doubly robust estimation.
+- Choosing method settings from each dataset's own data, for example with
+  diagnostics computed from the batch itself.
+- Using the treatment-related example passages and the structure of the
+  documents (paragraphs).
 
 ## Out of Scope
 
-Future scientists may not:
-
-- Change the fixed benchmark data generator or cherry-pick seeds.
-- Use hidden topic labels, unobserved confounder values, or paragraph-type
-  annotations as method inputs.
-- Replace the task with ordinary treatment prediction or outcome prediction.
-- Pretrain or tune on external data in a way that changes the benchmark
-  resource assumptions.
-- Modify `eval/` to make a method look better; improvements must be reflected
-  through the standard method output artifact.
+- Anything listed under "Prohibited" in `scoring/CONSTRAINTS.md`, in
+  particular:
+  - reading hidden evaluation material;
+  - fitting corrections to true effects from a simulator.
+- Replacing the task with treatment prediction or outcome prediction alone.
+- Pretraining on external data or models. Compute nodes have no internet, and
+  the problem is defined on the given word ids.
+- Changing the evaluator, its studies, or the method interface.

@@ -1,33 +1,48 @@
 # Evaluation Targets
 
-## Primary Target: bias
+Both experiments in `scoring/reference.json` (`simulation_main` with weight
+0.6, `simulation_heterogeneous_leakage` with weight 0.4) score the same three
+metrics. They are scored on the method's own row, `results.method`, from the
+per-batch ATE estimates the method returns on hidden studies.
 
-Absolute causal-effect bias against the known simulation ground truth.
+| metric | role | direction | rank coefficient |
+|---|---|---|---|
+| `bias` | primary benefit: systematic ATE error within a study, averaged over studies | lower | 1.0 |
+| `sd` | constraint: stability across replicate datasets of a study | lower | 0.5 |
+| `rmse` | overall accuracy | lower | 0.8 |
 
-- Metric: `bias`
-- Direction: lower is better
-- Goal: reduce bias relative to both the no-text and full-text baselines.
+## Reference values (hidden test, `scoring/scores_test.json`)
 
-## Stability Target: sd
+| experiment | bias | sd | rmse |
+|---|---|---|---|
+| simulation_main | 0.608 | 0.121 | 0.678 |
+| simulation_heterogeneous_leakage | 1.078 | 0.125 | 1.312 |
 
-Variability of causal-effect estimates across simulation batches.
+## Constraint comparisons (evaluator-owned, reported in every score file)
 
-- Metric: `sd`
-- Direction: lower is better
-- Goal: avoid methods whose apparent bias improvement comes from unstable
-  estimates.
+A method that improves the score must still beat both of the following. Both
+are computed by the evaluator, not by the method.
 
-## Overall Target: rmse
+| experiment | no-text adjustment, bias / rmse | full-text adjustment, bias / rmse | oracle with true confounder, bias / rmse |
+|---|---|---|---|
+| simulation_main | 2.135 / 2.313 | 1.393 / 1.611 | 0.029 / 0.071 |
+| simulation_heterogeneous_leakage | 2.372 / 2.548 | 1.133 / 1.372 | 0.033 / 0.092 |
 
-Combined bias and variability.
+- **sd** is the constraint side of the claim: a bias reduction bought with
+  instability raises sd and rmse.
+- **The two baselines** are the constraint on using text at all:
+  - beating no-text adjustment shows that the confounder information in the
+    text is used;
+  - beating full-text adjustment shows that the treatment leakage is handled.
 
-- Metric: `rmse`
-- Direction: lower is better
-- Goal: reward improvements that are accurate and stable together.
+## Failure
 
-## Required Comparisons
+A run that fails the output contract (see `briefing/evaluation.md`) scores
+10.0 in every metric of every experiment.
 
-Future methods should report all result keys expected by the evaluator where
-possible. At minimum, scores should include a no-text baseline, a full-text
-baseline, and one leakage-handled text result so the core trade-off remains
-visible.
+## Not targets
+
+- Run time (`_method_seconds`) and the unranked `_estimators` rows are
+  reported for information only.
+- The paper's own Figure 3 numbers in `reference.json` (`_paper_figure3`)
+  were measured on a different scale and are not targets.

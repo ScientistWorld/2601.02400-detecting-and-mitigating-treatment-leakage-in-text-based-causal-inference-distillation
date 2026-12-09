@@ -11,8 +11,12 @@ Text-based causal inference uses unstructured text documents as proxies for unob
 
 ## Key Results
 
-- Moderate distillation (removing ~40-60% of treatment-predictive content) produces ATE estimates closest to the true value, with near-zero bias in simulations
+- Moderate distillation produces ATE estimates closer to the true value than lax or stringent distillation (the paper's Figure 3); the moderate topic finder reaches near-zero bias in the paper's simulation
 - Topic-based distillation reduces bias most effectively but has higher variance (SD ~2.2) compared to passage-level methods (SD ~0.5)
 - Passage-level distillers (similarity and classifier) achieve similar bias reduction with lower variance
 - INLP (iterative nullspace projection) lags behind other methods in bias reduction
 - The bias-variance trade-off is consistent: too little distillation leaves leakage, too much removes confounder information
+
+## This gym
+
+Synthetic reproduction of the paper's simulation (Algorithm 1, Section 5.1) with a Zipfian unigram language model in place of GPT-2. A hidden test runs the method on secret simulated studies and scores ATE bias, sd and rmse; see `briefing/evaluation.md` and `HARDENING.md`.

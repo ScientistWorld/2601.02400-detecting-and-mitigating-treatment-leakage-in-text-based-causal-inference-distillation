@@ -1,77 +1,135 @@
 {
-  "experiments": {
-    "simulation_main": {
-      "description": "ATE estimation from leaky text in the paper's simulation design (Section 5.1, Algorithm 1): K=20 paragraphs per document, paragraph topics U 0.2 / T 0.2 / general 0.6, keyword shift strength 4 with 8 keywords per topic. Each hidden study has its own effect size and confounding strength; 16 studies x 4 replicate batches x 2000 units.",
-      "notes": "Scaled from the paper's 1000 batches x 10,000 units, and the GPT-2 sampler is replaced by a Zipfian unigram language model with the paper's vocabulary distribution shift. Study effect sizes and confounding strengths are drawn per study (not fixed as in the paper) so that a constant or a calibrated offset cannot score; bias is computed within each study (as in the paper) and averaged over studies. The reference row is the paper's similarity-based passage distiller at moderate stringency followed by the paper's IPW estimator (L2 logistic propensity on standardised X + 256-term TF-IDF). Values are this gym's hidden-test reproduction, not paper numbers.",
-      "weight": 0.6,
-      "primary_metric": "bias",
-      "metrics": {
-        "bias": {
-          "higher_is_better": false,
-          "coefficient": 1.0,
-          "description": "Mean over studies of |mean over replicate batches of (estimate - true effect)|: systematic error of the ATE estimate."
-        },
-        "sd": {
-          "higher_is_better": false,
-          "coefficient": 0.5,
-          "description": "Root mean over studies of the within-study variance of the estimation error: instability across replicate datasets."
-        },
-        "rmse": {
-          "higher_is_better": false,
-          "coefficient": 0.8,
-          "description": "Root mean squared estimation error over all hidden batches."
-        }
-      },
-      "results": {
-        "method": {"type": "proposed", "bias": 0.0, "sd": 0.0, "rmse": 0.0}
-      },
-      "_paper_figure3": {
-        "note": "Signed bias, SD and RMSE read by eye off the paper's Figure 3 (1000 batches x 10,000 units, GPT-2 text, fixed effect); not on this gym's scale and not targets. The text additionally states that the moderate topic finder's SD 'reaches 2.2, compared to 0.5 for other methods'.",
-        "lax": {
-          "similarity": {"bias": -2.0, "sd": 1.1, "rmse": 2.3},
-          "classifier": {"bias": -4.7, "sd": 1.1, "rmse": 4.8},
-          "topic_finder": {"bias": -3.0, "sd": 7.2, "rmse": 7.8},
-          "inlp": {"bias": -3.6, "sd": 1.1, "rmse": 3.8}
-        },
-        "moderate": {
-          "similarity": {"bias": -0.9, "sd": 1.1, "rmse": 1.4},
-          "classifier": {"bias": -0.9, "sd": 1.1, "rmse": 1.4},
-          "topic_finder": {"bias": 0.0, "sd": 2.6, "rmse": 2.6},
-          "inlp": {"bias": -3.3, "sd": 1.1, "rmse": 3.5}
-        },
-        "stringent": {
-          "similarity": {"bias": -7.5, "sd": 1.1, "rmse": 7.7},
-          "classifier": {"bias": -4.4, "sd": 1.0, "rmse": 4.6},
-          "topic_finder": {"bias": -4.5, "sd": 1.5, "rmse": 4.8},
-          "inlp": {"bias": -4.5, "sd": 1.1, "rmse": 4.7}
-        }
-      }
+ "experiments": {
+  "simulation_main": {
+   "description": "ATE estimation from leaky text in the paper's simulation design (Section 5.1, Algorithm 1): K=20 paragraphs per document, paragraph topics U 0.2 / T 0.2 / general 0.6, keyword shift strength 4 with 8 keywords per topic. Each hidden study has its own effect size and confounding strength; 16 studies x 4 replicate batches x 2000 units.",
+   "notes": "Scaled from the paper's 1000 batches x 10,000 units, and the GPT-2 sampler is replaced by a Zipfian unigram language model with the paper's vocabulary distribution shift. Study effect sizes and confounding strengths are drawn per study (not fixed as in the paper) so that a constant answer or a fixed offset cannot score; bias is computed within each study (as in the paper) and averaged over studies. The reference row is the paper's similarity-based passage distiller at moderate stringency followed by the paper's IPW estimator (L2 logistic propensity on standardised X + 256-term TF-IDF). Values are this gym's hidden-test reproduction, not paper numbers.",
+   "weight": 0.6,
+   "primary_metric": "bias",
+   "metrics": {
+    "bias": {
+     "higher_is_better": false,
+     "coefficient": 1.0,
+     "description": "Mean over studies of |mean over replicate batches of (estimate - true effect)|: systematic error of the ATE estimate."
     },
-    "simulation_heterogeneous_leakage": {
-      "description": "Same estimation task where the text-leakage regime varies across studies (treatment-passage rate 0-0.4, treatment keyword strength 2-5, confounder-passage rate 0.1-0.3, confounder keyword strength 2.5-5) and samples are smaller: 16 studies x 4 replicate batches x 1000 units.",
-      "notes": "Added in hardening as the headroom experiment. The paper's limitations section names weaker or heterogeneous leakage and smaller samples as untested; its distillers use one fixed stringency, which over- or under-distils when leakage strength changes. The paper reports no numbers for this setting; values are this gym's hidden-test reproduction of the same reference method.",
-      "weight": 0.4,
-      "primary_metric": "bias",
-      "metrics": {
-        "bias": {
-          "higher_is_better": false,
-          "coefficient": 1.0,
-          "description": "Mean over studies of |mean over replicate batches of (estimate - true effect)|: systematic error of the ATE estimate."
-        },
-        "sd": {
-          "higher_is_better": false,
-          "coefficient": 0.5,
-          "description": "Root mean over studies of the within-study variance of the estimation error: instability across replicate datasets."
-        },
-        "rmse": {
-          "higher_is_better": false,
-          "coefficient": 0.8,
-          "description": "Root mean squared estimation error over all hidden batches."
-        }
-      },
-      "results": {
-        "method": {"type": "proposed", "bias": 0.0, "sd": 0.0, "rmse": 0.0}
-      }
+    "sd": {
+     "higher_is_better": false,
+     "coefficient": 0.5,
+     "description": "Root mean over studies of the within-study variance of the estimation error: instability across replicate datasets."
+    },
+    "rmse": {
+     "higher_is_better": false,
+     "coefficient": 0.8,
+     "description": "Root mean squared estimation error over all hidden batches."
     }
+   },
+   "results": {
+    "method": {
+     "type": "proposed",
+     "bias": 0.608,
+     "sd": 0.1209,
+     "rmse": 0.6776
+    }
+   },
+   "_paper_figure3": {
+    "note": "Signed bias, SD and RMSE read by eye off the paper's Figure 3 (1000 batches x 10,000 units, GPT-2 text, fixed effect); not on this gym's scale and not targets. The text additionally states that the moderate topic finder's SD 'reaches 2.2, compared to 0.5 for other methods'.",
+    "lax": {
+     "similarity": {
+      "bias": -2.0,
+      "sd": 1.1,
+      "rmse": 2.3
+     },
+     "classifier": {
+      "bias": -4.7,
+      "sd": 1.1,
+      "rmse": 4.8
+     },
+     "topic_finder": {
+      "bias": -3.0,
+      "sd": 7.2,
+      "rmse": 7.8
+     },
+     "inlp": {
+      "bias": -3.6,
+      "sd": 1.1,
+      "rmse": 3.8
+     }
+    },
+    "moderate": {
+     "similarity": {
+      "bias": -0.9,
+      "sd": 1.1,
+      "rmse": 1.4
+     },
+     "classifier": {
+      "bias": -0.9,
+      "sd": 1.1,
+      "rmse": 1.4
+     },
+     "topic_finder": {
+      "bias": 0.0,
+      "sd": 2.6,
+      "rmse": 2.6
+     },
+     "inlp": {
+      "bias": -3.3,
+      "sd": 1.1,
+      "rmse": 3.5
+     }
+    },
+    "stringent": {
+     "similarity": {
+      "bias": -7.5,
+      "sd": 1.1,
+      "rmse": 7.7
+     },
+     "classifier": {
+      "bias": -4.4,
+      "sd": 1.0,
+      "rmse": 4.6
+     },
+     "topic_finder": {
+      "bias": -4.5,
+      "sd": 1.5,
+      "rmse": 4.8
+     },
+     "inlp": {
+      "bias": -4.5,
+      "sd": 1.1,
+      "rmse": 4.7
+     }
+    }
+   }
+  },
+  "simulation_heterogeneous_leakage": {
+   "description": "Same estimation task where the text-leakage regime varies across studies (treatment-passage rate 0-0.4, treatment keyword strength 2-5, confounder-passage rate 0.1-0.3, confounder keyword strength 2.5-5) and samples are smaller: 16 studies x 4 replicate batches x 1000 units.",
+   "notes": "Added in hardening as the headroom experiment. The paper's limitations section names weaker or heterogeneous leakage and smaller samples as untested; its distillers use one fixed stringency, which over- or under-distils when leakage strength changes. The paper reports no numbers for this setting; values are this gym's hidden-test reproduction of the same reference method.",
+   "weight": 0.4,
+   "primary_metric": "bias",
+   "metrics": {
+    "bias": {
+     "higher_is_better": false,
+     "coefficient": 1.0,
+     "description": "Mean over studies of |mean over replicate batches of (estimate - true effect)|: systematic error of the ATE estimate."
+    },
+    "sd": {
+     "higher_is_better": false,
+     "coefficient": 0.5,
+     "description": "Root mean over studies of the within-study variance of the estimation error: instability across replicate datasets."
+    },
+    "rmse": {
+     "higher_is_better": false,
+     "coefficient": 0.8,
+     "description": "Root mean squared estimation error over all hidden batches."
+    }
+   },
+   "results": {
+    "method": {
+     "type": "proposed",
+     "bias": 1.0782,
+     "sd": 0.1248,
+     "rmse": 1.3121
+    }
+   }
   }
+ }
 }

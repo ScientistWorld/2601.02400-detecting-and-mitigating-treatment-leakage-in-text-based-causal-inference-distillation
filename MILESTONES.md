@@ -26,3 +26,9 @@
 ### [2026-05-23 03:20] - core_claim_plus
 - Final verification confirmed the gym is ready: method-agnostic docs are clean, `eval/` is independent, scoring uses scientific metrics, and `python3 validate.py --compare` passes.
 - Added the tracked `data/downloads/.gitkeep` scaffold so the documented download directory exists on a fresh clone while downloaded contents remain ignored.
+
+### [2026-12-09] - core_claim_plus (iteration 11, hardening)
+- Rebuilt the gym around a hidden test that runs the method (`scripts/method.sh`) on secret simulated studies (16 studies x 4 replicates per experiment, per-study effect sizes) and recomputes bias/sd/rmse; failures score worst values.
+- Restored the paper's Algorithm 1 text design (topic mix U 0.2 / T 0.2 / general 0.6, keyword shift exp(4) on 8 keywords, 4 prompts per topic, K = 20) and re-implemented all four distillers with their stringency sweeps plus the paper's L2-logistic/TF-IDF-256 IPW estimator.
+- Job `dd1f7bce-dc9`: on hidden studies the reference (similarity distiller, b = 0.15) scores bias 0.608 / rmse 0.678 against full-text adjustment 1.393 / 1.611 and no-text 2.135 / 2.313 (paired R +0.997 +- 0.204 over no distillation); the similarity and classifier sweeps show the paper's lax/moderate/stringent U-shape; INLP lags; the topic finder lowers bias at moderate k with much higher SD.
+- Milestone unchanged: core_claim_plus (main claim + stringency trade-off + distiller profiles on the scaled synthetic simulation; the empirical IMF application is not reproduced).

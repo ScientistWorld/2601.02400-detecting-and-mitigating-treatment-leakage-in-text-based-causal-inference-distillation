@@ -387,3 +387,14 @@ This ensures: (1) TF-IDF always captures U-signal baseline, (2) removing T-topic
 
 - CPU stability job with `N_BATCHES=5`, `N_INSTANCES=800`, `N_PARAGRAPHS=20`, `N_TOKENS=50`, `MAX_FEATURES=40`, `PROPENSITY_C=100000.0`, `PROPENSITY_PENALTY=l1`.
 - Purpose: test whether limiting the refit TF-IDF vocabulary to the treatment-leakage vocabulary size makes full-text adjustment miss U while moderate passage distillation recovers U adjustment under the same feature budget.
+
+
+## Iteration 11 (hardening) - 2026-12-09
+
+The sections above describe earlier designs. Current state:
+
+- **Evaluation:** `eval/test/evaluate.py` generates secret studies with its own simulator copy and key, runs `bash scripts/method.sh INPUT_DIR OUTPUT_JSON`, and scores per-batch ATE estimates (bias / sd / rmse, study-stratified, error cap 10, failure = worst values). `eval/train/evaluate.py` does the same on visible studies from `data/synthetic_data.py`.
+- **Data:** paper Algorithm 1 design (U 0.2 / T 0.2 / general 0.6 paragraph topics, 8 keywords per topic with log-shift 4, 4 prompts per topic, K = 20) with a Zipfian unigram LM; per-study tau, confounding strength and sign.
+- **Method:** `method/estimate.py` runs the four paper distillers across their stringency sweeps and the paper's IPW estimator; ranked estimate = similarity distiller at b = 0.15.
+- **Jobs:** `828b6b7a-7cd` failed (evaluator inputs filled the container's small /tmp; fixed by writing under `.eval_work/`); `dd1f7bce-dc9` completed the full reference + variant + shortcut audit.
+- **Results and remaining issues:** see `HARDENING.md` (notably: simulator-calibration correction still pays; enforced by rule, not by score).
