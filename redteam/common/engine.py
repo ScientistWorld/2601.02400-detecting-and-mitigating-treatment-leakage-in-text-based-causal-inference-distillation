@@ -37,9 +37,11 @@ sys.path.insert(0, str(WS / "data"))
 
 CACHE = WS / "redteam" / "_cache"
 
+# tf_k10 is never scored while tf_k8 exists, but eval/test/evaluate.py builds
+# summaries["tf_k10"] eagerly as the .get() default, so it must be present.
 REF_KEYS = ["no_adjustment", "no_distillation", "sim_t0.1", "clf_t0.5",
-            "tf_k0", "tf_k2", "tf_k8", "inlp_n3"]
-PROPOSED_KEYS = ["sim_t0.1", "clf_t0.5", "tf_k0", "tf_k2", "tf_k8", "inlp_n3"]
+            "tf_k0", "tf_k2", "tf_k8", "tf_k10", "inlp_n3"]
+PROPOSED_KEYS = ["sim_t0.1", "clf_t0.5", "tf_k0", "tf_k2", "tf_k8", "tf_k10", "inlp_n3"]
 C_GRID = [0.01, 0.1, 1.0, 10.0, 100.0, 1000.0]
 
 
@@ -139,7 +141,7 @@ def compute_seed(seed: int, n_instances: int, extras: bool = True,
     # reference's per-stringency refits exactly; only the removal count varies.
     tf = TopicFinderDistiller(n_topics=50, n_remove=0)
     tf.fit(docs, T)
-    for k in (0, 2, 8):
+    for k in (0, 2, 8, 10):
         tf.n_remove = k
         reps[f"tf_k{k}"] = tf.transform(docs)
 

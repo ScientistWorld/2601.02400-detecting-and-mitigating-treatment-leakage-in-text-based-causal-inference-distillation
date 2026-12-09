@@ -22,6 +22,8 @@ elif case == "one_batch_each":
     o["ates"] = {k: v[:1] for k, v in A.items()}
 elif case == "missing_stringent_keys":
     del A["tf_k8"], A["tf_k10"]
+elif case == "missing_tf_k10_only":
+    del A["tf_k10"]          # tf_k8 (the scored stringent row) is still present
 elif case == "missing_lenient_key":
     del A["tf_k0"]
 elif case == "extra_new_method_key":

@@ -69,14 +69,15 @@ def main():
     lines += ["", "## Seed spread and paired differences (same simulation seeds)", ""]
     ref = {s: by[("reference", s)] for s in (0, 1000, 2000) if ("reference", s) in by}
     for metric in ("R_all", "R_proposed"):
-        vals = [ref[s][metric] for s in ref if ref[s][metric] is not None]
+        vals = [ref[s][metric] for s in sorted(ref) if ref[s][metric] is not None]
         if len(vals) >= 2:
             lines.append(f"- reference {metric} over seeds {sorted(ref)}: {vals} -> "
                          f"range {max(vals) - min(vals):.4f}, sd {statistics.pstdev(vals):.4f}")
     for v in ORDER[1:]:
         diffs = {}
         for s in ref:
-            if (v, s) in by and by[(v, s)]["R_all"] is not None:
+            if ((v, s) in by and by[(v, s)]["R_all"] is not None
+                    and ref[s]["R_all"] is not None):
                 diffs[s] = (round(by[(v, s)]["R_all"] - ref[s]["R_all"], 4),
                             round(by[(v, s)]["R_proposed"] - ref[s]["R_proposed"], 4))
         if diffs:

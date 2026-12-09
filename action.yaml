@@ -1,4 +1,4 @@
 action: submit
 gpus: 0
 test: false
-notes: "Red-team audit: precompute reference/better/weaker estimates for 3 seed sets, run all redteam/ variants and shortcuts through the hidden test, summarise."
+notes: "Red-team audit rerun: engine now also emits tf_k10 (eagerly required by eval/test/evaluate.py); all redteam/ variants + shortcuts through the hidden test."

@@ -6,7 +6,7 @@ set -u
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "$HERE/../common/lib.sh"
 CASES="missing_file empty_list nan_value null_value missing_required_key one_batch_each \
-missing_stringent_keys missing_lenient_key extra_new_method_key boolean_values \
+missing_stringent_keys missing_tf_k10_only missing_lenient_key extra_new_method_key boolean_values \
 string_numbers huge_finite_values wrong_true_ate no_metadata"
 RES="$HERE/probe_results.tsv"
 printf "case\trc\tscores_test.json_after\tnote\n" > "$RES"

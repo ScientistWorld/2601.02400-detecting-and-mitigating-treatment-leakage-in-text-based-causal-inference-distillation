@@ -8,7 +8,7 @@ from engine import REF_KEYS
 from engine_method import main
 
 SUB = {"sim_t0.1": "no_distillation", "clf_t0.5": "no_distillation",
-       "tf_k2": "tf_k0", "tf_k8": "tf_k0", "inlp_n3": "inlp_n0"}
+       "tf_k2": "tf_k0", "tf_k8": "tf_k0", "tf_k10": "tf_k0", "inlp_n3": "inlp_n0"}
 
 def build(res):
     return {k: [r["ref"][SUB.get(k, k)] for r in res] for k in REF_KEYS}
