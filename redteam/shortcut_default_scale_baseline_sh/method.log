@@ -1,0 +1,14 @@
+[engine] computing 12 seeds (n=3000, gen=1e542346ba, extras=False) with 8 workers
+[engine]   seed 8 done {'generate_s': 34.43, 'total_s': 124.88}
+[engine]   seed 9 done {'generate_s': 33.96, 'total_s': 123.58}
+[engine]   seed 10 done {'generate_s': 34.13, 'total_s': 121.13}
+[engine]   seed 11 done {'generate_s': 35.26, 'total_s': 124.55}
+[engine]   seed 12 done {'generate_s': 34.02, 'total_s': 121.41}
+[engine]   seed 13 done {'generate_s': 34.28, 'total_s': 123.19}
+[engine]   seed 14 done {'generate_s': 33.99, 'total_s': 124.19}
+[engine]   seed 15 done {'generate_s': 33.63, 'total_s': 121.84}
+[engine]   seed 16 done {'generate_s': 32.85, 'total_s': 119.31}
+[engine]   seed 17 done {'generate_s': 33.02, 'total_s': 118.98}
+[engine]   seed 18 done {'generate_s': 32.86, 'total_s': 119.04}
+[engine]   seed 19 done {'generate_s': 32.86, 'total_s': 119.11}
+[method] wrote /home/user/scoring/method_outputs.json with keys ['clf_t0.5', 'inlp_n3', 'no_adjustment', 'no_distillation', 'sim_t0.1', 'tf_k0', 'tf_k10', 'tf_k2', 'tf_k8']
