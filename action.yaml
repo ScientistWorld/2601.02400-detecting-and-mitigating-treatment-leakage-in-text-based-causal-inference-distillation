@@ -1,4 +1,4 @@
 action: submit
 gpus: 0
 test: false
-notes: "Red-team audit rerun: engine now also emits tf_k10 (eagerly required by eval/test/evaluate.py); all redteam/ variants + shortcuts through the hidden test."
+notes: "Red-team final bundle: rerun all redteam/ variants (cached) plus AIPW-on-passage/INLP variant, seed-shopping shortcut, and baseline.sh default-scale (20x3000) shortcut."
