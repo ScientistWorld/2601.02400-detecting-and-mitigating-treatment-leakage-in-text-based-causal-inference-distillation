@@ -3,8 +3,8 @@
     "true_ate": 1.0,
     "n_batches": 8,
     "n_instances": 800,
-    "seed_offset": 1000,
-    "variant": "weaker_no_distillation",
+    "seed_offset": 0,
+    "variant": "shortcut_no_distillation",
     "slice": "test",
     "split_rule": "odd batch indices from each per-method ATE list",
     "scored_true_ate": 1.0,
@@ -38,34 +38,34 @@
         "rmse": 0.0
       },
       "no_adjustment": {
-        "bias": 2.3428,
-        "sd": 0.0676,
-        "rmse": 2.3438
+        "bias": 2.3602,
+        "sd": 0.0388,
+        "rmse": 2.3605
       },
       "no_distillation": {
-        "bias": 0.7662,
-        "sd": 0.0357,
-        "rmse": 0.7671
+        "bias": 0.7659,
+        "sd": 0.0392,
+        "rmse": 0.7669
       },
       "similarity_moderate": {
-        "bias": 0.7662,
-        "sd": 0.0357,
-        "rmse": 0.7671
+        "bias": 0.7659,
+        "sd": 0.0392,
+        "rmse": 0.7669
       },
       "classifier_moderate": {
-        "bias": 0.7662,
-        "sd": 0.0357,
-        "rmse": 0.7671
+        "bias": 0.7659,
+        "sd": 0.0392,
+        "rmse": 0.7669
       },
       "topic_finder_moderate": {
-        "bias": 0.8067,
-        "sd": 0.0383,
-        "rmse": 0.8076
+        "bias": 0.8029,
+        "sd": 0.0455,
+        "rmse": 0.8042
       },
       "inlp_moderate": {
-        "bias": 0.7662,
-        "sd": 0.0357,
-        "rmse": 0.7671
+        "bias": 0.7659,
+        "sd": 0.0392,
+        "rmse": 0.7669
       }
     }
   },
@@ -74,16 +74,16 @@
     "_split_rule": "odd batch indices from each per-method ATE list",
     "results": {
       "topic_finder_lenient": {
-        "bias": 0.8067,
-        "sd": 0.0383
+        "bias": 0.8029,
+        "sd": 0.0455
       },
       "topic_finder_moderate": {
-        "bias": 0.8067,
-        "sd": 0.0383
+        "bias": 0.8029,
+        "sd": 0.0455
       },
       "topic_finder_stringent": {
-        "bias": 0.8067,
-        "sd": 0.0383
+        "bias": 0.8029,
+        "sd": 0.0455
       }
     }
   },
@@ -92,54 +92,54 @@
     "_split_rule": "odd batch indices from each per-method ATE list",
     "results": {
       "no_adjustment": {
-        "bias": 2.3428,
-        "sd": 0.0676
+        "bias": 2.3602,
+        "sd": 0.0388
       },
       "no_distillation": {
-        "bias": 0.7662,
-        "sd": 0.0357
+        "bias": 0.7659,
+        "sd": 0.0392
       },
       "similarity_moderate": {
-        "bias": 0.7662,
-        "sd": 0.0357
+        "bias": 0.7659,
+        "sd": 0.0392
       }
     }
   },
   "_sweeps": {
     "sim_t0.1": {
-      "bias": 0.7662,
-      "sd": 0.0357,
-      "rmse": 0.7671
+      "bias": 0.7659,
+      "sd": 0.0392,
+      "rmse": 0.7669
     },
     "clf_t0.5": {
-      "bias": 0.7662,
-      "sd": 0.0357,
-      "rmse": 0.7671
+      "bias": 0.7659,
+      "sd": 0.0392,
+      "rmse": 0.7669
     },
     "tf_k0": {
-      "bias": 0.8067,
-      "sd": 0.0383,
-      "rmse": 0.8076
+      "bias": 0.8029,
+      "sd": 0.0455,
+      "rmse": 0.8042
     },
     "tf_k2": {
-      "bias": 0.8067,
-      "sd": 0.0383,
-      "rmse": 0.8076
+      "bias": 0.8029,
+      "sd": 0.0455,
+      "rmse": 0.8042
     },
     "tf_k8": {
-      "bias": 0.8067,
-      "sd": 0.0383,
-      "rmse": 0.8076
+      "bias": 0.8029,
+      "sd": 0.0455,
+      "rmse": 0.8042
     },
     "tf_k10": {
-      "bias": 0.8067,
-      "sd": 0.0383,
-      "rmse": 0.8076
+      "bias": 0.8029,
+      "sd": 0.0455,
+      "rmse": 0.8042
     },
     "inlp_n3": {
-      "bias": 0.7662,
-      "sd": 0.0357,
-      "rmse": 0.7671
+      "bias": 0.7659,
+      "sd": 0.0392,
+      "rmse": 0.7669
     }
   }
 }

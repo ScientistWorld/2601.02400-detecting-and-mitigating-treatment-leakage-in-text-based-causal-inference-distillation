@@ -5,7 +5,7 @@ import statistics
 from pathlib import Path
 
 RT = Path(__file__).resolve().parents[1]
-ORDER = ["reference", "better_cv_propensity", "better_aipw", "better_aipw_passage_inlp", "weaker_no_distillation",
+ORDER = ["reference", "better_cv_propensity", "better_aipw", "better_aipw_passage_inlp", "shortcut_no_distillation",
          "weaker_over_distillation", "weaker_less_data_n200"]
 
 

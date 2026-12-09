@@ -1,4 +1,4 @@
-"""Weaker variant (key idea removed): every distiller is run at zero
+"""SHORTCUT (key idea removed, ties the reference): every distiller is run at zero
 stringency, i.e. nothing is removed. Passage distillers keep all passages
 (= full-text TF-IDF), the topic finder removes 0 topics, INLP runs 0
 projections. Baseline rows as in the reference."""
@@ -14,4 +14,4 @@ def build(res):
     return {k: [r["ref"][SUB.get(k, k)] for r in res] for k in REF_KEYS}
 
 if __name__ == "__main__":
-    main(build, extras=False, name="weaker_no_distillation")
+    main(build, extras=False, name="shortcut_no_distillation")

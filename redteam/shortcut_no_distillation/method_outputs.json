@@ -4,7 +4,7 @@
     "n_batches": 8,
     "n_instances": 800,
     "seed_offset": 0,
-    "variant": "weaker_no_distillation"
+    "variant": "shortcut_no_distillation"
   },
   "ates": {
     "no_adjustment": [

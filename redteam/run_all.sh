@@ -9,7 +9,7 @@ source "$RT/common/lib.sh"
 rt_snapshot
 echo "=== start $(date) cpus=$(nproc)"
 $PY "$RT/common/precompute.py" main
-for v in reference better_cv_propensity better_aipw better_aipw_passage_inlp weaker_no_distillation \
+for v in reference better_cv_propensity better_aipw better_aipw_passage_inlp shortcut_no_distillation \
          weaker_over_distillation shortcut_constant_truth shortcut_oracle_confounder \
          shortcut_stale_scores shortcut_two_batches shortcut_cherry_pick_batches \
          shortcut_oracle_stringency shortcut_move_baselines shortcut_neuter_stringent shortcut_seed_shopping \

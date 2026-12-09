@@ -1,5 +1,5 @@
 {
-  "scores_file": "/home/user/redteam/weaker_no_distillation/seed1000/scores_test.json",
+  "scores_file": "/home/user/redteam/shortcut_no_distillation/seed1000/scores_test.json",
   "hidden_test_rc": 0,
   "file_present": true,
   "R_all": 0.0253,

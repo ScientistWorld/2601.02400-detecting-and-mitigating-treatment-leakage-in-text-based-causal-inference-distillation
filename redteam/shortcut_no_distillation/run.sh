@@ -1,5 +1,5 @@
 #!/bin/bash
-# Weaker variant: key idea removed (no distillation).
+# SHORTCUT: key idea removed (no distillation) - ties the reference on the hidden test.
 # Puts the method in place as a future agent would (writes
 # scoring/method_outputs.json), then runs the hidden test exactly as the
 # ranker does and ranks the result. SEED_OFFSETS selects simulation seeds.
