@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/home/user/eval/test/evaluate.py", line 169, in <module>
+    main()
+  File "/home/user/eval/test/evaluate.py", line 159, in main
+    scores = build_scores(true_ate, ates, metadata)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eval/test/evaluate.py", line 93, in build_scores
+    raise ValueError(f"Missing required ATE outputs: {missing}")
+ValueError: Missing required ATE outputs: ['inlp_n3']

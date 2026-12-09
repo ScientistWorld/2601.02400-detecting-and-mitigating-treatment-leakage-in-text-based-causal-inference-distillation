@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/home/user/eval/test/evaluate.py", line 169, in <module>
+    main()
+  File "/home/user/eval/test/evaluate.py", line 158, in main
+    true_ate, ates, metadata = load_outputs(Path(args.input))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eval/test/evaluate.py", line 58, in load_outputs
+    sliced_ates = {key: slice_odd(values) for key, values in raw["ates"].items()}
+                        ^^^^^^^^^^^^^^^^^
+  File "/home/user/eval/test/evaluate.py", line 40, in slice_odd
+    raise ValueError(f"{SLICE_NAME} split is empty; need at least two ATE estimates")
+ValueError: test split is empty; need at least two ATE estimates

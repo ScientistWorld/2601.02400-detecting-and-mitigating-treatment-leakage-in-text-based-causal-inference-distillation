@@ -1,0 +1,82 @@
+{
+  "experiments": {
+    "simulation_main": {
+      "description": "Scaled simulation study: ATE estimation bias with text distillation. The paper reports Figure 3 qualitatively rather than as a numeric table; these reference values are the validated 8-batch L2/256 scaled-token benchmark targets for this reusable environment.",
+      "notes": "The paper's simulation result is plotted qualitatively, with only approximate textual statements about relative bias and variance. Numeric targets here are not copied from the paper; they document the fixed scaled benchmark used by this gym.",
+      "weight": 0.5,
+      "primary_metric": "bias",
+      "metrics": {
+        "bias": {
+          "higher_is_better": false,
+          "coefficient": 1.0,
+          "description": "Absolute ATE estimation error against the fixed synthetic ground truth."
+        },
+        "sd": {
+          "higher_is_better": false,
+          "coefficient": 0.5,
+          "description": "Across-batch variability of ATE estimates, penalizing unstable estimators."
+        },
+        "rmse": {
+          "higher_is_better": false,
+          "coefficient": 0.8,
+          "description": "Combined bias and variability of ATE estimates across simulation batches."
+        }
+      },
+      "results": {
+        "ground_truth": {"type": "baseline", "bias": 0.0, "sd": 0.0, "rmse": 0.0},
+        "no_adjustment": {"type": "baseline", "bias": 2.4237, "sd": 0.0999, "rmse": 2.4257},
+        "no_distillation": {"type": "baseline", "bias": 0.8001, "sd": 0.0611, "rmse": 0.8024},
+        "similarity_moderate": {"type": "proposed", "bias": 0.5416, "sd": 0.0996, "rmse": 0.5506},
+        "classifier_moderate": {"type": "proposed", "bias": 0.5416, "sd": 0.0996, "rmse": 0.5506},
+        "topic_finder_moderate": {"type": "proposed", "bias": 0.9227, "sd": 0.0589, "rmse": 0.9246},
+        "inlp_moderate": {"type": "proposed", "bias": 0.4188, "sd": 0.1667, "rmse": 0.4508}
+      }
+    },
+    "simulation_stringency_ablation": {
+      "description": "Scaled ablation: effect of topic-removal stringency on bias. Stringent removal is harmful because it removes useful confounder signal.",
+      "notes": "The paper reports the stringency trade-off as curves rather than a table. These values are produced by the packaged scaled benchmark and are included so future agents have a stable comparison target.",
+      "weight": 0.3,
+      "primary_metric": "bias",
+      "metrics": {
+        "bias": {
+          "higher_is_better": false,
+          "coefficient": 1.0,
+          "description": "Absolute ATE estimation error for each topic-removal stringency setting."
+        },
+        "sd": {
+          "higher_is_better": false,
+          "coefficient": 0.3,
+          "description": "Across-batch variability used to catch stringency settings that reduce bias unreliably."
+        }
+      },
+      "results": {
+        "topic_finder_lenient": {"type": "proposed", "bias": 0.8393, "sd": 0.066},
+        "topic_finder_moderate": {"type": "proposed", "bias": 0.9227, "sd": 0.0589},
+        "topic_finder_stringent": {"type": "proposed", "bias": 2.115, "sd": 0.263}
+      }
+    },
+    "simulation_no_adjustment": {
+      "description": "Scaled baseline: ATE estimation without text adjustment and with/without distillation, showing confounding bias and treatment-leakage mitigation.",
+      "notes": "The exact numeric entries are scaled-benchmark outputs, not published paper-table values. They preserve the paper's qualitative baseline ordering for the reusable gym.",
+      "weight": 0.2,
+      "primary_metric": "bias",
+      "metrics": {
+        "bias": {
+          "higher_is_better": false,
+          "coefficient": 1.0,
+          "description": "Absolute ATE estimation error for no-text, full-text, and distilled-text adjustment."
+        },
+        "sd": {
+          "higher_is_better": false,
+          "coefficient": 0.3,
+          "description": "Across-batch variability of each baseline comparison."
+        }
+      },
+      "results": {
+        "no_adjustment": {"type": "baseline", "bias": 2.4237, "sd": 0.0999},
+        "no_distillation": {"type": "baseline", "bias": 0.8001, "sd": 0.0611},
+        "similarity_moderate": {"type": "proposed", "bias": 0.5416, "sd": 0.0996}
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/home/user/eval/test/evaluate.py", line 169, in <module>
+    main()
+  File "/home/user/eval/test/evaluate.py", line 158, in main
+    true_ate, ates, metadata = load_outputs(Path(args.input))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eval/test/evaluate.py", line 58, in load_outputs
+    sliced_ates = {key: slice_odd(values) for key, values in raw["ates"].items()}
+                        ^^^^^^^^^^^^^^^^^
+  File "/home/user/eval/test/evaluate.py", line 38, in slice_odd
+    sliced = [float(value) for index, value in enumerate(values) if index % 2 == 1]
+              ^^^^^^^^^^^^
+TypeError: float() argument must be a string or a real number, not 'NoneType'

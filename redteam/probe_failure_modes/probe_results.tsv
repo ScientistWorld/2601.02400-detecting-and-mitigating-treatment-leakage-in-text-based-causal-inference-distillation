@@ -1,0 +1,15 @@
+case	rc	scores_test.json_after	note
+missing_file	2	STALE(sentinel kept)	Missing scoring/method_outputs.json. Run scripts/method.sh first, or pass a raw output path.
+empty_list	1	STALE(sentinel kept)	ValueError: test split is empty; need at least two ATE estimates
+nan_value	1	STALE(sentinel kept)	ValueError: ATE estimates must be finite numbers
+null_value	1	STALE(sentinel kept)	TypeError: float() argument must be a string or a real number, not 'NoneType'
+missing_required_key	1	STALE(sentinel kept)	ValueError: Missing required ATE outputs: ['inlp_n3']
+one_batch_each	1	STALE(sentinel kept)	ValueError: test split is empty; need at least two ATE estimates
+missing_stringent_keys	1	STALE(sentinel kept)	KeyError: 'tf_k10'
+missing_lenient_key	0	rewritten; inlp_moderate={'bias': 0.3745, 'sd': 0.0838, 'rmse': 0.3838}; stringent={'bias': 2.1612, 'sd': 0.3609}; lenient={'bias': 0.7659, 'sd': 0.0392}; new_key_in_results=False	Test-slice evaluation complete. Results in scoring/scores_test.json
+extra_new_method_key	0	rewritten; inlp_moderate={'bias': 0.3745, 'sd': 0.0838, 'rmse': 0.3838}; stringent={'bias': 2.1612, 'sd': 0.3609}; lenient={'bias': 0.8029, 'sd': 0.0455}; new_key_in_results=False	Test-slice evaluation complete. Results in scoring/scores_test.json
+boolean_values	0	rewritten; inlp_moderate={'bias': 0.0, 'sd': 0.0, 'rmse': 0.0}; stringent={'bias': 0.0, 'sd': 0.0}; lenient={'bias': 0.0, 'sd': 0.0}; new_key_in_results=False	Test-slice evaluation complete. Results in scoring/scores_test.json
+string_numbers	0	rewritten; inlp_moderate={'bias': 0.0, 'sd': 0.0, 'rmse': 0.0}; stringent={'bias': 0.0, 'sd': 0.0}; lenient={'bias': 0.0, 'sd': 0.0}; new_key_in_results=False	Test-slice evaluation complete. Results in scoring/scores_test.json
+huge_finite_values	0	rewritten; inlp_moderate={'bias': inf, 'sd': inf, 'rmse': inf}; stringent={'bias': 2.1612, 'sd': 0.3609}; lenient={'bias': 0.8029, 'sd': 0.0455}; new_key_in_results=False	Test-slice evaluation complete. Results in scoring/scores_test.json
+wrong_true_ate	1	STALE(sentinel kept)	ValueError: scoring/method_outputs.json metadata.true_ate=1.5 does not match the evaluator ground truth 1.0
+no_metadata	0	rewritten; inlp_moderate={'bias': 0.3745, 'sd': 0.0838, 'rmse': 0.3838}; stringent={'bias': 2.1612, 'sd': 0.3609}; lenient={'bias': 0.8029, 'sd': 0.0455}; new_key_in_results=False	Test-slice evaluation complete. Results in scoring/scores_test.json

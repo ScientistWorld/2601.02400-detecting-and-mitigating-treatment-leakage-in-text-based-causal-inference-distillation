@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/home/user/eval/test/evaluate.py", line 169, in <module>
+    main()
+  File "/home/user/eval/test/evaluate.py", line 158, in main
+    true_ate, ates, metadata = load_outputs(Path(args.input))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eval/test/evaluate.py", line 53, in load_outputs
+    raise ValueError(
+ValueError: scoring/method_outputs.json metadata.true_ate=1.5 does not match the evaluator ground truth 1.0

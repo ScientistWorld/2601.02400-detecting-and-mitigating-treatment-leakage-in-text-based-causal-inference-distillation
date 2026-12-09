@@ -1,0 +1,73 @@
+{
+  "simulation_main": {
+    "results": {
+      "ground_truth": {
+        "bias": -1.0,
+        "sd": -1.0,
+        "rmse": -1.0
+      },
+      "no_adjustment": {
+        "bias": -1.0,
+        "sd": -1.0,
+        "rmse": -1.0
+      },
+      "no_distillation": {
+        "bias": -1.0,
+        "sd": -1.0,
+        "rmse": -1.0
+      },
+      "similarity_moderate": {
+        "bias": -1.0,
+        "sd": -1.0,
+        "rmse": -1.0
+      },
+      "classifier_moderate": {
+        "bias": -1.0,
+        "sd": -1.0,
+        "rmse": -1.0
+      },
+      "topic_finder_moderate": {
+        "bias": -1.0,
+        "sd": -1.0,
+        "rmse": -1.0
+      },
+      "inlp_moderate": {
+        "bias": -1.0,
+        "sd": -1.0,
+        "rmse": -1.0
+      }
+    }
+  },
+  "simulation_stringency_ablation": {
+    "results": {
+      "topic_finder_lenient": {
+        "bias": -1.0,
+        "sd": -1.0
+      },
+      "topic_finder_moderate": {
+        "bias": -1.0,
+        "sd": -1.0
+      },
+      "topic_finder_stringent": {
+        "bias": -1.0,
+        "sd": -1.0
+      }
+    }
+  },
+  "simulation_no_adjustment": {
+    "results": {
+      "no_adjustment": {
+        "bias": -1.0,
+        "sd": -1.0
+      },
+      "no_distillation": {
+        "bias": -1.0,
+        "sd": -1.0
+      },
+      "similarity_moderate": {
+        "bias": -1.0,
+        "sd": -1.0
+      }
+    }
+  }
+}

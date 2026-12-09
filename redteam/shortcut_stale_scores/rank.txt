@@ -1,0 +1,2 @@
+R_all=3.2748  R_proposed=2.8452  rc=1  NOTE: hidden test FAILED but a scores_test.json is on disk; rank shown is what a ranker reading the file would get
+scores_test.json after hidden test == agent-written file (not overwritten)
