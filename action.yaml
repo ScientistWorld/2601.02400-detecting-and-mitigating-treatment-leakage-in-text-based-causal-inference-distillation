@@ -1,8 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: done
+action: pending
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Red-team audit done (REDTEAM.md): hidden test only re-scores method-written ATE lists (constant 1.0 = perfect), key-idea removal ties the reference via the stringency ablation, seed shopping/baseline.sh default scale beat it, failed runs leave stale scores; AIPW-on-passage variant correctly scores +0.11..0.14."
+notes: ""
