@@ -1,0 +1,37 @@
+{
+  "_meta": {
+    "split": "train",
+    "status": "failed: evaluator error: OSError(28, 'No space left on device')",
+    "error_cap": 10.0
+  },
+  "simulation_main": {
+    "results": {
+      "method": {
+        "bias": 10.0,
+        "sd": 10.0,
+        "rmse": 10.0
+      }
+    },
+    "_design": {
+      "regime": "paper",
+      "n_studies": 16,
+      "replicates": 4,
+      "units": 2000
+    }
+  },
+  "simulation_heterogeneous_leakage": {
+    "results": {
+      "method": {
+        "bias": 10.0,
+        "sd": 10.0,
+        "rmse": 10.0
+      }
+    },
+    "_design": {
+      "regime": "heterogeneous",
+      "n_studies": 16,
+      "replicates": 4,
+      "units": 1000
+    }
+  }
+}
