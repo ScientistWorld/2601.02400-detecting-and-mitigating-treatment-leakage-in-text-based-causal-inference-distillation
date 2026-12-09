@@ -220,3 +220,6 @@ python_wheels/
 *.bundle
 *.bundle.lock
 core.[0-9]*
+
+# Evaluator scratch (generated inputs, method predictions)
+.eval_work/

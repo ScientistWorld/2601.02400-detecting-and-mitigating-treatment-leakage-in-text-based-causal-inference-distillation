@@ -13,6 +13,7 @@
 set -u
 cd "$(dirname "$0")/.."
 export PYTHONUNBUFFERED=1
+export TMPDIR=$PWD/tmp/jobtmp; mkdir -p "$TMPDIR"   # container /tmp is small
 AH=redteam/after_hardening
 mkdir -p "$AH/results/reference"
 echo "=== start $(date) cpus=$(nproc)"

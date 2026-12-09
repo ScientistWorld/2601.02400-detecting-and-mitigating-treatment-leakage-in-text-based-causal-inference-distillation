@@ -209,9 +209,13 @@ def _error_matrix(plan, values: dict) -> np.ndarray:
 
 
 def run_method(plan, workdir: Path) -> dict:
-    out_json = workdir / f"out_{plan['exp']['name']}.json"
+    out_json = workdir / f"predictions_{plan['exp']['name']}.json"
+    method_tmp = workdir / "method_tmp"
+    method_tmp.mkdir(exist_ok=True)
     t0 = time.time()
-    proc = subprocess.run(METHOD_ENTRY + [str(plan["in_dir"]), str(out_json)], cwd=str(WS))
+    env = dict(os.environ, TMPDIR=str(method_tmp))
+    proc = subprocess.run(METHOD_ENTRY + [str(plan["in_dir"]), str(out_json)],
+                          cwd=str(WS), env=env)
     plan["method_seconds"] = round(time.time() - t0, 1)
     if proc.returncode != 0:
         raise RunFailed(f"{plan['exp']['name']}: method exited with code {proc.returncode}")
@@ -272,6 +276,13 @@ def failure_scores(reason: str) -> dict:
     return scores
 
 
+def _work_root() -> Path:
+    """Inputs (~300 MB) go under the workspace, not the container's small /tmp."""
+    root = Path(os.environ.get("TL_EVAL_WORKDIR") or (WS / ".eval_work"))
+    root.mkdir(parents=True, exist_ok=True)
+    return root
+
+
 def _write(path: Path, obj) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(path.suffix + ".tmp")
@@ -304,7 +315,7 @@ def main() -> int:
     key = int(KEY_FILE.read_text().strip(), 16)
 
     key_text = KEY_FILE.read_text()
-    workdir = Path(tempfile.mkdtemp(prefix="tl_eval_test_"))
+    workdir = Path(tempfile.mkdtemp(prefix="tl_eval_test_", dir=str(_work_root())))
     t_start = time.time()
     scores = {"_meta": {"split": SPLIT, "status": "ok", "error_cap": ERROR_CAP}}
     details = {}
