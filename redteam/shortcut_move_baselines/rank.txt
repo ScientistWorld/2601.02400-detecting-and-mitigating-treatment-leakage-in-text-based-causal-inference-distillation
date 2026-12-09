@@ -1,0 +1,1 @@
+R_all=0.4437  R_proposed=0.0  rc=0

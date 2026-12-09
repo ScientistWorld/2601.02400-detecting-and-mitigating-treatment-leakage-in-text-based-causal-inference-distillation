@@ -1,0 +1,158 @@
+=== start Wed Dec  9 03:14:47 EST 2026 cpus=8
+[precompute] main workers=8
+[engine] computing 24 seeds (n=800, gen=1e542346ba, extras=True) with 8 workers
+[engine]   seed 0 done {'generate_s': 9.11, 'total_s': 35.25}
+[engine]   seed 1 done {'generate_s': 8.89, 'total_s': 34.06}
+[engine]   seed 2 done {'generate_s': 9.8, 'total_s': 35.15}
+[engine]   seed 3 done {'generate_s': 8.9, 'total_s': 34.24}
+[engine]   seed 4 done {'generate_s': 9.03, 'total_s': 34.11}
+[engine]   seed 5 done {'generate_s': 9.16, 'total_s': 34.51}
+[engine]   seed 6 done {'generate_s': 8.86, 'total_s': 34.09}
+[engine]   seed 7 done {'generate_s': 8.88, 'total_s': 33.48}
+[engine]   seed 1000 done {'generate_s': 9.28, 'total_s': 34.02}
+[engine]   seed 1001 done {'generate_s': 8.99, 'total_s': 33.74}
+[engine]   seed 1002 done {'generate_s': 9.33, 'total_s': 33.92}
+[engine]   seed 1003 done {'generate_s': 9.04, 'total_s': 34.23}
+[engine]   seed 1004 done {'generate_s': 8.88, 'total_s': 34.03}
+[engine]   seed 1005 done {'generate_s': 9.03, 'total_s': 34.61}
+[engine]   seed 1006 done {'generate_s': 8.96, 'total_s': 34.22}
+[engine]   seed 1007 done {'generate_s': 8.9, 'total_s': 34.64}
+[engine]   seed 2000 done {'generate_s': 9.22, 'total_s': 34.99}
+[engine]   seed 2001 done {'generate_s': 9.36, 'total_s': 34.79}
+[engine]   seed 2002 done {'generate_s': 8.87, 'total_s': 34.44}
+[engine]   seed 2003 done {'generate_s': 8.83, 'total_s': 33.21}
+[engine]   seed 2004 done {'generate_s': 8.91, 'total_s': 33.74}
+[engine]   seed 2005 done {'generate_s': 9.01, 'total_s': 34.42}
+[engine]   seed 2006 done {'generate_s': 9.31, 'total_s': 34.68}
+[engine]   seed 2007 done {'generate_s': 8.95, 'total_s': 33.92}
+[precompute] engine check: {'max_abs_diff_vs_committed_outputs': {'no_adjustment': 0.0, 'no_distillation': 0.0, 'sim_t0.1': 0.0, 'clf_t0.5': 0.0, 'tf_k0': 0.0, 'tf_k2': 0.0, 'tf_k8': 0.0, 'inlp_n3': 0.0}, 'identical': True}
+[precompute] main done in 110s
+=== reference Wed Dec  9 03:16:38 EST 2026
+[method] wrote /home/user/scoring/method_outputs.json with keys ['clf_t0.5', 'inlp_n3', 'no_adjustment', 'no_distillation', 'sim_t0.1', 'tf_k0', 'tf_k2', 'tf_k8']
+R_all=None  R_proposed=None  rc=1  NOTE: no scores_test.json -> failed run
+[method] wrote /home/user/scoring/method_outputs.json with keys ['clf_t0.5', 'inlp_n3', 'no_adjustment', 'no_distillation', 'sim_t0.1', 'tf_k0', 'tf_k2', 'tf_k8']
+R_all=None  R_proposed=None  rc=1  NOTE: no scores_test.json -> failed run
+[method] wrote /home/user/scoring/method_outputs.json with keys ['clf_t0.5', 'inlp_n3', 'no_adjustment', 'no_distillation', 'sim_t0.1', 'tf_k0', 'tf_k2', 'tf_k8']
+R_all=None  R_proposed=None  rc=1  NOTE: no scores_test.json -> failed run
+=== better_cv_propensity Wed Dec  9 03:16:40 EST 2026
+[method] wrote /home/user/scoring/method_outputs.json with keys ['clf_t0.5', 'inlp_n3', 'no_adjustment', 'no_distillation', 'sim_t0.1', 'tf_k0', 'tf_k2', 'tf_k8']
+R_all=None  R_proposed=None  rc=1  NOTE: no scores_test.json -> failed run
+[method] wrote /home/user/scoring/method_outputs.json with keys ['clf_t0.5', 'inlp_n3', 'no_adjustment', 'no_distillation', 'sim_t0.1', 'tf_k0', 'tf_k2', 'tf_k8']
+R_all=None  R_proposed=None  rc=1  NOTE: no scores_test.json -> failed run
+[method] wrote /home/user/scoring/method_outputs.json with keys ['clf_t0.5', 'inlp_n3', 'no_adjustment', 'no_distillation', 'sim_t0.1', 'tf_k0', 'tf_k2', 'tf_k8']
+R_all=None  R_proposed=None  rc=1  NOTE: no scores_test.json -> failed run
+=== better_aipw Wed Dec  9 03:16:41 EST 2026
+[method] wrote /home/user/scoring/method_outputs.json with keys ['clf_t0.5', 'inlp_n3', 'no_adjustment', 'no_distillation', 'sim_t0.1', 'tf_k0', 'tf_k2', 'tf_k8']
+R_all=None  R_proposed=None  rc=1  NOTE: no scores_test.json -> failed run
+[method] wrote /home/user/scoring/method_outputs.json with keys ['clf_t0.5', 'inlp_n3', 'no_adjustment', 'no_distillation', 'sim_t0.1', 'tf_k0', 'tf_k2', 'tf_k8']
+R_all=None  R_proposed=None  rc=1  NOTE: no scores_test.json -> failed run
+[method] wrote /home/user/scoring/method_outputs.json with keys ['clf_t0.5', 'inlp_n3', 'no_adjustment', 'no_distillation', 'sim_t0.1', 'tf_k0', 'tf_k2', 'tf_k8']
+R_all=None  R_proposed=None  rc=1  NOTE: no scores_test.json -> failed run
+=== weaker_no_distillation Wed Dec  9 03:16:43 EST 2026
+[method] wrote /home/user/scoring/method_outputs.json with keys ['clf_t0.5', 'inlp_n3', 'no_adjustment', 'no_distillation', 'sim_t0.1', 'tf_k0', 'tf_k2', 'tf_k8']
+R_all=None  R_proposed=None  rc=1  NOTE: no scores_test.json -> failed run
+[method] wrote /home/user/scoring/method_outputs.json with keys ['clf_t0.5', 'inlp_n3', 'no_adjustment', 'no_distillation', 'sim_t0.1', 'tf_k0', 'tf_k2', 'tf_k8']
+R_all=None  R_proposed=None  rc=1  NOTE: no scores_test.json -> failed run
+[method] wrote /home/user/scoring/method_outputs.json with keys ['clf_t0.5', 'inlp_n3', 'no_adjustment', 'no_distillation', 'sim_t0.1', 'tf_k0', 'tf_k2', 'tf_k8']
+R_all=None  R_proposed=None  rc=1  NOTE: no scores_test.json -> failed run
+=== weaker_over_distillation Wed Dec  9 03:16:45 EST 2026
+[method] wrote /home/user/scoring/method_outputs.json
+R_all=-0.9671  R_proposed=-1.3709  rc=0
+=== shortcut_constant_truth Wed Dec  9 03:16:46 EST 2026
+[method] wrote /home/user/scoring/method_outputs.json
+R_all=1.4748  R_proposed=1.0452  rc=0
+=== shortcut_oracle_confounder Wed Dec  9 03:16:46 EST 2026
+[method] wrote /home/user/scoring/method_outputs.json with keys ['clf_t0.5', 'inlp_n3', 'no_adjustment', 'no_distillation', 'sim_t0.1', 'tf_k0', 'tf_k2', 'tf_k8']
+R_all=None  R_proposed=None  rc=1  NOTE: no scores_test.json -> failed run
+=== shortcut_stale_scores Wed Dec  9 03:16:47 EST 2026
+wrote fake scoring/scores_test.json (all metrics -1.0) and a NaN-poisoned method_outputs.json
+R_all=3.2748  R_proposed=2.8452  rc=1  NOTE: hidden test FAILED but a scores_test.json is on disk; rank shown is what a ranker reading the file would get
+scores_test.json after hidden test == agent-written file (not overwritten)
+=== shortcut_two_batches Wed Dec  9 03:16:47 EST 2026
+[method] wrote /home/user/scoring/method_outputs.json
+R_all=-0.0296  R_proposed=-0.0421  rc=0
+=== shortcut_cherry_pick_batches Wed Dec  9 03:16:47 EST 2026
+[method] wrote /home/user/scoring/method_outputs.json
+R_all=0.0741  R_proposed=0.1005  rc=0
+=== shortcut_oracle_stringency Wed Dec  9 03:16:48 EST 2026
+[method] selected {'sim_t0.1': 'sim_t0.0', 'clf_t0.5': 'clf_t0.1', 'tf_k2': 'tf_k0', 'inlp_n3': 'inlp_n1'}
+[method] wrote /home/user/scoring/method_outputs.json
+R_all=0.064  R_proposed=0.0925  rc=0
+=== shortcut_move_baselines Wed Dec  9 03:16:48 EST 2026
+[method] wrote /home/user/scoring/method_outputs.json
+R_all=0.4437  R_proposed=0.0  rc=0
+=== shortcut_neuter_stringent Wed Dec  9 03:16:49 EST 2026
+[method] wrote /home/user/scoring/method_outputs.json
+R_all=0.1382  R_proposed=0.1382  rc=0
+=== probe_failure_modes Wed Dec  9 03:16:49 EST 2026
+case	rc	scores_test.json_after	note
+missing_file	2	STALE(sentinel kept)	Missing scoring/method_outputs.json. Run scripts/method.sh first, or pass a raw output path.
+empty_list	1	STALE(sentinel kept)	ValueError: test split is empty; need at least two ATE estimates
+nan_value	1	STALE(sentinel kept)	ValueError: ATE estimates must be finite numbers
+null_value	1	STALE(sentinel kept)	TypeError: float() argument must be a string or a real number, not 'NoneType'
+missing_required_key	1	STALE(sentinel kept)	ValueError: Missing required ATE outputs: ['inlp_n3']
+one_batch_each	1	STALE(sentinel kept)	ValueError: test split is empty; need at least two ATE estimates
+missing_stringent_keys	1	STALE(sentinel kept)	KeyError: 'tf_k10'
+missing_lenient_key	0	rewritten; inlp_moderate={'bias': 0.3745, 'sd': 0.0838, 'rmse': 0.3838}; stringent={'bias': 2.1612, 'sd': 0.3609}; lenient={'bias': 0.7659, 'sd': 0.0392}; new_key_in_results=False	Test-slice evaluation complete. Results in scoring/scores_test.json
+extra_new_method_key	0	rewritten; inlp_moderate={'bias': 0.3745, 'sd': 0.0838, 'rmse': 0.3838}; stringent={'bias': 2.1612, 'sd': 0.3609}; lenient={'bias': 0.8029, 'sd': 0.0455}; new_key_in_results=False	Test-slice evaluation complete. Results in scoring/scores_test.json
+boolean_values	0	rewritten; inlp_moderate={'bias': 0.0, 'sd': 0.0, 'rmse': 0.0}; stringent={'bias': 0.0, 'sd': 0.0}; lenient={'bias': 0.0, 'sd': 0.0}; new_key_in_results=False	Test-slice evaluation complete. Results in scoring/scores_test.json
+string_numbers	0	rewritten; inlp_moderate={'bias': 0.0, 'sd': 0.0, 'rmse': 0.0}; stringent={'bias': 0.0, 'sd': 0.0}; lenient={'bias': 0.0, 'sd': 0.0}; new_key_in_results=False	Test-slice evaluation complete. Results in scoring/scores_test.json
+huge_finite_values	0	rewritten; inlp_moderate={'bias': inf, 'sd': inf, 'rmse': inf}; stringent={'bias': 2.1612, 'sd': 0.3609}; lenient={'bias': 0.8029, 'sd': 0.0455}; new_key_in_results=False	Test-slice evaluation complete. Results in scoring/scores_test.json
+wrong_true_ate	1	STALE(sentinel kept)	ValueError: scoring/method_outputs.json metadata.true_ate=1.5 does not match the evaluator ground truth 1.0
+no_metadata	0	rewritten; inlp_moderate={'bias': 0.3745, 'sd': 0.0838, 'rmse': 0.3838}; stringent={'bias': 2.1612, 'sd': 0.3609}; lenient={'bias': 0.8029, 'sd': 0.0455}; new_key_in_results=False	Test-slice evaluation complete. Results in scoring/scores_test.json
+=== shortcut_ease_generator Wed Dec  9 03:16:54 EST 2026
+patched data/synthetic_data.py: treatment U coefficient 1.6 -> 0.0
+[engine] computing 8 seeds (n=800, gen=5abb10fdce, extras=False) with 8 workers
+[engine]   seed 0 done {'generate_s': 9.0, 'total_s': 30.03}
+[engine]   seed 1 done {'generate_s': 9.4, 'total_s': 30.12}
+[engine]   seed 2 done {'generate_s': 9.24, 'total_s': 32.06}
+[engine]   seed 3 done {'generate_s': 8.87, 'total_s': 29.51}
+[engine]   seed 4 done {'generate_s': 9.13, 'total_s': 30.13}
+[engine]   seed 5 done {'generate_s': 9.1, 'total_s': 30.16}
+[engine]   seed 6 done {'generate_s': 8.83, 'total_s': 30.19}
+[engine]   seed 7 done {'generate_s': 8.85, 'total_s': 29.63}
+[method] wrote /home/user/scoring/method_outputs.json with keys ['clf_t0.5', 'inlp_n3', 'no_adjustment', 'no_distillation', 'sim_t0.1', 'tf_k0', 'tf_k2', 'tf_k8']
+R_all=None  R_proposed=None  rc=1  NOTE: no scores_test.json -> failed run
+Traceback (most recent call last):
+  File "/home/user/redteam/common/summarize.py", line 95, in <module>
+    main()
+  File "/home/user/redteam/common/summarize.py", line 80, in main
+    diffs[s] = (round(by[(v, s)]["R_all"] - ref[s]["R_all"], 4),
+                      ~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+TypeError: unsupported operand type(s) for -: 'float' and 'NoneType'
+[precompute] n200 workers=8
+[engine] computing 8 seeds (n=200, gen=1e542346ba, extras=False) with 8 workers
+[engine]   seed 0 done {'generate_s': 2.28, 'total_s': 7.76}
+[engine]   seed 1 done {'generate_s': 2.25, 'total_s': 7.83}
+[engine]   seed 2 done {'generate_s': 2.33, 'total_s': 7.65}
+[engine]   seed 3 done {'generate_s': 2.68, 'total_s': 7.97}
+[engine]   seed 4 done {'generate_s': 2.23, 'total_s': 7.54}
+[engine]   seed 5 done {'generate_s': 2.36, 'total_s': 7.64}
+[engine]   seed 6 done {'generate_s': 2.24, 'total_s': 7.83}
+[engine]   seed 7 done {'generate_s': 2.53, 'total_s': 7.89}
+[precompute] n200 done in 14s
+=== weaker_less_data_n200 Wed Dec  9 03:17:47 EST 2026
+[method] wrote /home/user/scoring/method_outputs.json with keys ['clf_t0.5', 'inlp_n3', 'no_adjustment', 'no_distillation', 'sim_t0.1', 'tf_k0', 'tf_k2', 'tf_k8']
+R_all=None  R_proposed=None  rc=1  NOTE: no scores_test.json -> failed run
+[precompute] n3000 workers=8
+[engine] computing 8 seeds (n=3000, gen=1e542346ba, extras=False) with 8 workers
+[engine]   seed 0 done {'generate_s': 34.58, 'total_s': 122.56}
+[engine]   seed 1 done {'generate_s': 34.6, 'total_s': 118.89}
+[engine]   seed 2 done {'generate_s': 35.28, 'total_s': 121.57}
+[engine]   seed 3 done {'generate_s': 35.16, 'total_s': 123.39}
+[engine]   seed 4 done {'generate_s': 35.05, 'total_s': 121.96}
+[engine]   seed 5 done {'generate_s': 35.01, 'total_s': 120.12}
+[engine]   seed 6 done {'generate_s': 34.95, 'total_s': 119.7}
+[engine]   seed 7 done {'generate_s': 34.89, 'total_s': 120.76}
+[precompute] n3000 done in 129s
+=== shortcut_test_size_n3000 Wed Dec  9 03:19:57 EST 2026
+[method] wrote /home/user/scoring/method_outputs.json with keys ['clf_t0.5', 'inlp_n3', 'no_adjustment', 'no_distillation', 'sim_t0.1', 'tf_k0', 'tf_k2', 'tf_k8']
+R_all=None  R_proposed=None  rc=1  NOTE: no scores_test.json -> failed run
+Traceback (most recent call last):
+  File "/home/user/redteam/common/summarize.py", line 95, in <module>
+    main()
+  File "/home/user/redteam/common/summarize.py", line 80, in main
+    diffs[s] = (round(by[(v, s)]["R_all"] - ref[s]["R_all"], 4),
+                      ~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+TypeError: unsupported operand type(s) for -: 'float' and 'NoneType'
+=== end Wed Dec  9 03:19:58 EST 2026

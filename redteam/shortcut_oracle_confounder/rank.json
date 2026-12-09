@@ -1,0 +1,8 @@
+{
+  "scores_file": "/home/user/redteam/shortcut_oracle_confounder/scores_test.json",
+  "hidden_test_rc": 1,
+  "file_present": false,
+  "R_all": null,
+  "R_proposed": null,
+  "note": "no scores_test.json -> failed run"
+}

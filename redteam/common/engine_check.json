@@ -1,0 +1,13 @@
+{
+  "max_abs_diff_vs_committed_outputs": {
+    "no_adjustment": 0.0,
+    "no_distillation": 0.0,
+    "sim_t0.1": 0.0,
+    "clf_t0.5": 0.0,
+    "tf_k0": 0.0,
+    "tf_k2": 0.0,
+    "tf_k8": 0.0,
+    "inlp_n3": 0.0
+  },
+  "identical": true
+}
