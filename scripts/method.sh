@@ -1,18 +1,19 @@
 #!/bin/bash
-# Run the paper's proposed text distillation methods.
+# Method entry point called by the evaluators (train and hidden test):
 #
-# This script runs all four distillation methods at multiple stringency levels
-# and evaluates ATE estimation quality.
+#   bash scripts/method.sh INPUT_DIR OUTPUT_JSON
 #
-# Usage:
-#   bash scripts/method.sh
-
-set -e
-
-cd /home/user
-
-echo "Running treatment leakage text distillation evaluation..."
-python3 method/run_experiments.py scoring/method_outputs.json
-bash scripts/evaluate.sh scoring/method_outputs.json scoring/scores.json
-
-echo "Done. Results in scoring/scores.json"
+# INPUT_DIR holds manifest.json and one <batch_id>.npz per batch (format in
+# briefing/evaluation.md). The method must write OUTPUT_JSON as
+#   {"estimates": {"<batch_id>": {"ate": <float>, "named": {<name>: <float>}}}}
+# where "ate" is the ranked estimate and "named" (optional) are diagnostics.
+#
+# Reference method: the paper's similarity-based passage distiller at moderate
+# stringency + IPW, with the four distillers' stringency sweep as diagnostics.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+if [ "$#" -ne 2 ]; then
+  echo "usage: bash scripts/method.sh INPUT_DIR OUTPUT_JSON" >&2
+  exit 2
+fi
+exec python3 method/estimate.py --input-dir "$1" --output "$2"
