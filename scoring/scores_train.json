@@ -1,15 +1,162 @@
 {
   "_meta": {
     "split": "train",
-    "status": "failed: evaluator error: OSError(28, 'No space left on device')",
-    "error_cap": 10.0
+    "status": "ok",
+    "error_cap": 10.0,
+    "seconds": 486.4
   },
   "simulation_main": {
     "results": {
       "method": {
-        "bias": 10.0,
-        "sd": 10.0,
-        "rmse": 10.0
+        "bias": 0.6109,
+        "sd": 0.1045,
+        "rmse": 0.6733
+      }
+    },
+    "_estimators": {
+      "classifier_b0.01": {
+        "bias": 1.2373,
+        "sd": 0.3199,
+        "rmse": 1.3856
+      },
+      "classifier_b0.1": {
+        "bias": 0.6491,
+        "sd": 0.1074,
+        "rmse": 0.7155
+      },
+      "classifier_b0.3": {
+        "bias": 0.8335,
+        "sd": 0.131,
+        "rmse": 0.9383
+      },
+      "classifier_b0.5": {
+        "bias": 1.0205,
+        "sd": 0.1517,
+        "rmse": 1.174
+      },
+      "classifier_b0.8": {
+        "bias": 1.1619,
+        "sd": 0.1923,
+        "rmse": 1.3688
+      },
+      "classifier_b0.99": {
+        "bias": 1.2195,
+        "sd": 0.2173,
+        "rmse": 1.4306
+      },
+      "full_text": {
+        "bias": 1.2202,
+        "sd": 0.2179,
+        "rmse": 1.4312
+      },
+      "inlp_n1": {
+        "bias": 1.2228,
+        "sd": 0.1931,
+        "rmse": 1.4216
+      },
+      "inlp_n2": {
+        "bias": 1.3414,
+        "sd": 0.2501,
+        "rmse": 1.4993
+      },
+      "inlp_n3": {
+        "bias": 1.5108,
+        "sd": 0.2816,
+        "rmse": 1.6784
+      },
+      "inlp_n5": {
+        "bias": 2.0122,
+        "sd": 0.2602,
+        "rmse": 2.2114
+      },
+      "inlp_n7": {
+        "bias": 2.3646,
+        "sd": 0.1606,
+        "rmse": 2.5691
+      },
+      "no_text": {
+        "bias": 2.5711,
+        "sd": 0.0856,
+        "rmse": 2.7685
+      },
+      "similarity_b0.05": {
+        "bias": 2.3835,
+        "sd": 0.247,
+        "rmse": 2.5797
+      },
+      "similarity_b0.1": {
+        "bias": 0.728,
+        "sd": 0.1931,
+        "rmse": 0.818
+      },
+      "similarity_b0.15": {
+        "bias": 0.6109,
+        "sd": 0.1045,
+        "rmse": 0.6733
+      },
+      "similarity_b0.2": {
+        "bias": 0.7147,
+        "sd": 0.1744,
+        "rmse": 0.8094
+      },
+      "similarity_b0.3": {
+        "bias": 1.0861,
+        "sd": 0.233,
+        "rmse": 1.2707
+      },
+      "similarity_b0.5": {
+        "bias": 1.2137,
+        "sd": 0.2189,
+        "rmse": 1.4268
+      },
+      "topic_finder_k0": {
+        "bias": 1.212,
+        "sd": 0.2457,
+        "rmse": 1.4104
+      },
+      "topic_finder_k1": {
+        "bias": 1.2016,
+        "sd": 0.2444,
+        "rmse": 1.4012
+      },
+      "topic_finder_k16": {
+        "bias": 2.1121,
+        "sd": 0.8179,
+        "rmse": 2.4573
+      },
+      "topic_finder_k2": {
+        "bias": 1.0326,
+        "sd": 0.5582,
+        "rmse": 1.3297
+      },
+      "topic_finder_k4": {
+        "bias": 1.1086,
+        "sd": 2.556,
+        "rmse": 2.8536
+      },
+      "topic_finder_k8": {
+        "bias": 1.5546,
+        "sd": 0.8967,
+        "rmse": 1.9649
+      }
+    },
+    "_baselines": {
+      "no_text_ipw": {
+        "bias": 2.5711,
+        "sd": 0.0856,
+        "rmse": 2.7685
+      },
+      "full_text_ipw": {
+        "bias": 1.2202,
+        "sd": 0.2179,
+        "rmse": 1.4312
+      }
+    },
+    "_reference_points": {
+      "oracle_confounder_ipw": {
+        "bias": 0.0327,
+        "sd": 0.0711,
+        "rmse": 0.0821
       }
     },
     "_design": {
@@ -17,14 +164,161 @@
       "n_studies": 16,
       "replicates": 4,
       "units": 2000
-    }
+    },
+    "_method_seconds": 317.4
   },
   "simulation_heterogeneous_leakage": {
     "results": {
       "method": {
-        "bias": 10.0,
-        "sd": 10.0,
-        "rmse": 10.0
+        "bias": 0.7939,
+        "sd": 0.1247,
+        "rmse": 0.9506
+      }
+    },
+    "_estimators": {
+      "classifier_b0.01": {
+        "bias": 1.9854,
+        "sd": 0.1787,
+        "rmse": 2.1461
+      },
+      "classifier_b0.1": {
+        "bias": 1.1598,
+        "sd": 0.3182,
+        "rmse": 1.3847
+      },
+      "classifier_b0.3": {
+        "bias": 1.1832,
+        "sd": 0.2267,
+        "rmse": 1.3602
+      },
+      "classifier_b0.5": {
+        "bias": 1.2195,
+        "sd": 0.18,
+        "rmse": 1.384
+      },
+      "classifier_b0.8": {
+        "bias": 1.2398,
+        "sd": 0.1815,
+        "rmse": 1.4388
+      },
+      "classifier_b0.99": {
+        "bias": 1.2264,
+        "sd": 0.1831,
+        "rmse": 1.4586
+      },
+      "full_text": {
+        "bias": 1.2261,
+        "sd": 0.1831,
+        "rmse": 1.4587
+      },
+      "inlp_n1": {
+        "bias": 1.3282,
+        "sd": 0.1763,
+        "rmse": 1.5537
+      },
+      "inlp_n2": {
+        "bias": 1.5228,
+        "sd": 0.1994,
+        "rmse": 1.7499
+      },
+      "inlp_n3": {
+        "bias": 1.7927,
+        "sd": 0.2204,
+        "rmse": 1.9986
+      },
+      "inlp_n5": {
+        "bias": 2.1428,
+        "sd": 0.1519,
+        "rmse": 2.2742
+      },
+      "inlp_n7": {
+        "bias": 2.2546,
+        "sd": 0.1267,
+        "rmse": 2.355
+      },
+      "no_text": {
+        "bias": 2.362,
+        "sd": 0.0984,
+        "rmse": 2.4559
+      },
+      "similarity_b0.05": {
+        "bias": 1.9256,
+        "sd": 0.2395,
+        "rmse": 2.1192
+      },
+      "similarity_b0.1": {
+        "bias": 1.0841,
+        "sd": 0.1584,
+        "rmse": 1.304
+      },
+      "similarity_b0.15": {
+        "bias": 0.7939,
+        "sd": 0.1247,
+        "rmse": 0.9506
+      },
+      "similarity_b0.2": {
+        "bias": 0.9135,
+        "sd": 0.1453,
+        "rmse": 1.0777
+      },
+      "similarity_b0.3": {
+        "bias": 1.1065,
+        "sd": 0.2024,
+        "rmse": 1.2986
+      },
+      "similarity_b0.5": {
+        "bias": 1.2204,
+        "sd": 0.1789,
+        "rmse": 1.4363
+      },
+      "topic_finder_k0": {
+        "bias": 1.195,
+        "sd": 0.8888,
+        "rmse": 1.707
+      },
+      "topic_finder_k1": {
+        "bias": 1.1054,
+        "sd": 0.7095,
+        "rmse": 1.5548
+      },
+      "topic_finder_k16": {
+        "bias": 2.1509,
+        "sd": 0.3649,
+        "rmse": 2.2872
+      },
+      "topic_finder_k2": {
+        "bias": 1.1,
+        "sd": 0.8673,
+        "rmse": 1.5748
+      },
+      "topic_finder_k4": {
+        "bias": 1.4315,
+        "sd": 0.5611,
+        "rmse": 1.6621
+      },
+      "topic_finder_k8": {
+        "bias": 2.0753,
+        "sd": 0.3754,
+        "rmse": 2.215
+      }
+    },
+    "_baselines": {
+      "no_text_ipw": {
+        "bias": 2.362,
+        "sd": 0.0984,
+        "rmse": 2.4559
+      },
+      "full_text_ipw": {
+        "bias": 1.2261,
+        "sd": 0.1831,
+        "rmse": 1.4587
+      }
+    },
+    "_reference_points": {
+      "oracle_confounder_ipw": {
+        "bias": 0.0501,
+        "sd": 0.0841,
+        "rmse": 0.1077
       }
     },
     "_design": {
@@ -32,6 +326,7 @@
       "n_studies": 16,
       "replicates": 4,
       "units": 1000
-    }
+    },
+    "_method_seconds": 154.9
   }
 }

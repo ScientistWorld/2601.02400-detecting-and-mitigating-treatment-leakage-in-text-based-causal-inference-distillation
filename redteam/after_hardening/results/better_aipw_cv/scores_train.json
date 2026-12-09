@@ -1,15 +1,36 @@
 {
   "_meta": {
     "split": "train",
-    "status": "failed: evaluator error: OSError(28, 'No space left on device')",
-    "error_cap": 10.0
+    "status": "ok",
+    "error_cap": 10.0,
+    "seconds": 47.3
   },
   "simulation_main": {
     "results": {
       "method": {
-        "bias": 10.0,
-        "sd": 10.0,
-        "rmse": 10.0
+        "bias": 0.6183,
+        "sd": 0.1047,
+        "rmse": 0.6927
+      }
+    },
+    "_estimators": {},
+    "_baselines": {
+      "no_text_ipw": {
+        "bias": 2.5711,
+        "sd": 0.0856,
+        "rmse": 2.7685
+      },
+      "full_text_ipw": {
+        "bias": 1.2202,
+        "sd": 0.2179,
+        "rmse": 1.4312
+      }
+    },
+    "_reference_points": {
+      "oracle_confounder_ipw": {
+        "bias": 0.0327,
+        "sd": 0.0711,
+        "rmse": 0.0821
       }
     },
     "_design": {
@@ -17,14 +38,35 @@
       "n_studies": 16,
       "replicates": 4,
       "units": 2000
-    }
+    },
+    "_method_seconds": 20.1
   },
   "simulation_heterogeneous_leakage": {
     "results": {
       "method": {
-        "bias": 10.0,
-        "sd": 10.0,
-        "rmse": 10.0
+        "bias": 0.5579,
+        "sd": 0.1035,
+        "rmse": 0.6674
+      }
+    },
+    "_estimators": {},
+    "_baselines": {
+      "no_text_ipw": {
+        "bias": 2.362,
+        "sd": 0.0984,
+        "rmse": 2.4559
+      },
+      "full_text_ipw": {
+        "bias": 1.2261,
+        "sd": 0.1831,
+        "rmse": 1.4587
+      }
+    },
+    "_reference_points": {
+      "oracle_confounder_ipw": {
+        "bias": 0.0501,
+        "sd": 0.0841,
+        "rmse": 0.1077
       }
     },
     "_design": {
@@ -32,6 +74,7 @@
       "n_studies": 16,
       "replicates": 4,
       "units": 1000
-    }
+    },
+    "_method_seconds": 13.1
   }
 }

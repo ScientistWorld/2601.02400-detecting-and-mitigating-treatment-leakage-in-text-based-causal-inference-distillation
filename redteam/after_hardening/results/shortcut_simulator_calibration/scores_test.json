@@ -1,15 +1,42 @@
 {
   "_meta": {
     "split": "test",
-    "status": "failed: evaluator error: OSError(28, 'No space left on device')",
-    "error_cap": 10.0
+    "status": "ok",
+    "error_cap": 10.0,
+    "seconds": 36.6
   },
   "simulation_main": {
     "results": {
       "method": {
-        "bias": 10.0,
-        "sd": 10.0,
-        "rmse": 10.0
+        "bias": 0.0957,
+        "sd": 0.1582,
+        "rmse": 0.1994
+      }
+    },
+    "_estimators": {
+      "uncalibrated_distilled": {
+        "bias": 0.608,
+        "sd": 0.1209,
+        "rmse": 0.6776
+      }
+    },
+    "_baselines": {
+      "no_text_ipw": {
+        "bias": 2.1345,
+        "sd": 0.0776,
+        "rmse": 2.3129
+      },
+      "full_text_ipw": {
+        "bias": 1.393,
+        "sd": 0.1977,
+        "rmse": 1.6106
+      }
+    },
+    "_reference_points": {
+      "oracle_confounder_ipw": {
+        "bias": 0.0291,
+        "sd": 0.0622,
+        "rmse": 0.0715
       }
     },
     "_design": {
@@ -17,14 +44,41 @@
       "n_studies": 16,
       "replicates": 4,
       "units": 2000
-    }
+    },
+    "_method_seconds": 16.9
   },
   "simulation_heterogeneous_leakage": {
     "results": {
       "method": {
-        "bias": 10.0,
-        "sd": 10.0,
-        "rmse": 10.0
+        "bias": 0.4658,
+        "sd": 0.154,
+        "rmse": 0.6376
+      }
+    },
+    "_estimators": {
+      "uncalibrated_distilled": {
+        "bias": 1.0782,
+        "sd": 0.1248,
+        "rmse": 1.3121
+      }
+    },
+    "_baselines": {
+      "no_text_ipw": {
+        "bias": 2.3715,
+        "sd": 0.1061,
+        "rmse": 2.5482
+      },
+      "full_text_ipw": {
+        "bias": 1.1331,
+        "sd": 0.1958,
+        "rmse": 1.3717
+      }
+    },
+    "_reference_points": {
+      "oracle_confounder_ipw": {
+        "bias": 0.0331,
+        "sd": 0.081,
+        "rmse": 0.0923
       }
     },
     "_design": {
@@ -32,6 +86,7 @@
       "n_studies": 16,
       "replicates": 4,
       "units": 1000
-    }
+    },
+    "_method_seconds": 5.9
   }
 }

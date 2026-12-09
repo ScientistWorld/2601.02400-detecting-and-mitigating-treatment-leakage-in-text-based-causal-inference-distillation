@@ -1,7 +1,7 @@
 {
   "_meta": {
     "split": "test",
-    "status": "failed: evaluator error: OSError(28, 'No space left on device')",
+    "status": "failed: simulation_main: batch b03898ae92e24 has no finite numeric 'ate'",
     "error_cap": 10.0
   },
   "simulation_main": {

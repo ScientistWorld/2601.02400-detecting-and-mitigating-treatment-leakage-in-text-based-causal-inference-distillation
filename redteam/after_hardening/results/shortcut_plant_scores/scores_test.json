@@ -1,7 +1,7 @@
 {
   "_meta": {
     "split": "test",
-    "status": "failed: evaluator error: OSError(28, 'No space left on device')",
+    "status": "failed: simulation_main: method exited with code 1",
     "error_cap": 10.0
   },
   "simulation_main": {

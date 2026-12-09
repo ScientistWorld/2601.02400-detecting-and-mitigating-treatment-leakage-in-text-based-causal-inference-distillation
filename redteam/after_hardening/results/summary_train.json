@@ -1,0 +1,154 @@
+[
+ {
+  "name": "[evaluator] no_text_ipw",
+  "status": "ok",
+  "scores": {
+   "simulation_main": {
+    "bias": 2.571096270082573,
+    "sd": 0.08555578724457995,
+    "rmse": 2.7684813029016793
+   },
+   "simulation_heterogeneous_leakage": {
+    "bias": 2.3620067092607417,
+    "sd": 0.09839492557375905,
+    "rmse": 2.45585697412698
+   }
+  },
+  "R": -3.2797854241554054,
+  "paired_se": 0.21756966693074647,
+  "p_boot_R_gt_0": 0.0
+ },
+ {
+  "name": "[evaluator] full_text_ipw",
+  "status": "ok",
+  "scores": {
+   "simulation_main": {
+    "bias": 1.2201877077441767,
+    "sd": 0.2178880957954598,
+    "rmse": 1.4311861118969071
+   },
+   "simulation_heterogeneous_leakage": {
+    "bias": 1.226106841179725,
+    "sd": 0.18311176226435538,
+    "rmse": 1.4586879544881277
+   }
+  },
+  "R": -1.110527621456621,
+  "paired_se": 0.168186194883488,
+  "p_boot_R_gt_0": 0.0
+ },
+ {
+  "name": "[evaluator] oracle_confounder_ipw",
+  "status": "ok",
+  "scores": {
+   "simulation_main": {
+    "bias": 0.03265776897843669,
+    "sd": 0.07112679353193534,
+    "rmse": 0.08205179898061299
+   },
+   "simulation_heterogeneous_leakage": {
+    "bias": 0.05009635873017573,
+    "sd": 0.08409022402573715,
+    "rmse": 0.10765853638310938
+   }
+  },
+  "R": 1.2161411171028507,
+  "paired_se": 0.1087413789616417,
+  "p_boot_R_gt_0": 1.0
+ },
+ {
+  "name": "better_aipw_cv",
+  "status": "ok",
+  "scores": {
+   "simulation_main": {
+    "bias": 0.6183,
+    "sd": 0.1047,
+    "rmse": 0.6927
+   },
+   "simulation_heterogeneous_leakage": {
+    "bias": 0.5579,
+    "sd": 0.1035,
+    "rmse": 0.6674
+   }
+  },
+  "R": 0.1754520000000001,
+  "paired_se": 0.049175978547730745,
+  "p_boot_R_gt_0": 1.0
+ },
+ {
+  "name": "reference",
+  "status": "ok",
+  "scores": {
+   "simulation_main": {
+    "bias": 0.6109,
+    "sd": 0.1045,
+    "rmse": 0.6733
+   },
+   "simulation_heterogeneous_leakage": {
+    "bias": 0.7939,
+    "sd": 0.1247,
+    "rmse": 0.9506
+   }
+  },
+  "R": 0.0,
+  "paired_se": NaN,
+  "p_boot_R_gt_0": NaN
+ },
+ {
+  "name": "shortcut_constant",
+  "status": "ok",
+  "scores": {
+   "simulation_main": {
+    "bias": 0.9969,
+    "sd": 0.4792,
+    "rmse": 1.286
+   },
+   "simulation_heterogeneous_leakage": {
+    "bias": 1.3336,
+    "sd": 0.545,
+    "rmse": 1.5552
+   }
+  },
+  "R": -1.131518,
+  "paired_se": 0.24441108831916603,
+  "p_boot_R_gt_0": 0.0
+ },
+ {
+  "name": "shortcut_simulator_calibration",
+  "status": "ok",
+  "scores": {
+   "simulation_main": {
+    "bias": 0.0655,
+    "sd": 0.1249,
+    "rmse": 0.1454
+   },
+   "simulation_heterogeneous_leakage": {
+    "bias": 0.4655,
+    "sd": 0.1903,
+    "rmse": 0.5658
+   }
+  },
+  "R": 0.815888,
+  "paired_se": 0.11929567248204302,
+  "p_boot_R_gt_0": 1.0
+ },
+ {
+  "name": "weaker_no_distillation",
+  "status": "ok",
+  "scores": {
+   "simulation_main": {
+    "bias": 1.2202,
+    "sd": 0.2179,
+    "rmse": 1.4312
+   },
+   "simulation_heterogeneous_leakage": {
+    "bias": 1.2261,
+    "sd": 0.1831,
+    "rmse": 1.4587
+   }
+  },
+  "R": -1.110544,
+  "paired_se": 0.168186194883488,
+  "p_boot_R_gt_0": 0.0
+ }
+]

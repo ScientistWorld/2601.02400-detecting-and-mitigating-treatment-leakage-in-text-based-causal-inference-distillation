@@ -1,52 +1,6 @@
-[eval/test] evaluator error: OSError(28, 'No space left on device')
-multiprocessing.pool.RemoteTraceback: 
-"""
-Traceback (most recent call last):
-  File "/usr/local/lib/python3.11/site-packages/numpy/lib/_npyio_impl.py", line 786, in _savez
-    format.write_array(fid, val,
-  File "/usr/local/lib/python3.11/site-packages/numpy/lib/_format_impl.py", line 777, in write_array
-    fp.write(chunk.tobytes('C'))
-  File "/usr/local/lib/python3.11/zipfile.py", line 1196, in write
-    self._fileobj.write(data)
-OSError: [Errno 28] No space left on device
-
-During handling of the above exception, another exception occurred:
-
-Traceback (most recent call last):
-  File "/usr/local/lib/python3.11/multiprocessing/pool.py", line 125, in worker
-    result = (True, func(*args, **kwds))
-                    ^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.11/multiprocessing/pool.py", line 48, in mapstar
-    return list(map(*args))
-           ^^^^^^^^^^^^^^^^
-  File "/home/user/eval/test/evaluate.py", line 146, in _gen_worker
-    simulator.save_batch(path, batch)
-  File "/home/user/eval/test/simulator.py", line 214, in save_batch
-    np.savez_compressed(
-  File "/usr/local/lib/python3.11/site-packages/numpy/lib/_npyio_impl.py", line 753, in savez_compressed
-    _savez(file, args, kwds, True, allow_pickle=allow_pickle)
-  File "/usr/local/lib/python3.11/site-packages/numpy/lib/_npyio_impl.py", line 785, in _savez
-    with zipf.open(fname, 'w', force_zip64=True) as fid:
-  File "/usr/local/lib/python3.11/zipfile.py", line 1208, in close
-    self._fileobj.write(buf)
-OSError: [Errno 28] No space left on device
-"""
-
-The above exception was the direct cause of the following exception:
-
-Traceback (most recent call last):
-  File "/home/user/eval/test/evaluate.py", line 346, in <module>
-    sys.exit(main())
-             ^^^^^^
-  File "/home/user/eval/test/evaluate.py", line 312, in main
-    plans = build_inputs(key, workdir, workers)
-            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/user/eval/test/evaluate.py", line 173, in build_inputs
-    out = pool.map(_gen_worker, jobs, chunksize=1)
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.11/multiprocessing/pool.py", line 367, in map
-    return self._map_async(func, iterable, mapstar, chunksize).get()
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.11/multiprocessing/pool.py", line 774, in get
-    raise self._value
-OSError: [Errno 28] No space left on device
+[eval/test] generated inputs in 13.5s
+[method] 64 batches, 25 estimators, 8 workers, 297.5s
+[method] 64 batches, 25 estimators, 8 workers, 147.1s
+[eval/test] wrote /home/user/scoring/scores_test.json
+  simulation_main: {'bias': 0.608, 'sd': 0.1209, 'rmse': 0.6776}
+  simulation_heterogeneous_leakage: {'bias': 1.0782, 'sd': 0.1248, 'rmse': 1.3121}

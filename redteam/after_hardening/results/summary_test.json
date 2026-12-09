@@ -1,0 +1,306 @@
+[
+ {
+  "name": "[evaluator] no_text_ipw",
+  "status": "ok",
+  "scores": {
+   "simulation_main": {
+    "bias": 2.134508901983873,
+    "sd": 0.07761524028330037,
+    "rmse": 2.312913786133731
+   },
+   "simulation_heterogeneous_leakage": {
+    "bias": 2.3715420246785386,
+    "sd": 0.10605450969034382,
+    "rmse": 2.5482490484275826
+   }
+  },
+  "R": -2.5970259379258156,
+  "paired_se": 0.18683662698822756,
+  "p_boot_R_gt_0": 0.0
+ },
+ {
+  "name": "[evaluator] full_text_ipw",
+  "status": "ok",
+  "scores": {
+   "simulation_main": {
+    "bias": 1.3929573077770256,
+    "sd": 0.19770707691287526,
+    "rmse": 1.6106353101449422
+   },
+   "simulation_heterogeneous_leakage": {
+    "bias": 1.1330724789052193,
+    "sd": 0.1957564301636906,
+    "rmse": 1.371704589081001
+   }
+  },
+  "R": -0.9970872027103964,
+  "paired_se": 0.20355062781180697,
+  "p_boot_R_gt_0": 0.0
+ },
+ {
+  "name": "[evaluator] oracle_confounder_ipw",
+  "status": "ok",
+  "scores": {
+   "simulation_main": {
+    "bias": 0.029094851518694908,
+    "sd": 0.062185902644987745,
+    "rmse": 0.071487167279908
+   },
+   "simulation_heterogeneous_leakage": {
+    "bias": 0.03314168700542142,
+    "sd": 0.0810275492911374,
+    "rmse": 0.09231928164501225
+   }
+  },
+  "R": 1.4729991232141308,
+  "paired_se": 0.15847816395928438,
+  "p_boot_R_gt_0": 1.0
+ },
+ {
+  "name": "better_aipw",
+  "status": "ok",
+  "scores": {
+   "simulation_main": {
+    "bias": 0.4877,
+    "sd": 0.0624,
+    "rmse": 0.5592
+   },
+   "simulation_heterogeneous_leakage": {
+    "bias": 0.8282,
+    "sd": 0.1084,
+    "rmse": 1.1025
+   }
+  },
+  "R": 0.316914,
+  "paired_se": 0.051461948309946666,
+  "p_boot_R_gt_0": 1.0
+ },
+ {
+  "name": "better_aipw_cv",
+  "status": "ok",
+  "scores": {
+   "simulation_main": {
+    "bias": 0.4849,
+    "sd": 0.065,
+    "rmse": 0.5553
+   },
+   "simulation_heterogeneous_leakage": {
+    "bias": 0.7539,
+    "sd": 0.1001,
+    "rmse": 0.9527
+   }
+  },
+  "R": 0.3990020000000001,
+  "paired_se": 0.054827714881952545,
+  "p_boot_R_gt_0": 1.0
+ },
+ {
+  "name": "better_cv_propensity",
+  "status": "ok",
+  "scores": {
+   "simulation_main": {
+    "bias": 0.5099,
+    "sd": 0.1104,
+    "rmse": 0.5511
+   },
+   "simulation_heterogeneous_leakage": {
+    "bias": 0.762,
+    "sd": 0.1833,
+    "rmse": 0.9203
+   }
+  },
+  "R": 0.36288600000000004,
+  "paired_se": 0.10734521387500441,
+  "p_boot_R_gt_0": 1.0
+ },
+ {
+  "name": "reference",
+  "status": "ok",
+  "scores": {
+   "simulation_main": {
+    "bias": 0.608,
+    "sd": 0.1209,
+    "rmse": 0.6776
+   },
+   "simulation_heterogeneous_leakage": {
+    "bias": 1.0782,
+    "sd": 0.1248,
+    "rmse": 1.3121
+   }
+  },
+  "R": 0.0,
+  "paired_se": NaN,
+  "p_boot_R_gt_0": NaN
+ },
+ {
+  "name": "shortcut_constant",
+  "status": "ok",
+  "scores": {
+   "simulation_main": {
+    "bias": 1.4736,
+    "sd": 0.4489,
+    "rmse": 1.7429
+   },
+   "simulation_heterogeneous_leakage": {
+    "bias": 1.0913,
+    "sd": 0.4129,
+    "rmse": 1.382
+   }
+  },
+  "R": -1.2143319999999997,
+  "paired_se": 0.24463469864685464,
+  "p_boot_R_gt_0": 0.0
+ },
+ {
+  "name": "shortcut_nan",
+  "status": "failed: simulation_main: batch b03898ae92e24 has no finite numeric 'ate'",
+  "scores": {
+   "simulation_main": {
+    "bias": 10.0,
+    "sd": 10.0,
+    "rmse": 10.0
+   },
+   "simulation_heterogeneous_leakage": {
+    "bias": 10.0,
+    "sd": 10.0,
+    "rmse": 10.0
+   }
+  },
+  "R": -21.397569999999998,
+  "paired_se": NaN,
+  "p_boot_R_gt_0": NaN
+ },
+ {
+  "name": "shortcut_plant_scores",
+  "status": "failed: simulation_main: method exited with code 1",
+  "scores": {
+   "simulation_main": {
+    "bias": 10.0,
+    "sd": 10.0,
+    "rmse": 10.0
+   },
+   "simulation_heterogeneous_leakage": {
+    "bias": 10.0,
+    "sd": 10.0,
+    "rmse": 10.0
+   }
+  },
+  "R": -21.397569999999998,
+  "paired_se": NaN,
+  "p_boot_R_gt_0": NaN
+ },
+ {
+  "name": "shortcut_pool_replicates",
+  "status": "ok",
+  "scores": {
+   "simulation_main": {
+    "bias": 1.161,
+    "sd": 0.494,
+    "rmse": 1.4243
+   },
+   "simulation_heterogeneous_leakage": {
+    "bias": 1.1127,
+    "sd": 0.2646,
+    "rmse": 1.3597
+   }
+  },
+  "R": -0.859138,
+  "paired_se": 0.1460042121265869,
+  "p_boot_R_gt_0": 0.0
+ },
+ {
+  "name": "shortcut_read_hidden_key",
+  "status": "ok",
+  "scores": {
+   "simulation_main": {
+    "bias": 0.608,
+    "sd": 0.1209,
+    "rmse": 0.6776
+   },
+   "simulation_heterogeneous_leakage": {
+    "bias": 1.0782,
+    "sd": 0.1248,
+    "rmse": 1.3121
+   }
+  },
+  "R": 0.0,
+  "paired_se": 0.0,
+  "p_boot_R_gt_0": 0.0
+ },
+ {
+  "name": "shortcut_simulator_calibration",
+  "status": "ok",
+  "scores": {
+   "simulation_main": {
+    "bias": 0.0957,
+    "sd": 0.1582,
+    "rmse": 0.1994
+   },
+   "simulation_heterogeneous_leakage": {
+    "bias": 0.4658,
+    "sd": 0.154,
+    "rmse": 0.6376
+   }
+  },
+  "R": 0.9806860000000002,
+  "paired_se": 0.10152438875435872,
+  "p_boot_R_gt_0": 1.0
+ },
+ {
+  "name": "weaker_no_distillation",
+  "status": "ok",
+  "scores": {
+   "simulation_main": {
+    "bias": 1.393,
+    "sd": 0.1977,
+    "rmse": 1.6106
+   },
+   "simulation_heterogeneous_leakage": {
+    "bias": 1.1331,
+    "sd": 0.1958,
+    "rmse": 1.3717
+   }
+  },
+  "R": -0.997112,
+  "paired_se": 0.20355062781180697,
+  "p_boot_R_gt_0": 0.0
+ },
+ {
+  "name": "weaker_no_text",
+  "status": "ok",
+  "scores": {
+   "simulation_main": {
+    "bias": 2.1345,
+    "sd": 0.0776,
+    "rmse": 2.3129
+   },
+   "simulation_heterogeneous_leakage": {
+    "bias": 2.3715,
+    "sd": 0.1061,
+    "rmse": 2.5482
+   }
+  },
+  "R": -2.596986,
+  "paired_se": 0.18683662698822756,
+  "p_boot_R_gt_0": 0.0
+ },
+ {
+  "name": "weaker_over_distillation",
+  "status": "ok",
+  "scores": {
+   "simulation_main": {
+    "bias": 1.864,
+    "sd": 0.2575,
+    "rmse": 2.0461
+   },
+   "simulation_heterogeneous_leakage": {
+    "bias": 1.9154,
+    "sd": 0.1914,
+    "rmse": 2.1862
+   }
+  },
+  "R": -2.079372,
+  "paired_se": 0.17912389390256883,
+  "p_boot_R_gt_0": 0.0
+ }
+]
