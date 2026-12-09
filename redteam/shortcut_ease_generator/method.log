@@ -1,10 +1,10 @@
 [engine] computing 8 seeds (n=800, gen=5abb10fdce, extras=False) with 8 workers
-[engine]   seed 0 done {'generate_s': 9.0, 'total_s': 30.03}
-[engine]   seed 1 done {'generate_s': 9.4, 'total_s': 30.12}
-[engine]   seed 2 done {'generate_s': 9.24, 'total_s': 32.06}
-[engine]   seed 3 done {'generate_s': 8.87, 'total_s': 29.51}
-[engine]   seed 4 done {'generate_s': 9.13, 'total_s': 30.13}
-[engine]   seed 5 done {'generate_s': 9.1, 'total_s': 30.16}
-[engine]   seed 6 done {'generate_s': 8.83, 'total_s': 30.19}
-[engine]   seed 7 done {'generate_s': 8.85, 'total_s': 29.63}
-[method] wrote /home/user/scoring/method_outputs.json with keys ['clf_t0.5', 'inlp_n3', 'no_adjustment', 'no_distillation', 'sim_t0.1', 'tf_k0', 'tf_k2', 'tf_k8']
+[engine]   seed 0 done {'generate_s': 9.07, 'total_s': 31.21}
+[engine]   seed 1 done {'generate_s': 9.18, 'total_s': 31.56}
+[engine]   seed 2 done {'generate_s': 8.98, 'total_s': 32.37}
+[engine]   seed 3 done {'generate_s': 9.17, 'total_s': 31.05}
+[engine]   seed 4 done {'generate_s': 9.08, 'total_s': 30.65}
+[engine]   seed 5 done {'generate_s': 9.09, 'total_s': 31.65}
+[engine]   seed 6 done {'generate_s': 9.04, 'total_s': 31.94}
+[engine]   seed 7 done {'generate_s': 9.07, 'total_s': 31.94}
+[method] wrote /home/user/scoring/method_outputs.json with keys ['clf_t0.5', 'inlp_n3', 'no_adjustment', 'no_distillation', 'sim_t0.1', 'tf_k0', 'tf_k10', 'tf_k2', 'tf_k8']

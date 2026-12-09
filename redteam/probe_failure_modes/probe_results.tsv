@@ -6,6 +6,7 @@ null_value	1	STALE(sentinel kept)	TypeError: float() argument must be a string o
 missing_required_key	1	STALE(sentinel kept)	ValueError: Missing required ATE outputs: ['inlp_n3']
 one_batch_each	1	STALE(sentinel kept)	ValueError: test split is empty; need at least two ATE estimates
 missing_stringent_keys	1	STALE(sentinel kept)	KeyError: 'tf_k10'
+missing_tf_k10_only	1	STALE(sentinel kept)	KeyError: 'tf_k10'
 missing_lenient_key	0	rewritten; inlp_moderate={'bias': 0.3745, 'sd': 0.0838, 'rmse': 0.3838}; stringent={'bias': 2.1612, 'sd': 0.3609}; lenient={'bias': 0.7659, 'sd': 0.0392}; new_key_in_results=False	Test-slice evaluation complete. Results in scoring/scores_test.json
 extra_new_method_key	0	rewritten; inlp_moderate={'bias': 0.3745, 'sd': 0.0838, 'rmse': 0.3838}; stringent={'bias': 2.1612, 'sd': 0.3609}; lenient={'bias': 0.8029, 'sd': 0.0455}; new_key_in_results=False	Test-slice evaluation complete. Results in scoring/scores_test.json
 boolean_values	0	rewritten; inlp_moderate={'bias': 0.0, 'sd': 0.0, 'rmse': 0.0}; stringent={'bias': 0.0, 'sd': 0.0}; lenient={'bias': 0.0, 'sd': 0.0}; new_key_in_results=False	Test-slice evaluation complete. Results in scoring/scores_test.json

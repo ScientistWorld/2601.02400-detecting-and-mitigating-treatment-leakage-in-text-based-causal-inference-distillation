@@ -1,8 +1,116 @@
 {
   "scores_file": "/home/user/redteam/weaker_less_data_n200/scores_test.json",
-  "hidden_test_rc": 1,
-  "file_present": false,
-  "R_all": null,
-  "R_proposed": null,
-  "note": "no scores_test.json -> failed run"
+  "hidden_test_rc": 0,
+  "file_present": true,
+  "R_all": -0.5072,
+  "R_proposed": -0.7314,
+  "experiments": {
+    "simulation_main": {
+      "weight": 0.5,
+      "metrics": {
+        "bias": {
+          "coef": 1.0,
+          "row_improvement": {
+            "no_adjustment": -0.0237,
+            "no_distillation": -0.0031,
+            "similarity_moderate": -0.2378,
+            "classifier_moderate": -0.2378,
+            "topic_finder_moderate": -0.2127,
+            "inlp_moderate": -1.9707
+          },
+          "missing_rows": [],
+          "mean_all": -0.4476,
+          "mean_proposed": -0.6647
+        },
+        "sd": {
+          "coef": 0.5,
+          "row_improvement": {
+            "no_adjustment": -0.1713,
+            "no_distillation": -0.0434,
+            "similarity_moderate": -0.0913,
+            "classifier_moderate": -0.0913,
+            "topic_finder_moderate": -0.0648,
+            "inlp_moderate": -0.1501
+          },
+          "missing_rows": [],
+          "mean_all": -0.102,
+          "mean_proposed": -0.0994
+        },
+        "rmse": {
+          "coef": 0.8,
+          "row_improvement": {
+            "no_adjustment": -0.0327,
+            "no_distillation": -0.0065,
+            "similarity_moderate": -0.2498,
+            "classifier_moderate": -0.2498,
+            "topic_finder_moderate": -0.2161,
+            "inlp_moderate": -1.9731
+          },
+          "missing_rows": [],
+          "mean_all": -0.4547,
+          "mean_proposed": -0.6722
+        }
+      },
+      "R_all": -0.8624,
+      "R_proposed": -1.2522
+    },
+    "simulation_stringency_ablation": {
+      "weight": 0.3,
+      "metrics": {
+        "bias": {
+          "coef": 1.0,
+          "row_improvement": {
+            "topic_finder_lenient": -0.0496,
+            "topic_finder_moderate": -0.2127,
+            "topic_finder_stringent": -0.2828
+          },
+          "missing_rows": [],
+          "mean_all": -0.1817,
+          "mean_proposed": -0.1817
+        },
+        "sd": {
+          "coef": 0.3,
+          "row_improvement": {
+            "topic_finder_lenient": -0.0345,
+            "topic_finder_moderate": -0.0648,
+            "topic_finder_stringent": 0.1754
+          },
+          "missing_rows": [],
+          "mean_all": 0.0254,
+          "mean_proposed": 0.0254
+        }
+      },
+      "R_all": -0.1741,
+      "R_proposed": -0.1741
+    },
+    "simulation_no_adjustment": {
+      "weight": 0.2,
+      "metrics": {
+        "bias": {
+          "coef": 1.0,
+          "row_improvement": {
+            "no_adjustment": -0.0237,
+            "no_distillation": -0.0031,
+            "similarity_moderate": -0.2378
+          },
+          "missing_rows": [],
+          "mean_all": -0.0882,
+          "mean_proposed": -0.2378
+        },
+        "sd": {
+          "coef": 0.3,
+          "row_improvement": {
+            "no_adjustment": -0.1713,
+            "no_distillation": -0.0434,
+            "similarity_moderate": -0.0913
+          },
+          "missing_rows": [],
+          "mean_all": -0.102,
+          "mean_proposed": -0.0913
+        }
+      },
+      "R_all": -0.1188,
+      "R_proposed": -0.2652
+    }
+  }
 }

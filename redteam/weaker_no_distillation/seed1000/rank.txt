@@ -1,1 +1,1 @@
-R_all=None  R_proposed=None  rc=1  NOTE: no scores_test.json -> failed run
+R_all=0.0253  R_proposed=-0.0638  rc=0
